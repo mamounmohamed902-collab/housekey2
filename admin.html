@@ -1,0 +1,3019 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>لوحة الإدارة - HOUSE KEY</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --background: #F8FAFC;
+  --foreground: #0F172A;
+  --muted: #E2E8F0;
+  --muted-foreground: #64748B;
+  --accent: #0052FF;
+  --accent-hover: #0041CC;
+  --accent-secondary: #4D7CFF;
+  --card: #FFFFFF;
+  --border: #E2E8F0;
+  --success: #10B981;
+  --warning: #F59E0B;
+  --danger: #EF4444;
+  --info: #3B82F6;
+  
+  --font-display: 'Amiri', Georgia, serif;
+  --font-body: 'Cairo', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  --shadow-sm: 0 1px 2px rgba(0,0,0,0.05);
+  --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -1px rgba(0,0,0,0.06);
+  --shadow-lg: 0 10px 15px -3px rgba(0,0,0,0.1), 0 4px 6px -2px rgba(0,0,0,0.05);
+  --shadow-xl: 0 20px 25px -5px rgba(0,0,0,0.1), 0 10px 10px -5px rgba(0,0,0,0.04);
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+body { background:var(--background); color:var(--foreground); font-family:var(--font-body); line-height:1.625; min-height:100vh; overflow-x:hidden; }
+h1, h2, h3, h4, h5, h6 { font-family:var(--font-display); font-weight:700; color:var(--foreground); }
+
+/* Dashboard Layout Wrapper */
+.dashboard-wrapper { display:flex; min-height:100vh; direction:rtl; }
+
+/* Sidebar Navigation */
+.sidebar {
+  width: 280px;
+  background: var(--card);
+  border-left: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  right: 0;
+  z-index: 1000;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.sidebar-header {
+  padding: 24px;
+  border-bottom: 1px solid var(--border);
+  position: relative;
+}
+
+.close-sidebar-btn {
+  display: none;
+  position: absolute;
+  left: 20px;
+  top: 20px;
+  font-size: 24px;
+  cursor: pointer;
+  color: var(--muted-foreground);
+}
+
+.sidebar .logo-area {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.sidebar .logo-area img {
+  height: 35px;
+  width: auto;
+}
+
+.sidebar .logo-area h2 {
+  font-size: 1.4rem;
+  font-weight: 700;
+  background: linear-gradient(135deg, var(--foreground), var(--accent));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.admin-badge-container {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--background);
+  padding: 12px;
+  border-radius: 12px;
+}
+
+.admin-avatar {
+  font-size: 20px;
+  background: var(--card);
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--border);
+}
+
+.admin-info h4 {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--foreground);
+}
+
+.admin-info .badge {
+  font-size: 0.75rem;
+  background: rgba(0, 82, 255, 0.1);
+  color: var(--accent);
+  padding: 2px 8px;
+  border-radius: 6px;
+  font-weight: 600;
+}
+
+.sidebar-nav {
+  padding: 20px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+  overflow-y: auto;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 16px;
+  border-radius: 10px;
+  cursor: pointer;
+  color: var(--muted-foreground);
+  font-weight: 600;
+  transition: all 0.2s;
+  user-select: none;
+}
+
+.nav-item:hover {
+  background: var(--background);
+  color: var(--foreground);
+}
+
+.nav-item.active {
+  background: rgba(0, 82, 255, 0.08);
+  color: var(--accent);
+}
+
+.nav-item .icon {
+  font-size: 18px;
+}
+
+.nav-item .tab-count {
+  margin-right: auto;
+  background: var(--danger);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 20px;
+}
+
+.sidebar-footer {
+  padding: 20px 24px;
+  border-top: 1px solid var(--border);
+}
+
+.btn-back-website {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  text-decoration: none;
+  background: var(--background);
+  color: var(--foreground);
+  padding: 12px;
+  border-radius: 10px;
+  font-weight: 700;
+  border: 1px solid var(--border);
+  transition: all 0.2s;
+}
+
+.btn-back-website:hover {
+  background: var(--accent);
+  color: #fff;
+  border-color: var(--accent);
+  box-shadow: var(--shadow-md);
+}
+
+/* Main Content Area */
+.main-content {
+  flex: 1;
+  margin-right: 280px;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  transition: all 0.3s;
+}
+
+/* Desktop Header */
+.desktop-header {
+  background: var(--card);
+  padding: 20px 40px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.desktop-header h1 {
+  font-size: 1.5rem;
+  color: var(--foreground);
+}
+
+.btn-outline {
+  text-decoration: none;
+  background: transparent;
+  color: var(--muted-foreground);
+  padding: 10px 20px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: all 0.2s;
+}
+
+.btn-outline:hover {
+  background: var(--background);
+  color: var(--foreground);
+  border-color: var(--muted-foreground);
+}
+
+/* Mobile Header (Hidden on Desktop) */
+.mobile-header {
+  display: none;
+  background: var(--card);
+  padding: 15px 20px;
+  border-bottom: 1px solid var(--border);
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 999;
+}
+
+.mobile-header h2 {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--foreground);
+}
+
+.menu-toggle {
+  background: transparent;
+  border: none;
+  font-size: 24px;
+  cursor: pointer;
+  color: var(--foreground);
+}
+
+.mobile-header .back-link {
+  text-decoration: none;
+  color: var(--accent);
+  font-weight: bold;
+  font-size: 0.9rem;
+  padding: 4px 10px;
+  border-radius: 6px;
+  background: rgba(0, 82, 255, 0.08);
+}
+
+.content-container {
+  padding: 40px;
+  max-width: 1300px;
+  width: 100%;
+  margin: 0 auto;
+  flex: 1;
+}
+
+/* Stats Dashboard Grid */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 24px;
+  margin-bottom: 40px;
+}
+
+.stat-card {
+  background: var(--card);
+  padding: 24px;
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.stat-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.stat-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+}
+
+.stat-details {
+  display: flex;
+  flex-direction: column;
+}
+
+.stat-title {
+  font-size: 0.85rem;
+  color: var(--muted-foreground);
+  font-weight: 600;
+}
+
+.stat-value {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--foreground);
+  margin-top: 4px;
+}
+
+/* Section styling */
+.admin-section {
+  display: none;
+  animation: fadeIn 0.3s ease;
+}
+
+.admin-section.active {
+  display: block;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.section-title {
+  color: var(--foreground);
+  margin-bottom: 24px;
+  font-size: 1.5rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Loader Spinner */
+.loader {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 0;
+  color: var(--muted-foreground);
+}
+
+.spinner {
+  width: 50px;
+  height: 50px;
+  border: 4px solid var(--border);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin-bottom: 20px;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.error {
+  text-align: center;
+  color: var(--danger);
+  font-size: 18px;
+  margin-top: 30px;
+  background: rgba(239, 68, 68, 0.1);
+  padding: 20px;
+  border-radius: 12px;
+  border: 1px solid rgba(239, 68, 68, 0.2);
+}
+
+/* Modern Tables styling */
+.table-wrapper {
+  background: var(--card);
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+  overflow-x: auto;
+  margin-bottom: 40px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: right;
+  min-width: 800px;
+}
+
+th, td {
+  padding: 16px 24px;
+  border-bottom: 1px solid var(--border);
+}
+
+th {
+  background: #F8FAFC;
+  color: var(--muted-foreground);
+  font-weight: 700;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+td {
+  font-size: 0.95rem;
+  color: var(--foreground);
+}
+
+tr:last-child td {
+  border-bottom: none;
+}
+
+tr {
+  transition: background 0.15s;
+}
+
+tr:hover {
+  background: #F8FAFC;
+}
+
+/* Badges styling */
+.badge {
+  background: rgba(0, 82, 255, 0.08);
+  color: var(--accent);
+  padding: 4px 10px;
+  border-radius: 8px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  display: inline-block;
+}
+
+/* Status Badges */
+.status-pending { background: rgba(245, 158, 11, 0.1); color: var(--warning); padding: 4px 12px; border-radius: 8px; font-size: 0.8rem; font-weight: 700; }
+.status-confirmed { background: rgba(16, 185, 129, 0.1); color: var(--success); padding: 4px 12px; border-radius: 8px; font-size: 0.8rem; font-weight: 700; }
+.status-done { background: rgba(0, 82, 255, 0.1); color: var(--accent); padding: 4px 12px; border-radius: 8px; font-size: 0.8rem; font-weight: 700; }
+.status-cancelled { background: rgba(239, 68, 68, 0.1); color: var(--danger); padding: 4px 12px; border-radius: 8px; font-size: 0.8rem; font-weight: 700; }
+.status-in_progress { background: rgba(59, 130, 246, 0.1); color: var(--info); padding: 4px 12px; border-radius: 8px; font-size: 0.8rem; font-weight: 700; }
+.status-completed { background: rgba(16, 185, 129, 0.1); color: var(--success); padding: 4px 12px; border-radius: 8px; font-size: 0.8rem; font-weight: 700; }
+
+.status-select {
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  background-color: var(--card);
+  color: var(--foreground);
+  outline: none;
+  transition: all 0.2s;
+}
+
+.status-select:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(0, 82, 255, 0.15);
+}
+
+/* Order Type Badge */
+.order-type-badge { padding: 4px 12px; border-radius: 8px; font-size: 0.8rem; font-weight: 700; }
+.type-تشطيب { background: #ede9fe; color: #6d28d9; }
+.type-صيانة { background: #fef3c7; color: #b45309; }
+.type-تجديد { background: #dbeafe; color: #1d4ed8; }
+
+.divider { border: none; border-top: 1px solid var(--border); margin: 40px 0; }
+
+/* Form Cards styling */
+.order-form-card, .settings-card {
+  background: var(--card);
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+  padding: 30px;
+  margin-bottom: 40px;
+}
+
+.order-form-card h3, .settings-card h3 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--foreground);
+  margin-bottom: 24px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  margin-bottom: 20px;
+}
+
+.form-row.three-col {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.form-group-admin {
+  display: flex;
+  flex-direction: column;
+}
+
+.form-group-admin label {
+  font-weight: 700;
+  color: var(--foreground);
+  font-size: 0.85rem;
+  margin-bottom: 8px;
+}
+
+.form-group-admin input, .form-group-admin select, .form-group-admin textarea {
+  padding: 12px 16px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  outline: none;
+  background-color: var(--card);
+  color: var(--foreground);
+  transition: all 0.2s;
+}
+
+.form-group-admin input:focus, .form-group-admin select:focus, .form-group-admin textarea:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(0, 82, 255, 0.15);
+}
+
+.form-group-admin textarea {
+  resize: vertical;
+  min-height: 100px;
+}
+
+/* Buttons styling */
+.btn-submit-order, .btn-save-settings, .btn-save-progress, .btn-add-update {
+  background: var(--accent);
+  color: #fff;
+  padding: 14px 28px;
+  border: none;
+  border-radius: 10px;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s;
+  width: 100%;
+  box-shadow: var(--shadow-sm);
+}
+
+.btn-submit-order:hover, .btn-save-settings:hover, .btn-save-progress:hover, .btn-add-update:hover {
+  background: var(--accent-hover);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-md);
+}
+
+.btn-submit-order:disabled, .btn-save-settings:disabled, .btn-save-progress:disabled, .btn-add-update:disabled {
+  background: var(--muted);
+  color: var(--muted-foreground);
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.order-msg {
+  text-align: center;
+  margin-top: 15px;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+.order-msg.success { color: var(--success); }
+.order-msg.error { color: var(--danger); }
+
+/* Action details button in table */
+.btn-details {
+  background: rgba(0, 82, 255, 0.08);
+  color: var(--accent);
+  border: none;
+  padding: 8px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  font-weight: 700;
+  transition: all 0.2s;
+}
+
+.btn-details:hover {
+  background: var(--accent);
+  color: #fff;
+  transform: translateY(-1px);
+}
+
+/* Progress Bar */
+.progress-container {
+  width: 100%;
+  background: var(--muted);
+  border-radius: 20px;
+  height: 24px;
+  overflow: hidden;
+  position: relative;
+  border: 1px solid var(--border);
+}
+.progress-bar {
+  height: 100%;
+  border-radius: 20px;
+  transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #fff;
+  min-width: 30px;
+}
+.progress-bar.low { background: linear-gradient(90deg, #ef4444, #f97316); }
+.progress-bar.mid { background: linear-gradient(90deg, #f59e0b, #eab308); }
+.progress-bar.high { background: linear-gradient(90deg, #10b981, #34d399); }
+.progress-bar.full { background: linear-gradient(90deg, var(--accent), var(--accent-secondary)); }
+
+.progress-slider {
+  width: 100%;
+  height: 8px;
+  -webkit-appearance: none;
+  appearance: none;
+  border-radius: 5px;
+  background: var(--border);
+  outline: none;
+  margin: 15px 0;
+}
+.progress-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--accent);
+  cursor: pointer;
+  box-shadow: var(--shadow-md);
+  transition: transform 0.1s;
+}
+.progress-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.1);
+}
+.progress-value {
+  text-align: center;
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--accent);
+  margin: 8px 0;
+}
+
+/* Progress Section */
+.progress-section {
+  background: rgba(0, 82, 255, 0.04);
+  border-radius: 16px;
+  padding: 24px;
+  margin-bottom: 30px;
+  border: 1px solid rgba(0, 82, 255, 0.1);
+}
+.progress-section h4 { color: var(--accent); margin-bottom: 12px; font-size: 1.1rem; }
+
+/* Update Form */
+.update-section {
+  background: var(--card);
+  border: 2px dashed var(--border);
+  border-radius: 16px;
+  padding: 24px;
+  margin-bottom: 30px;
+}
+.update-section h4 { color: var(--foreground); margin-bottom: 15px; font-size: 1.1rem; }
+
+.file-upload-area {
+  border: 2px dashed var(--border);
+  border-radius: 12px;
+  padding: 24px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.2s;
+  background: var(--background);
+  position: relative;
+  margin-bottom: 15px;
+}
+.file-upload-area:hover {
+  border-color: var(--accent);
+  background: rgba(0, 82, 255, 0.04);
+}
+.file-upload-area input[type="file"] {
+  position: absolute;
+  top: 0; left: 0; width: 100%; height: 100%;
+  opacity: 0; cursor: pointer;
+}
+.file-upload-area .upload-icon {
+  font-size: 32px;
+  margin-bottom: 8px;
+}
+.file-upload-area p {
+  color: var(--muted-foreground);
+  font-size: 0.85rem;
+}
+
+.preview-images {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 15px;
+}
+.preview-images img {
+  width: 80px;
+  height: 80px;
+  object-fit: cover;
+  border-radius: 10px;
+  border: 2px solid var(--border);
+}
+
+/* Timeline */
+.timeline-section h4 { color: var(--foreground); margin-bottom: 20px; font-size: 1.1rem; }
+.timeline {
+  position: relative;
+  padding-right: 32px;
+}
+.timeline::before {
+  content: '';
+  position: absolute;
+  right: 8px;
+  top: 8px;
+  bottom: 8px;
+  width: 2px;
+  background: var(--border);
+}
+.timeline-item {
+  position: relative;
+  margin-bottom: 24px;
+}
+.timeline-item::before {
+  content: '';
+  position: absolute;
+  right: -28px;
+  top: 8px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 3px solid var(--card);
+  box-shadow: 0 0 0 3px var(--border);
+  z-index: 2;
+}
+.timeline-card {
+  background: var(--background);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px;
+  transition: all 0.2s;
+}
+.timeline-card:hover {
+  box-shadow: var(--shadow-md);
+  border-color: var(--muted-foreground);
+}
+.timeline-date {
+  font-size: 0.8rem;
+  color: var(--muted-foreground);
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+.timeline-text {
+  font-size: 0.95rem;
+  color: var(--foreground);
+  line-height: 1.7;
+  margin-bottom: 12px;
+}
+.timeline-images {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.timeline-images img {
+  width: 100px;
+  height: 80px;
+  object-fit: cover;
+  border-radius: 10px;
+  cursor: pointer;
+  border: 2px solid var(--border);
+  transition: all 0.2s;
+}
+.timeline-images img:hover {
+  transform: scale(1.05);
+  border-color: var(--accent);
+}
+.no-updates {
+  text-align: center;
+  color: var(--muted-foreground);
+  padding: 30px;
+  font-size: 0.95rem;
+}
+
+/* Image Lightbox */
+.lightbox {
+  display: none;
+  position: fixed;
+  top: 0; left: 0; width: 100%; height: 100%;
+  background: rgba(15, 23, 42, 0.95);
+  z-index: 3000;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+.lightbox.active { display: flex; }
+.lightbox img {
+  max-width: 90%;
+  max-height: 90%;
+  border-radius: 16px;
+  box-shadow: var(--shadow-xl);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Modal Styling */
+.order-modal-overlay {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(15, 23, 42, 0.6);
+  backdrop-filter: blur(8px);
+  z-index: 2000;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 40px 20px;
+  overflow-y: auto;
+}
+.order-modal-overlay.active {
+  display: flex;
+}
+.order-modal {
+  background: var(--card);
+  border-radius: 20px;
+  width: 100%;
+  max-width: 800px;
+  box-shadow: var(--shadow-xl);
+  overflow: hidden;
+  border: 1px solid var(--border);
+  animation: modalSlide 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+@keyframes modalSlide {
+  from { transform: translateY(-20px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+.order-modal-header {
+  background: var(--foreground);
+  color: #fff;
+  padding: 24px 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.order-modal-header h3 { font-size: 1.3rem; color: #fff; }
+.order-modal-close {
+  background: rgba(255, 255, 255, 0.15);
+  border: none;
+  color: #fff;
+  font-size: 24px;
+  cursor: pointer;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+}
+.order-modal-close:hover { background: rgba(255, 255, 255, 0.3); }
+.order-modal-body { padding: 30px; }
+
+.order-info-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 30px;
+}
+.order-info-item {
+  background: var(--background);
+  padding: 16px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+}
+.order-info-item .label {
+  font-size: 0.75rem;
+  color: var(--muted-foreground);
+  font-weight: 700;
+  margin-bottom: 4px;
+  text-transform: uppercase;
+}
+.order-info-item .value {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--foreground);
+}
+
+.settings-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px;
+}
+.about-textarea {
+  width: 100%;
+  min-height: 200px;
+  padding: 15px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  resize: vertical;
+  outline: none;
+  line-height: 1.8;
+  transition: all 0.2s;
+}
+.about-textarea:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(0, 82, 255, 0.15);
+}
+.char-count { text-align: left; font-size: 12px; color: var(--muted-foreground); margin-top: 5px; }
+.email-display {
+  background: var(--background);
+  padding: 12px 16px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  font-size: 0.95rem;
+  color: var(--muted-foreground);
+  cursor: not-allowed;
+}
+
+.feature-edit-row {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: var(--shadow-sm);
+}
+
+.subservice-edit-box {
+  background: var(--background);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: var(--shadow-sm);
+  transition: all 0.2s;
+}
+.subservice-edit-box:hover {
+  border-color: var(--accent);
+  box-shadow: var(--shadow-md);
+}
+
+/* Responsive CSS Rules */
+@media (max-width: 1024px) {
+  .sidebar {
+    transform: translateX(280px); /* Hide sidebar offscreen on RTL */
+  }
+  .sidebar.active {
+    transform: translateX(0);
+  }
+  .close-sidebar-btn {
+    display: flex;
+  }
+  .main-content {
+    margin-right: 0;
+  }
+  .mobile-header {
+    display: flex;
+  }
+  .desktop-header {
+    display: none;
+  }
+  .content-container {
+    padding: 24px 20px;
+  }
+}
+
+@media (max-width: 768px) {
+  .form-row, .form-row.three-col {
+    grid-template-columns: 1fr;
+  }
+  .order-info-grid, .settings-grid {
+    grid-template-columns: 1fr;
+  }
+  .stats-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
+</head>
+<body>
+
+<!-- Mobile Header -->
+<header class="mobile-header">
+    <button class="menu-toggle" onclick="toggleSidebar()">☰</button>
+    <h2>HOUSE KEY</h2>
+    <a href="index.html" class="back-link">الموقع</a>
+</header>
+
+<div class="dashboard-wrapper">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <span class="close-sidebar-btn" onclick="toggleSidebar()">&times;</span>
+            <div class="logo-area">
+                <img src="Logo.png" alt="Logo" class="logo-img" onerror="this.style.display='none'">
+                <h2>HOUSE KEY</h2>
+            </div>
+            <div class="admin-badge-container">
+                <span class="admin-avatar">👤</span>
+                <div class="admin-info">
+                    <h4 id="sidebar-admin-name">المدير العام</h4>
+                    <span class="badge">مسؤول النظام</span>
+                </div>
+            </div>
+        </div>
+        
+        <nav class="sidebar-nav">
+            <div class="nav-item active" onclick="switchAdminTab('users')">
+                <span class="icon">👥</span>
+                <span class="title">الحسابات المسجلة</span>
+            </div>
+            <div class="nav-item" onclick="switchAdminTab('inspections')">
+                <span class="icon">🔍</span>
+                <span class="title">طلبات المعاينة</span>
+                <span id="insp-count" class="tab-count" style="display:none;"></span>
+            </div>
+            <div class="nav-item" onclick="switchAdminTab('orders')">
+                <span class="icon">📦</span>
+                <span class="title">الأوردرات</span>
+                <span id="orders-count" class="tab-count" style="display:none;"></span>
+            </div>
+            <div class="nav-item" onclick="switchAdminTab('reviews')">
+                <span class="icon">⭐</span>
+                <span class="title">تقييمات العملاء</span>
+                <span id="reviews-count" class="tab-count" style="display:none;"></span>
+            </div>
+            <div class="nav-item" onclick="switchAdminTab('services')">
+                <span class="icon">🛠️</span>
+                <span class="title">إدارة الخدمات</span>
+            </div>
+            <div class="nav-item" onclick="switchAdminTab('portfolio')">
+                <span class="icon">🏗️</span>
+                <span class="title">معرض الأعمال</span>
+            </div>
+            <div class="nav-item" onclick="switchAdminTab('settings')">
+                <span class="icon">⚙️</span>
+                <span class="title">الإعدادات</span>
+            </div>
+        </nav>
+        
+        <div class="sidebar-footer">
+            <a href="index.html" class="btn-back-website">🌐 العودة للموقع</a>
+        </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+        <!-- Top bar (Desktop only) -->
+        <header class="desktop-header">
+            <div class="header-title-area">
+                <h1 id="current-section-title">الحسابات المسجلة</h1>
+            </div>
+            <div class="header-actions">
+                <a href="index.html" class="btn-outline">🌐 العودة للموقع</a>
+            </div>
+        </header>
+
+        <div class="content-container">
+            <div id="loader" class="loader">
+                <div class="spinner"></div>
+                <p style="margin-top: 10px;">جاري التحقق من الصلاحيات وجلب البيانات...</p>
+            </div>
+            <div id="error-msg" class="error" style="display:none;"></div>
+
+            <div id="main-content" class="content">
+                <!-- Stats Grid -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: rgba(0, 82, 255, 0.1); color: var(--accent);">👥</div>
+                        <div class="stat-details">
+                            <span class="stat-title">إجمالي العملاء</span>
+                            <h3 class="stat-value" id="stat-total-users">-</h3>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: rgba(245, 158, 11, 0.1); color: var(--warning);">🔍</div>
+                        <div class="stat-details">
+                            <span class="stat-title">معاينات قيد الانتظار</span>
+                            <h3 class="stat-value" id="stat-pending-inspections">-</h3>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: rgba(16, 185, 129, 0.1); color: var(--success);">📦</div>
+                        <div class="stat-details">
+                            <span class="stat-title">أوردرات نشطة</span>
+                            <h3 class="stat-value" id="stat-active-orders">-</h3>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: rgba(99, 102, 241, 0.1); color: #6366f1;">⭐</div>
+                        <div class="stat-details">
+                            <span class="stat-title">تقييمات منشورة</span>
+                            <h3 class="stat-value" id="stat-total-reviews">-</h3>
+                        </div>
+                    </div>
+                </div>
+
+        <!-- Users Section -->
+        <div id="users-section" class="admin-section active">
+            <h3 class="section-title">الحسابات المسجلة (المستخدمين)</h3>
+            <div class="table-wrapper">
+                <table>
+                    <thead><tr>
+                        <th>ID العميل</th><th>الاسم</th><th>الرقم القومي</th><th>رقم الهاتف</th><th>البريد الإلكتروني</th><th>الرتبة</th><th>الإجراءات</th>
+                    </tr></thead>
+                    <tbody id="users-table"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Inspections Section -->
+        <div id="inspections-section" class="admin-section">
+            <h3 class="section-title">طلبات المعاينة</h3>
+            <div class="table-wrapper">
+                <table>
+                    <thead><tr>
+                        <th>ID العميل</th><th>اسم العميل</th><th>رقم الهاتف</th><th>عنوان العقار</th><th>المساحة</th><th>نوع العقار</th><th>تاريخ المعاينة</th><th>ملاحظات</th><th>تاريخ الطلب</th><th>الحالة</th>
+                    </tr></thead>
+                    <tbody id="inspections-table"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Orders Section -->
+        <div id="orders-section" class="admin-section">
+            <div class="order-form-card">
+                <h3>📝 إنشاء أوردر جديد</h3>
+                <form id="order-form" onsubmit="return false;">
+                    <div class="form-row">
+                        <div class="form-group-admin">
+                            <label>ID العميل (رقم العميل)</label>
+                            <input type="number" id="order-member-id" placeholder="مثال: 5" required>
+                        </div>
+                        <div class="form-group-admin">
+                            <label>نوع الأوردر</label>
+                            <select id="order-type" required>
+                                <option value="">-- اختر النوع --</option>
+                                <option value="تشطيب">تشطيب</option>
+                                <option value="صيانة">صيانة</option>
+                                <option value="تجديد">تجديد</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row three-col">
+                        <div class="form-group-admin">
+                            <label>الميزانية (Budget)</label>
+                            <input type="number" id="order-budget" placeholder="مثال: 50000 جنيه" required>
+                        </div>
+                        <div class="form-group-admin">
+                            <label>العربون (Deposit)</label>
+                            <input type="number" id="order-deposit" placeholder="مثال: 10000 جنيه" required>
+                        </div>
+                        <div class="form-group-admin">
+                            <label>طريقة الدفع</label>
+                            <select id="order-payment" required>
+                                <option value="">-- اختر --</option>
+                                <option value="كاش">كاش</option>
+                                <option value="تحويل بنكي">تحويل بنكي</option>
+                                <option value="فودافون كاش">فودافون كاش</option>
+                                <option value="انستاباي">انستاباي</option>
+                                <option value="تقسيط">تقسيط</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group-admin">
+                            <label>معاد التسليم</label>
+                            <input type="date" id="order-delivery-date" required>
+                        </div>
+                        <div class="form-group-admin">
+                            <label>&nbsp;</label>
+                        </div>
+                    </div>
+                    <div class="form-group-admin" style="margin-bottom:15px;">
+                        <label>تفاصيل الأوردر</label>
+                        <textarea id="order-details" placeholder="اكتب تفاصيل الأوردر هنا... (مثال: تشطيب شقة 150 متر - 3 غرف - مطبخ - 2 حمام)"></textarea>
+                    </div>
+                    <button class="btn-submit-order" id="order-submit-btn" onclick="submitOrder()">إنشاء الأوردر</button>
+                    <div id="order-msg" class="order-msg"></div>
+                </form>
+            </div>
+
+            <hr class="divider">
+
+            <h3 class="section-title">جميع الأوردرات</h3>
+            <div class="table-wrapper">
+                <table>
+                    <thead><tr>
+                        <th>Order ID</th><th>ID العميل</th><th>اسم العميل</th><th>النوع</th><th>الميزانية</th><th>العربون</th><th>الدفع</th><th>التسليم</th><th>التقدم</th><th>الحالة</th><th>إجراء</th>
+                    </tr></thead>
+                    <tbody id="orders-table"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Reviews Section -->
+        <div id="reviews-section" class="admin-section">
+            <h3 class="section-title">⭐ تقييمات العملاء وآرائهم</h3>
+            
+            <div style="background: rgba(255,255,255,0.05); padding: 1.25rem; border-radius: 12px; border: 1px solid rgba(255,255,255,0.1); margin-bottom: 1.5rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap;">
+                <div>
+                    <h4 style="margin: 0 0 5px 0; font-size: 1.05rem; font-weight: 700;">🔄 حركة آراء العملاء في الصفحة الرئيسية</h4>
+                    <p style="margin: 0; font-size: 0.85rem; color: #94a3b8;">حدد ما إذا كنت تريد جعل آراء العملاء تتحرك تلقائياً (شريط متحرك) أو تظهر ثابتة كشبكة.</p>
+                </div>
+                <div style="display: flex; align-items: center; gap: 10px;">
+                    <span id="reviews-scroll-status-badge" class="badge" style="background: #ecfdf5; color: #047857; border: 1px solid #a7f3d0;">متحركة</span>
+                    <button id="btn-toggle-reviews-scroll" class="btn-details" onclick="toggleReviewsScrollSetting()">تعطيل الحركة</button>
+                </div>
+            </div>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead><tr>
+                        <th>Order ID</th><th>اسم العميل</th><th>التقييم</th><th>التعليق</th><th>تاريخ التسليم</th><th>الحالة بالصفحة الرئيسية</th><th>إجراء</th>
+                    </tr></thead>
+                    <tbody id="reviews-table"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Services Section -->
+        <div id="services-section" class="admin-section">
+            <h3 class="section-title">🛠️ إدارة قسم الخدمات</h3>
+            
+            <div class="order-form-card">
+                <h3 id="service-form-title">➕ إضافة خدمة جديدة</h3>
+                <form id="service-form" onsubmit="return false;">
+                    <input type="hidden" id="service-id">
+                    <div class="form-row">
+                        <div class="form-group-admin">
+                            <label>اسم الخدمة</label>
+                            <input type="text" id="service-name" placeholder="مثال: التصميم الداخلي" required>
+                        </div>
+                        <div class="form-group-admin">
+                            <label>رابط الصورة (Image URL)</label>
+                            <input type="url" id="service-image" placeholder="مثال: https://images.unsplash.com/photo-..." required>
+                        </div>
+                    </div>
+                    <div class="form-group-admin" style="margin-bottom:15px;">
+                        <label>وصف الخدمة</label>
+                        <textarea id="service-desc" placeholder="اكتب وصف الخدمة القصير هنا..." required></textarea>
+                    </div>
+                    <div style="display: flex; gap: 10px;">
+                        <button class="btn-submit-order" id="service-submit-btn" onclick="saveService()">حفظ الخدمة</button>
+                        <button class="btn-submit-order" id="service-cancel-btn" style="background: #64748b; display: none;" onclick="cancelEditService()">إلغاء التعديل</button>
+                    </div>
+                    <div id="service-msg" class="order-msg"></div>
+                </form>
+            </div>
+
+            <h3 class="section-title" style="margin-top: 30px;">الخدمات الحالية</h3>
+            <div class="table-wrapper">
+                <table>
+                    <thead><tr>
+                        <th>ID</th><th>الصورة</th><th>اسم الخدمة</th><th>الوصف</th><th>إجراء</th>
+                    </tr></thead>
+                    <tbody id="services-table"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Portfolio Section -->
+        <div id="portfolio-section" class="admin-section">
+            <h3 class="section-title">🏗️ إدارة معرض الأعمال</h3>
+
+            <!-- Add Project Form -->
+            <div class="settings-card" style="margin-bottom:2rem;">
+                <h3>➕ إضافة مشروع جديد</h3>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:1rem;">
+                    <div>
+                        <label style="font-size:0.85rem;color:var(--text-secondary);display:block;margin-bottom:4px;">اسم المشروع (عربي) *</label>
+                        <input type="text" id="pf-title-ar" placeholder="مثال: تشطيب شقة المهندسين" style="width:100%;padding:10px;border-radius:8px;border:1px solid var(--border);background:var(--input);color:var(--foreground);">
+                    </div>
+                    <div>
+                        <label style="font-size:0.85rem;color:var(--text-secondary);display:block;margin-bottom:4px;">اسم المشروع (English)</label>
+                        <input type="text" id="pf-title-en" placeholder="e.g. Mohandiseen Apartment" style="width:100%;padding:10px;border-radius:8px;border:1px solid var(--border);background:var(--input);color:var(--foreground);">
+                    </div>
+                    <div style="grid-column:1/-1;">
+                        <label style="font-size:0.85rem;color:var(--text-secondary);display:block;margin-bottom:4px;">الوصف (عربي)</label>
+                        <textarea id="pf-desc-ar" rows="2" placeholder="وصف مختصر عن المشروع..." style="width:100%;padding:10px;border-radius:8px;border:1px solid var(--border);background:var(--input);color:var(--foreground);resize:vertical;"></textarea>
+                    </div>
+                    <div style="grid-column:1/-1;">
+                        <label style="font-size:0.85rem;color:var(--text-secondary);display:block;margin-bottom:4px;">الوصف (English)</label>
+                        <textarea id="pf-desc-en" rows="2" placeholder="Brief description in English..." style="width:100%;padding:10px;border-radius:8px;border:1px solid var(--border);background:var(--input);color:var(--foreground);resize:vertical;"></textarea>
+                    </div>
+                    <div>
+                        <label style="font-size:0.85rem;color:var(--text-secondary);display:block;margin-bottom:4px;">الصورة الرئيسية *</label>
+                        <input type="file" id="pf-main-img" accept="image/*" style="width:100%;padding:8px;border-radius:8px;border:1px solid var(--border);background:var(--input);color:var(--foreground);">
+                        <div id="pf-main-preview" style="margin-top:8px;"></div>
+                    </div>
+                    <div>
+                        <label style="font-size:0.85rem;color:var(--text-secondary);display:block;margin-bottom:4px;">صور إضافية للمشروع (يمكن اختيار أكثر من صورة)</label>
+                        <input type="file" id="pf-gallery-imgs" accept="image/*" multiple style="width:100%;padding:8px;border-radius:8px;border:1px solid var(--border);background:var(--input);color:var(--foreground);">
+                        <div id="pf-gallery-preview" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;"></div>
+                    </div>
+                </div>
+                <div id="pf-add-msg" style="margin-top:12px;font-size:0.9rem;min-height:22px;"></div>
+                <button onclick="addPortfolioProject()" style="margin-top:1rem;padding:10px 28px;background:var(--accent);color:#fff;border:none;border-radius:8px;cursor:pointer;font-weight:600;">💾 حفظ المشروع</button>
+            </div>
+
+            <!-- Projects Table -->
+            <h3 class="section-title" style="margin-top:0;">المشاريع الحالية</h3>
+            <div class="table-wrapper">
+                <table>
+                    <thead><tr>
+                        <th>الصورة</th><th>الاسم (عربي)</th><th>الاسم (EN)</th><th>الوصف</th><th>إجراء</th>
+                    </tr></thead>
+                    <tbody id="portfolio-table"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Edit Portfolio Modal -->
+        <div id="edit-portfolio-modal" style="display:none;position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,0.7);backdrop-filter:blur(6px);align-items:center;justify-content:center;padding:20px;">
+            <div style="background:var(--card);border-radius:20px;max-width:700px;width:100%;padding:2rem;position:relative;max-height:90vh;overflow-y:auto;border:1px solid var(--border);">
+                <button onclick="closeEditPortfolioModal()" style="position:absolute;top:12px;right:12px;background:rgba(255,255,255,0.1);border:none;border-radius:50%;width:32px;height:32px;color:var(--foreground);cursor:pointer;font-size:1.1rem;">✕</button>
+                <h3 style="margin-bottom:1.5rem;">✏️ تعديل المشروع</h3>
+                <input type="hidden" id="edit-pf-id">
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;">
+                    <div>
+                        <label style="font-size:0.85rem;color:var(--text-secondary);display:block;margin-bottom:4px;">الاسم (عربي) *</label>
+                        <input type="text" id="edit-pf-title-ar" style="width:100%;padding:10px;border-radius:8px;border:1px solid var(--border);background:var(--input);color:var(--foreground);">
+                    </div>
+                    <div>
+                        <label style="font-size:0.85rem;color:var(--text-secondary);display:block;margin-bottom:4px;">الاسم (English)</label>
+                        <input type="text" id="edit-pf-title-en" style="width:100%;padding:10px;border-radius:8px;border:1px solid var(--border);background:var(--input);color:var(--foreground);">
+                    </div>
+                    <div style="grid-column:1/-1;">
+                        <label style="font-size:0.85rem;color:var(--text-secondary);display:block;margin-bottom:4px;">الوصف (عربي)</label>
+                        <textarea id="edit-pf-desc-ar" rows="2" style="width:100%;padding:10px;border-radius:8px;border:1px solid var(--border);background:var(--input);color:var(--foreground);resize:vertical;"></textarea>
+                    </div>
+                    <div style="grid-column:1/-1;">
+                        <label style="font-size:0.85rem;color:var(--text-secondary);display:block;margin-bottom:4px;">الوصف (English)</label>
+                        <textarea id="edit-pf-desc-en" rows="2" style="width:100%;padding:10px;border-radius:8px;border:1px solid var(--border);background:var(--input);color:var(--foreground);resize:vertical;"></textarea>
+                    </div>
+                    <div>
+                        <label style="font-size:0.85rem;color:var(--text-secondary);display:block;margin-bottom:4px;">تغيير الصورة الرئيسية (اتركه فارغاً للاحتفاظ بالحالية)</label>
+                        <input type="file" id="edit-pf-main-img" accept="image/*" style="width:100%;padding:8px;border-radius:8px;border:1px solid var(--border);background:var(--input);color:var(--foreground);">
+                        <img id="edit-pf-main-preview" src="" style="width:100%;height:120px;object-fit:cover;border-radius:8px;margin-top:8px;display:none;">
+                    </div>
+                    <div>
+                        <label style="font-size:0.85rem;color:var(--text-secondary);display:block;margin-bottom:4px;">إضافة صور إضافية جديدة</label>
+                        <input type="file" id="edit-pf-gallery-imgs" accept="image/*" multiple style="width:100%;padding:8px;border-radius:8px;border:1px solid var(--border);background:var(--input);color:var(--foreground);">
+                        <div id="edit-gallery-current" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;"></div>
+                    </div>
+                </div>
+                <div id="pf-edit-msg" style="margin-top:12px;font-size:0.9rem;min-height:22px;"></div>
+                <button onclick="saveEditPortfolioProject()" style="margin-top:1rem;padding:10px 28px;background:var(--accent);color:#fff;border:none;border-radius:8px;cursor:pointer;font-weight:600;">💾 حفظ التعديلات</button>
+            </div>
+        </div>
+
+        <!-- Settings Section -->
+        <div id="settings-section" class="admin-section">
+            <h3 class="section-title">⚙️ إعدادات لوحة التحكم</h3>
+            <div class="settings-grid">
+                <!-- Admin Profile Card -->
+                <div class="settings-card">
+                    <h3>👤 بيانات المدير</h3>
+                    <div class="form-group-admin">
+                        <label>الاسم</label>
+                        <input type="text" id="admin-name" placeholder="اسم المدير">
+                    </div>
+                    <div class="form-group-admin">
+                        <label>رقم الهاتف</label>
+                        <input type="text" id="admin-phone" placeholder="رقم الهاتف">
+                    </div>
+                    <div class="form-group-admin">
+                        <label>الرقم القومي</label>
+                        <input type="text" id="admin-nid" placeholder="الرقم القومي">
+                    </div>
+                    <div class="form-group-admin">
+                        <label>البريد الإلكتروني (غير قابل للتعديل)</label>
+                        <div class="email-display" id="admin-email-display">-</div>
+                    </div>
+                    <button class="btn-save-settings" id="admin-profile-btn" onclick="saveAdminProfile()">💾 حفظ التعديلات</button>
+                    <div id="admin-profile-msg" class="order-msg" style="margin-top:10px;"></div>
+                </div>
+
+                <!-- Inspection Fee Settings Card -->
+                <div class="settings-card">
+                    <h3>📋 إعداد سعر تكلفة المعاينة</h3>
+                    <p style="font-size:13px; color:#666; margin-bottom:15px;">حدد سعر المعاينة الافتراضي الذي يظهر للعميل عند حجز معاينة جديدة. (اكتب 0 أو اتركه فارغاً لتظهر كمعاينة مجانية).</p>
+                    <div class="form-group-admin" style="margin-bottom: 15px;">
+                        <label>تكلفة المعاينة (بالجنيه المصري)</label>
+                        <input type="text" id="setting-inspection-fee" placeholder="مثال: 150 أو مجانية">
+                    </div>
+                    <button class="btn-save-settings" id="inspection-fee-btn" onclick="saveInspectionFee()">💾 حفظ التعديلات</button>
+                    <div id="inspection-fee-msg" class="order-msg" style="margin-top:10px;"></div>
+                </div>
+
+                <!-- About Us Card -->
+                <div class="settings-card">
+                    <h3>📝 وصف "من نحن" - الصفحة الرئيسية</h3>
+                    <p style="font-size:13px; color:#666; margin-bottom:12px;">هذا النص يظهر في قسم "من نحن" في الصفحة الرئيسية للموقع. اكتب وصفاً احترافياً عن الشركة وخدماتها.</p>
+                    <textarea class="about-textarea" id="about-us-text" placeholder="اكتب وصف الشركة هنا... (مثال: نحن شركة HOUSE KEY متخصصون في أعمال التشطيبات والتصميم الداخلي...)" oninput="updateCharCount()"></textarea>
+                    <div class="char-count" id="about-char-count">0 حرف</div>
+                    
+                    <div class="form-group-admin" style="margin-top: 15px; margin-bottom: 15px;">
+                        <label>رقم الواتساب للتواصل (مثال: 201000000000)</label>
+                        <input type="text" id="whatsapp-number-input" placeholder="رقم الهاتف بكود الدولة">
+                    </div>
+
+                    <button class="btn-save-settings" id="about-us-btn" onclick="saveAboutUs()">💾 حفظ وتحديث</button>
+                    <div id="about-us-msg" class="order-msg" style="margin-top:10px;"></div>
+                </div>
+
+                <!-- About Us Features Card -->
+                <div class="settings-card" style="grid-column: 1 / -1; margin-top: 10px;">
+                    <h3>✨ مميزات الشركة (قسم "من نحن")</h3>
+                    <p style="font-size:13px; color:#666; margin-bottom:20px;">يمكنك تعديل الأيقونة (رمز تعبيري Emoji)، العنوان، والوصف للمميزات الأربعة المعروضة في الصفحة الرئيسية.</p>
+                    <div id="features-editor-container">
+                        <!-- Feature 1 -->
+                        <div class="feature-edit-row" style="display: grid; grid-template-columns: 80px 200px 1fr; gap: 15px; margin-bottom: 20px; align-items: flex-end; border-bottom: 1px dashed #e2e8f0; padding-bottom: 15px;">
+                            <div class="form-group-admin">
+                                <label style="font-size:12px; margin-bottom:4px;">أيقونة (Emoji)</label>
+                                <input type="text" id="feature-1-icon" placeholder="🏠" style="text-align: center; font-size: 18px;" maxlength="4">
+                            </div>
+                            <div class="form-group-admin">
+                                <label style="font-size:12px; margin-bottom:4px;">العنوان</label>
+                                <input type="text" id="feature-1-title" placeholder="العنوان">
+                            </div>
+                            <div class="form-group-admin">
+                                <label style="font-size:12px; margin-bottom:4px;">الوصف</label>
+                                <input type="text" id="feature-1-desc" placeholder="الوصف القصير الموضح للميزة">
+                            </div>
+                        </div>
+                        <!-- Feature 2 -->
+                        <div class="feature-edit-row" style="display: grid; grid-template-columns: 80px 200px 1fr; gap: 15px; margin-bottom: 20px; align-items: flex-end; border-bottom: 1px dashed #e2e8f0; padding-bottom: 15px;">
+                            <div class="form-group-admin">
+                                <label style="font-size:12px; margin-bottom:4px;">أيقونة (Emoji)</label>
+                                <input type="text" id="feature-2-icon" placeholder="🛠️" style="text-align: center; font-size: 18px;" maxlength="4">
+                            </div>
+                            <div class="form-group-admin">
+                                <label style="font-size:12px; margin-bottom:4px;">العنوان</label>
+                                <input type="text" id="feature-2-title" placeholder="العنوان">
+                            </div>
+                            <div class="form-group-admin">
+                                <label style="font-size:12px; margin-bottom:4px;">الوصف</label>
+                                <input type="text" id="feature-2-desc" placeholder="الوصف القصير الموضح للميزة">
+                            </div>
+                        </div>
+                        <!-- Feature 3 -->
+                        <div class="feature-edit-row" style="display: grid; grid-template-columns: 80px 200px 1fr; gap: 15px; margin-bottom: 20px; align-items: flex-end; border-bottom: 1px dashed #e2e8f0; padding-bottom: 15px;">
+                            <div class="form-group-admin">
+                                <label style="font-size:12px; margin-bottom:4px;">أيقونة (Emoji)</label>
+                                <input type="text" id="feature-3-icon" placeholder="⭐" style="text-align: center; font-size: 18px;" maxlength="4">
+                            </div>
+                            <div class="form-group-admin">
+                                <label style="font-size:12px; margin-bottom:4px;">العنوان</label>
+                                <input type="text" id="feature-3-title" placeholder="العنوان">
+                            </div>
+                            <div class="form-group-admin">
+                                <label style="font-size:12px; margin-bottom:4px;">الوصف</label>
+                                <input type="text" id="feature-3-desc" placeholder="الوصف القصير الموضح للميزة">
+                            </div>
+                        </div>
+                        <!-- Feature 4 -->
+                        <div class="feature-edit-row" style="display: grid; grid-template-columns: 80px 200px 1fr; gap: 15px; margin-bottom: 20px; align-items: flex-end; padding-bottom: 5px;">
+                            <div class="form-group-admin">
+                                <label style="font-size:12px; margin-bottom:4px;">أيقونة (Emoji)</label>
+                                <input type="text" id="feature-4-icon" placeholder="📞" style="text-align: center; font-size: 18px;" maxlength="4">
+                            </div>
+                            <div class="form-group-admin">
+                                <label style="font-size:12px; margin-bottom:4px;">العنوان</label>
+                                <input type="text" id="feature-4-title" placeholder="العنوان">
+                            </div>
+                            <div class="form-group-admin">
+                                <label style="font-size:12px; margin-bottom:4px;">الوصف</label>
+                                <input type="text" id="feature-4-desc" placeholder="الوصف القصير الموضح للميزة">
+                            </div>
+                        </div>
+                    </div>
+                    <button class="btn-save-settings" id="save-features-btn" onclick="saveAboutFeatures()">💾 حفظ وتحديث المميزات</button>
+                    <div id="about-features-msg" class="order-msg" style="margin-top:10px;"></div>
+                </div>
+
+                <!-- Service Details Modal Editor Card -->
+                <div class="settings-card" style="grid-column: 1 / -1; margin-top: 20px;">
+                    <h3>✨ إدارة تفاصيل الخدمات (اعرف المزيد)</h3>
+                    <p style="font-size:13px; color:#666; margin-bottom:20px;">اختر الخدمة الرئيسية للتعديل على الوصف والخدمات الفرعية التابعة لها التي تظهر عند الضغط على "اعرف المزيد" في الصفحة الرئيسية.</p>
+                    
+                    <div class="form-group-admin" style="margin-bottom: 20px; max-width: 300px;">
+                        <label>اختر الخدمة الرئيسية للتعامل معها</label>
+                        <select id="details-category-select" onchange="renderCategoryDetailsEditor()" style="cursor: pointer;">
+                            <!-- Populated dynamically -->
+                        </select>
+                    </div>
+
+                    <div class="form-row" style="margin-bottom: 20px;">
+                        <div class="form-group-admin">
+                            <label>الوصف العام للقسم (عربي)</label>
+                            <textarea id="details-desc-ar" class="about-textarea" style="min-height: 100px;" oninput="updateCategoryDescription('ar', this.value)" placeholder="الوصف العام باللغة العربية..."></textarea>
+                        </div>
+                        <div class="form-group-admin">
+                            <label>الوصف العام للقسم (إنجليزي)</label>
+                            <textarea id="details-desc-en" class="about-textarea" style="min-height: 100px;" oninput="updateCategoryDescription('en', this.value)" placeholder="الوصف العام باللغة الإنجليزية..."></textarea>
+                        </div>
+                    </div>
+
+                    <h4 style="color: #0B4F8A; margin-bottom: 15px; font-size: 16px; border-bottom: 2px solid #e2e8f0; padding-bottom: 8px;">🛠️ قائمة الخدمات الفرعية المندرجة:</h4>
+                    
+                    <div id="subservices-editor-list" style="margin-bottom: 20px;">
+                        <!-- Generated dynamically -->
+                    </div>
+
+                    <div style="display: flex; gap: 15px; margin-bottom: 20px;">
+                        <button class="btn-save-settings" style="background: #059669; width: auto; padding: 12px 25px; margin: 0;" onclick="addSubService()">➕ إضافة خدمة فرعية جديدة</button>
+                    </div>
+
+                    <button class="btn-save-settings" id="save-details-btn" onclick="saveServiceDetailsAdmin()">💾 حفظ وتحديث تفاصيل الخدمات</button>
+                    <div id="service-details-msg" class="order-msg" style="margin-top:10px;"></div>
+                </div> <!-- /settings-card -->
+            </div> <!-- /settings-grid -->
+        </div> <!-- /settings-section -->
+    </div> <!-- /main-content -->
+</div> <!-- /content-container -->
+</main> <!-- /main-content wrapper -->
+</div> <!-- /dashboard-wrapper -->
+
+<!-- Order Detail Modal -->
+<div id="order-detail-modal" class="order-modal-overlay">
+    <div class="order-modal">
+        <div class="order-modal-header">
+            <h3 id="modal-order-title">تفاصيل الأوردر</h3>
+            <button class="order-modal-close" onclick="closeOrderModal()">&times;</button>
+        </div>
+        <div class="order-modal-body">
+            <div id="modal-order-info" class="order-info-grid"></div>
+
+            <!-- Progress Section -->
+            <div class="progress-section">
+                <h4>📊 نسبة التقدم</h4>
+                <div class="progress-container" style="margin-bottom:10px;">
+                    <div id="modal-progress-bar" class="progress-bar mid" style="width:0%">0%</div>
+                </div>
+                <input type="range" id="modal-progress-slider" class="progress-slider" min="0" max="100" value="0" oninput="updateProgressPreview(this.value)">
+                <div class="progress-value" id="modal-progress-value">0%</div>
+                <button class="btn-save-progress" onclick="saveProgress()">💾 حفظ التقدم</button>
+            </div>
+
+            <!-- Add Update Section -->
+            <div class="update-section">
+                <h4>📝 إضافة تحديث يومي</h4>
+                <textarea id="update-text" placeholder="اكتب إيه اللي اتعمل النهارده... (مثال: تم تركيب السيراميك في الحمامين وبدأنا في دهان الغرف)"></textarea>
+                <div class="file-upload-area" id="upload-area">
+                    <div class="upload-icon">📸</div>
+                    <p>اضغط هنا أو اسحب الصور لرفعها</p>
+                    <input type="file" id="update-images" accept="image/*" multiple onchange="previewUploadedImages(this)">
+                </div>
+                <div class="preview-images" id="preview-container"></div>
+                <button class="btn-add-update" id="btn-add-update" onclick="addDailyUpdate()">➕ إضافة التحديث</button>
+                <div id="update-msg" class="order-msg" style="margin-top:10px;"></div>
+            </div>
+
+            <!-- Timeline -->
+            <div class="timeline-section">
+                <h4>📅 سجل التحديثات</h4>
+                <div id="updates-timeline" class="timeline"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Image Lightbox -->
+<div id="lightbox" class="lightbox" onclick="closeLightbox()">
+    <img id="lightbox-img" src="" alt="">
+</div>
+
+<!-- Supabase SDK -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+    const _supabase = supabase.createClient(
+        'https://lizftsdfrhetkisaoate.supabase.co',
+        'sb_publishable_lZDD3vzFjahf7elFsMsA9g_BtkQ1VFc'
+    );
+    const ADMIN_EMAIL = 'mamounmohamed902@gmail.com';
+    let currentOrderId = null;
+    let selectedFiles = [];
+
+    // --- Mobile Sidebar Toggle ---
+    function toggleSidebar() {
+        const sidebar = document.getElementById('sidebar');
+        if (sidebar) sidebar.classList.toggle('active');
+    }
+
+    // --- Tab Switching ---
+    function switchAdminTab(tab) {
+        document.querySelectorAll('.nav-item').forEach(t => t.classList.remove('active'));
+        document.querySelectorAll('.admin-section').forEach(s => s.classList.remove('active'));
+        
+        // Hide mobile sidebar if open
+        const sidebar = document.getElementById('sidebar');
+        if (sidebar) sidebar.classList.remove('active');
+        
+        const titleEl = document.getElementById('current-section-title');
+        const navItems = document.querySelectorAll('.nav-item');
+        
+        if (tab === 'users') { 
+            navItems[0].classList.add('active'); 
+            document.getElementById('users-section').classList.add('active'); 
+            if (titleEl) titleEl.innerText = '👥 الحسابات المسجلة (المستخدمين)';
+        }
+        else if (tab === 'inspections') { 
+            navItems[1].classList.add('active'); 
+            document.getElementById('inspections-section').classList.add('active'); 
+            if (titleEl) titleEl.innerText = '🔍 طلبات المعاينة';
+        }
+        else if (tab === 'orders') { 
+            navItems[2].classList.add('active'); 
+            document.getElementById('orders-section').classList.add('active'); 
+            if (titleEl) titleEl.innerText = '📦 إدارة الأوردرات والمشاريع';
+        }
+        else if (tab === 'reviews') { 
+            navItems[3].classList.add('active'); 
+            document.getElementById('reviews-section').classList.add('active'); 
+            if (titleEl) titleEl.innerText = '⭐ تقييمات العملاء وآرائهم';
+        }
+        else if (tab === 'services') { 
+            navItems[4].classList.add('active'); 
+            document.getElementById('services-section').classList.add('active'); 
+            if (titleEl) titleEl.innerText = '🛠️ إدارة قسم الخدمات الرئيسية';
+            loadServicesAdmin(); 
+        }
+        else if (tab === 'portfolio') { 
+            navItems[5].classList.add('active'); 
+            document.getElementById('portfolio-section').classList.add('active'); 
+            if (titleEl) titleEl.innerText = '🏗️ إدارة معرض الأعمال';
+            loadPortfolioAdmin();
+        }
+        else if (tab === 'settings') { 
+            navItems[6].classList.add('active'); 
+            document.getElementById('settings-section').classList.add('active'); 
+            if (titleEl) titleEl.innerText = '⚙️ إعدادات لوحة التحكم والموقع';
+        }
+    }
+
+    // --- Services Functions ---
+    async function loadServicesAdmin() {
+        const { data: services, error } = await _supabase.from('services').select('*').order('created_at', { ascending: true });
+        const table = document.getElementById('services-table');
+        table.innerHTML = '';
+        if (error) {
+            console.error(error);
+            table.innerHTML = '<tr><td colspan="5" style="text-align:center;color:red">حدث خطأ في جلب الخدمات. الرجاء التأكد من إنشاء الجدول.</td></tr>';
+            return;
+        }
+        if (services && services.length > 0) {
+            services.forEach(service => {
+                table.innerHTML += `
+                    <tr>
+                        <td><span class="badge">#${service.id}</span></td>
+                        <td><img src="${service.image_url}" style="width: 50px; height: 50px; border-radius: 8px; object-fit: cover;"></td>
+                        <td><strong>${service.name}</strong></td>
+                        <td style="max-width: 300px;">${service.description}</td>
+                        <td>
+                            <button class="btn-details" onclick="editService(${service.id}, '${service.name.replace(/'/g, "\\'")}', '${service.description.replace(/'/g, "\\'")}', '${service.image_url.replace(/'/g, "\\'")}')" style="background: #eab308; color: #fff;">✏️ تعديل</button>
+                            <button class="btn-details" onclick="deleteService(${service.id})" style="background: #ef4444; color: #fff;">🗑️ حذف</button>
+                        </td>
+                    </tr>
+                `;
+            });
+        } else {
+            table.innerHTML = '<tr><td colspan="5" style="text-align:center">لا يوجد خدمات مضافة حالياً.</td></tr>';
+        }
+    }
+
+    async function saveService() {
+        const id = document.getElementById('service-id').value;
+        const name = document.getElementById('service-name').value.trim();
+        const desc = document.getElementById('service-desc').value.trim();
+        const image = document.getElementById('service-image').value.trim();
+        const msg = document.getElementById('service-msg');
+        const btn = document.getElementById('service-submit-btn');
+
+        if (!name || !desc || !image) {
+            msg.innerText = 'الرجاء ملء جميع الحقول.';
+            msg.className = 'order-msg error';
+            return;
+        }
+
+        btn.disabled = true;
+        btn.innerText = 'جاري الحفظ...';
+
+        if (id) {
+            // Update
+            const { error } = await _supabase.from('services').update({ name: name, description: desc, image_url: image }).eq('id', id);
+            if (error) {
+                msg.innerText = 'خطأ في التحديث: ' + error.message;
+                msg.className = 'order-msg error';
+            } else {
+                msg.innerText = 'تم التحديث بنجاح!';
+                msg.className = 'order-msg success';
+                cancelEditService();
+                loadServicesAdmin();
+            }
+        } else {
+            // Insert
+            const { error } = await _supabase.from('services').insert([{ name: name, description: desc, image_url: image }]);
+            if (error) {
+                msg.innerText = 'خطأ في الإضافة: ' + error.message;
+                msg.className = 'order-msg error';
+            } else {
+                msg.innerText = 'تم إضافة الخدمة بنجاح!';
+                msg.className = 'order-msg success';
+                cancelEditService();
+                loadServicesAdmin();
+            }
+        }
+        btn.disabled = false;
+        btn.innerText = 'حفظ الخدمة';
+    }
+
+    function editService(id, name, desc, image) {
+        document.getElementById('service-form-title').innerText = '✏️ تعديل الخدمة';
+        document.getElementById('service-id').value = id;
+        document.getElementById('service-name').value = name;
+        document.getElementById('service-desc').value = desc;
+        document.getElementById('service-image').value = image;
+        document.getElementById('service-cancel-btn').style.display = 'inline-block';
+        window.scrollTo({ top: document.getElementById('services-section').offsetTop - 100, behavior: 'smooth' });
+    }
+
+    function cancelEditService() {
+        document.getElementById('service-form-title').innerText = '➕ إضافة خدمة جديدة';
+        document.getElementById('service-id').value = '';
+        document.getElementById('service-name').value = '';
+        document.getElementById('service-desc').value = '';
+        document.getElementById('service-image').value = '';
+        document.getElementById('service-cancel-btn').style.display = 'none';
+    }
+
+    async function deleteService(id) {
+        if (confirm('هل أنت متأكد من حذف هذه الخدمة؟ لا يمكن التراجع عن هذا الإجراء.')) {
+            const { error } = await _supabase.from('services').delete().eq('id', id);
+            if (error) {
+                alert('خطأ في الحذف: ' + error.message);
+            } else {
+                alert('تم الحذف بنجاح!');
+                loadServicesAdmin();
+            }
+        }
+    }
+
+    // --- Inspection Functions ---
+    function getStatusSelect(id, currentStatus) {
+        return `<select class="status-select" onchange="updateInspectionStatus(${id}, this.value)">
+            <option value="pending" ${currentStatus==='pending'?'selected':''}>قيد الانتظار</option>
+            <option value="confirmed" ${currentStatus==='confirmed'?'selected':''}>مؤكد</option>
+            <option value="done" ${currentStatus==='done'?'selected':''}>تم</option>
+            <option value="cancelled" ${currentStatus==='cancelled'?'selected':''}>ملغي</option>
+        </select>`;
+    }
+    async function updateInspectionStatus(id, newStatus) {
+        const { error } = await _supabase.from('inspection_requests').update({ status: newStatus }).eq('id', id);
+        if (error) alert('خطأ: ' + error.message);
+    }
+
+    // --- Order Functions ---
+    function getOrderStatusSelect(orderId, currentStatus) {
+        return `<select class="status-select" onchange="updateOrderStatus(${orderId}, this.value)">
+            <option value="pending" ${currentStatus==='pending'?'selected':''}>قيد الانتظار</option>
+            <option value="in_progress" ${currentStatus==='in_progress'?'selected':''}>جاري التنفيذ</option>
+            <option value="completed" ${currentStatus==='completed'?'selected':''}>مكتمل</option>
+            <option value="cancelled" ${currentStatus==='cancelled'?'selected':''}>ملغي</option>
+        </select>`;
+    }
+    function getOrderTypeBadge(type) { return `<span class="order-type-badge type-${type}">${type}</span>`; }
+
+    function getProgressBar(progress) {
+        const p = progress || 0;
+        let cls = 'low';
+        if (p >= 75) cls = 'full';
+        else if (p >= 50) cls = 'high';
+        else if (p >= 25) cls = 'mid';
+        return `<div class="progress-container"><div class="progress-bar ${cls}" style="width:${p}%">${p}%</div></div>`;
+    }
+
+    async function updateOrderStatus(orderId, newStatus) {
+        const { error } = await _supabase.from('orders').update({ status: newStatus }).eq('order_id', orderId);
+        if (error) alert('خطأ: ' + error.message);
+    }
+
+    async function submitOrder() {
+        const memberId = document.getElementById('order-member-id').value;
+        const orderType = document.getElementById('order-type').value;
+        const budget = document.getElementById('order-budget').value;
+        const deposit = document.getElementById('order-deposit').value;
+        const payment = document.getElementById('order-payment').value;
+        const deliveryDate = document.getElementById('order-delivery-date').value;
+        const details = document.getElementById('order-details').value.trim();
+        const msg = document.getElementById('order-msg');
+        const btn = document.getElementById('order-submit-btn');
+
+        if (!memberId || !orderType || !budget || !deposit || !payment || !deliveryDate) {
+            msg.innerText = 'الرجاء ملء جميع الحقول المطلوبة.';
+            msg.className = 'order-msg error';
+            return;
+        }
+
+        btn.innerText = 'جاري الإنشاء...'; btn.disabled = true; msg.innerText = '';
+
+        const { data: memberData } = await _supabase.from('member').select('full_name').eq('member_id', parseInt(memberId)).single();
+        const memberName = memberData?.full_name || 'غير معروف';
+
+        const { data, error } = await _supabase.from('orders').insert([{
+            member_id: parseInt(memberId),
+            member_name: memberName,
+            order_type: orderType,
+            details: details || null,
+            budget: parseFloat(budget),
+            deposit: parseFloat(deposit),
+            payment_method: payment,
+            delivery_date: deliveryDate,
+            progress: 0,
+            status: 'pending',
+            created_at: new Date().toISOString()
+        }]).select();
+
+        btn.innerText = 'إنشاء الأوردر'; btn.disabled = false;
+
+        if (error) {
+            msg.innerText = 'خطأ: ' + error.message;
+            msg.className = 'order-msg error';
+        } else {
+            msg.innerText = '✅ تم إنشاء الأوردر بنجاح! (Order ID: #' + (data?.[0]?.order_id || '') + ')';
+            msg.className = 'order-msg success';
+            document.getElementById('order-member-id').value = '';
+            document.getElementById('order-type').value = '';
+            document.getElementById('order-budget').value = '';
+            document.getElementById('order-deposit').value = '';
+            document.getElementById('order-payment').value = '';
+            document.getElementById('order-delivery-date').value = '';
+            document.getElementById('order-details').value = '';
+            await loadOrders();
+        }
+    }
+
+    async function loadOrders() {
+        const { data: orders, error } = await _supabase.from('orders').select('*').order('created_at', { ascending: false });
+        const ordersTable = document.getElementById('orders-table');
+        const ordersCount = document.getElementById('orders-count');
+        ordersTable.innerHTML = '';
+
+        const activeCount = (!error && orders) ? orders.filter(o => o.status === 'pending' || o.status === 'in_progress').length : 0;
+        const statActive = document.getElementById('stat-active-orders');
+        if (statActive) statActive.innerText = activeCount;
+
+        if (!error && orders && orders.length > 0) {
+            if (activeCount > 0) { ordersCount.innerText = activeCount; ordersCount.style.display = 'inline'; }
+            else { ordersCount.style.display = 'none'; }
+
+            orders.forEach(order => {
+                const budgetF = order.budget ? parseFloat(order.budget).toLocaleString('en-US') + ' ج' : '-';
+                const depositF = order.deposit ? parseFloat(order.deposit).toLocaleString('en-US') + ' ج' : '-';
+                ordersTable.innerHTML += `
+                    <tr>
+                        <td><span class="badge">#${order.order_id}</span></td>
+                        <td><span class="badge">#${order.member_id}</span></td>
+                        <td><strong>${order.member_name || '-'}</strong></td>
+                        <td>${getOrderTypeBadge(order.order_type)}</td>
+                        <td><strong>${budgetF}</strong></td>
+                        <td>${depositF}</td>
+                        <td>${order.payment_method || '-'}</td>
+                        <td>${order.delivery_date || '-'}</td>
+                        <td style="min-width:120px">${getProgressBar(order.progress)}</td>
+                        <td>${getOrderStatusSelect(order.order_id, order.status)}</td>
+                        <td><button class="btn-details" onclick="openOrderModal(${order.order_id})">📋 تفاصيل</button></td>
+                    </tr>`;
+            });
+        } else {
+            ordersTable.innerHTML = '<tr><td colspan="11" style="text-align:center">لا يوجد أوردرات بعد</td></tr>';
+            ordersCount.style.display = 'none';
+        }
+    }
+
+    // --- Order Detail Modal ---
+    async function openOrderModal(orderId) {
+        currentOrderId = orderId;
+        const modal = document.getElementById('order-detail-modal');
+        modal.classList.add('active');
+
+        // Fetch order
+        const { data: order } = await _supabase.from('orders').select('*').eq('order_id', orderId).single();
+        if (!order) return;
+
+        document.getElementById('modal-order-title').innerText = `تفاصيل الأوردر #${order.order_id}`;
+
+        const budgetF = order.budget ? parseFloat(order.budget).toLocaleString('en-US') + ' جنيه' : '-';
+        const depositF = order.deposit ? parseFloat(order.deposit).toLocaleString('en-US') + ' جنيه' : '-';
+        const remaining = (order.budget && order.deposit) ? (parseFloat(order.budget) - parseFloat(order.deposit)).toLocaleString('en-US') + ' جنيه' : '-';
+        const statusLabels = { pending: 'قيد الانتظار', in_progress: 'جاري التنفيذ', completed: 'مكتمل', cancelled: 'ملغي' };
+
+        document.getElementById('modal-order-info').innerHTML = `
+            <div class="order-info-item"><div class="label">العميل</div><div class="value">${order.member_name} (#${order.member_id})</div></div>
+            <div class="order-info-item"><div class="label">النوع</div><div class="value">${getOrderTypeBadge(order.order_type)}</div></div>
+            <div class="order-info-item"><div class="label">الميزانية</div><div class="value">${budgetF}</div></div>
+            <div class="order-info-item"><div class="label">العربون</div><div class="value">${depositF}</div></div>
+            <div class="order-info-item"><div class="label">المتبقي</div><div class="value">${remaining}</div></div>
+            <div class="order-info-item"><div class="label">طريقة الدفع</div><div class="value">${order.payment_method || '-'}</div></div>
+            <div class="order-info-item"><div class="label">معاد التسليم</div><div class="value">${order.delivery_date || '-'}</div></div>
+            <div class="order-info-item"><div class="label">الحالة</div><div class="value"><span class="status-${order.status}">${statusLabels[order.status] || order.status}</span></div></div>
+            ${order.details ? `<div class="order-info-item" style="grid-column:1/-1"><div class="label">التفاصيل</div><div class="value">${order.details}</div></div>` : ''}
+        `;
+
+        // Progress
+        const p = order.progress || 0;
+        document.getElementById('modal-progress-slider').value = p;
+        updateProgressPreview(p);
+
+        // Reset update form
+        document.getElementById('update-text').value = '';
+        document.getElementById('preview-container').innerHTML = '';
+        document.getElementById('update-msg').innerText = '';
+        selectedFiles = [];
+
+        // Check if delivery date has passed
+        const todayStr = new Date().toISOString().split('T')[0];
+        const deliveryDate = order.delivery_date;
+        const isPastDelivery = todayStr > deliveryDate;
+
+        if (isPastDelivery) {
+            document.getElementById('update-text').disabled = true;
+            document.getElementById('update-images').disabled = true;
+            document.getElementById('btn-add-update').disabled = true;
+            document.getElementById('upload-area').style.opacity = '0.5';
+            document.getElementById('upload-area').style.pointerEvents = 'none';
+            document.getElementById('update-msg').innerText = `⚠️ تم تجاوز تاريخ التسليم المحدد للأوردر (${deliveryDate}) - لا يمكن إضافة تحديثات جديدة.`;
+            document.getElementById('update-msg').className = 'order-msg error';
+        } else {
+            document.getElementById('update-text').disabled = false;
+            document.getElementById('update-images').disabled = false;
+            document.getElementById('btn-add-update').disabled = false;
+            document.getElementById('upload-area').style.opacity = '1';
+            document.getElementById('upload-area').style.pointerEvents = 'auto';
+            document.getElementById('update-msg').innerText = '';
+            document.getElementById('update-msg').className = 'order-msg';
+        }
+
+        // Load updates
+        await loadOrderUpdates(orderId);
+    }
+
+    function closeOrderModal() {
+        document.getElementById('order-detail-modal').classList.remove('active');
+        currentOrderId = null;
+    }
+
+    function updateProgressPreview(val) {
+        const bar = document.getElementById('modal-progress-bar');
+        bar.style.width = val + '%';
+        bar.innerText = val + '%';
+        bar.className = 'progress-bar ' + (val >= 75 ? 'full' : val >= 50 ? 'high' : val >= 25 ? 'mid' : 'low');
+        document.getElementById('modal-progress-value').innerText = val + '%';
+    }
+
+    async function saveProgress() {
+        if (!currentOrderId) return;
+        const val = parseInt(document.getElementById('modal-progress-slider').value);
+        const { error } = await _supabase.from('orders').update({ progress: val }).eq('order_id', currentOrderId);
+        if (error) { alert('خطأ: ' + error.message); }
+        else { alert('✅ تم حفظ نسبة التقدم: ' + val + '%'); await loadOrders(); }
+    }
+
+    // --- Image Preview ---
+    function previewUploadedImages(input) {
+        const container = document.getElementById('preview-container');
+        container.innerHTML = '';
+        selectedFiles = Array.from(input.files);
+        selectedFiles.forEach(file => {
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                const img = document.createElement('img');
+                img.src = e.target.result;
+                container.appendChild(img);
+            };
+            reader.readAsDataURL(file);
+        });
+    }
+
+    // --- Daily Update ---
+    async function addDailyUpdate() {
+        const text = document.getElementById('update-text').value.trim();
+        const msg = document.getElementById('update-msg');
+        const btn = document.getElementById('btn-add-update');
+
+        if (!text && selectedFiles.length === 0) {
+            msg.innerText = 'اكتب تحديث أو ارفع صور على الأقل.';
+            msg.className = 'order-msg error';
+            return;
+        }
+
+        btn.innerText = 'جاري الرفع...'; btn.disabled = true; msg.innerText = '';
+
+        try {
+            let imageUrls = [];
+
+            // Upload images to Supabase Storage
+            for (const file of selectedFiles) {
+                const fileName = `order_${currentOrderId}/${Date.now()}_${Math.random().toString(36).substr(2,6)}_${file.name}`;
+                const { data, error } = await _supabase.storage.from('order-images').upload(fileName, file);
+                
+                if (error) {
+                    throw new Error('فشل رفع الصورة: ' + error.message);
+                }
+                
+                if (data) {
+                    const { data: urlData } = _supabase.storage.from('order-images').getPublicUrl(data.path);
+                    if (urlData?.publicUrl) imageUrls.push(urlData.publicUrl);
+                }
+            }
+
+            // Insert update record
+            const { error: insertError } = await _supabase.from('order_updates').insert([{
+                order_id: currentOrderId,
+                update_text: text || null,
+                image_urls: imageUrls.length > 0 ? imageUrls : null,
+                created_at: new Date().toISOString()
+            }]);
+
+            if (insertError) {
+                throw new Error('فشل حفظ التحديث في قاعدة البيانات: ' + insertError.message);
+            }
+
+            msg.innerText = '✅ تم إضافة التحديث بنجاح!';
+            msg.className = 'order-msg success';
+            document.getElementById('update-text').value = '';
+            document.getElementById('preview-container').innerHTML = '';
+            document.getElementById('update-images').value = '';
+            selectedFiles = [];
+            await loadOrderUpdates(currentOrderId);
+        } catch (err) {
+            msg.innerText = err.message;
+            msg.className = 'order-msg error';
+        } finally {
+            btn.innerText = '➕ إضافة التحديث';
+            btn.disabled = false;
+        }
+    }
+
+    async function loadOrderUpdates(orderId) {
+        const { data: updates, error } = await _supabase.from('order_updates').select('*').eq('order_id', orderId).order('created_at', { ascending: false });
+        const timeline = document.getElementById('updates-timeline');
+        timeline.innerHTML = '';
+
+        if (!error && updates && updates.length > 0) {
+            updates.forEach(u => {
+                const date = new Date(u.created_at);
+                const dateStr = date.toLocaleDateString('ar-EG-u-nu-latn', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+                const timeStr = date.toLocaleTimeString('ar-EG-u-nu-latn', { hour: '2-digit', minute: '2-digit' });
+
+                let imagesHtml = '';
+                if (u.image_urls && u.image_urls.length > 0) {
+                    imagesHtml = '<div class="timeline-images">' +
+                        u.image_urls.map(url => `<img src="${url}" onclick="openLightbox('${url}')" alt="صورة">`).join('') +
+                    '</div>';
+                }
+
+                timeline.innerHTML += `
+                    <div class="timeline-item">
+                        <div class="timeline-card">
+                            <div class="timeline-date">📅 ${dateStr} - ${timeStr}</div>
+                            ${u.update_text ? `<div class="timeline-text">${u.update_text}</div>` : ''}
+                            ${imagesHtml}
+                        </div>
+                    </div>`;
+            });
+        } else {
+            timeline.innerHTML = '<div class="no-updates">لا يوجد تحديثات بعد. ابدأ بإضافة أول تحديث! 📝</div>';
+        }
+    }
+
+    // --- Lightbox ---
+    function openLightbox(url) {
+        event.stopPropagation();
+        document.getElementById('lightbox-img').src = url;
+        document.getElementById('lightbox').classList.add('active');
+    }
+    function closeLightbox() { document.getElementById('lightbox').classList.remove('active'); }
+
+    // --- Reviews Management ---
+    async function loadReviews() {
+        const { data: orders, error } = await _supabase
+            .from('orders')
+            .select('*')
+            .not('rating', 'is', null)
+            .order('created_at', { ascending: false });
+
+        const reviewsTable = document.getElementById('reviews-table');
+        const reviewsCount = document.getElementById('reviews-count');
+        reviewsTable.innerHTML = '';
+
+        const totalReviews = (!error && orders) ? orders.length : 0;
+        const statReviews = document.getElementById('stat-total-reviews');
+        if (statReviews) statReviews.innerText = totalReviews;
+
+        if (!error && orders && orders.length > 0) {
+            reviewsCount.innerText = orders.length;
+            reviewsCount.style.display = 'inline';
+
+            orders.forEach(order => {
+                const stars = '⭐'.repeat(order.rating) + '☆'.repeat(5 - order.rating);
+                const showStatus = order.show_on_homepage 
+                    ? '<span class="status-confirmed">معروضة حالياً</span>' 
+                    : '<span class="status-pending">مخفية</span>';
+
+                const toggleBtn = order.show_on_homepage
+                    ? `<button class="status-select" style="background:#fee2e2; color:#dc2626; border-color:#fca5a5; font-weight:bold; cursor:pointer;" onclick="toggleReviewPublish(${order.order_id}, false)">➖ إلغاء النشر</button>`
+                    : `<button class="status-select" style="background:#d1fae5; color:#047857; border-color:#6ee7b7; font-weight:bold; cursor:pointer;" onclick="toggleReviewPublish(${order.order_id}, true)">➕ نشر في الرئيسية</button>`;
+
+                reviewsTable.innerHTML += `
+                    <tr>
+                        <td><span class="badge">#${order.order_id}</span></td>
+                        <td><strong>${order.member_name || 'غير معروف'}</strong></td>
+                        <td style="color:#f59e0b; font-size:16px;">${stars}</td>
+                        <td><span style="font-size:13px; color:#555;">${order.review_text || '-'}</span></td>
+                        <td>${order.delivery_date || '-'}</td>
+                        <td>${showStatus}</td>
+                        <td>${toggleBtn}</td>
+                    </tr>`;
+            });
+        } else {
+            reviewsTable.innerHTML = '<tr><td colspan="7" style="text-align:center">لا يوجد تقييمات من العملاء بعد</td></tr>';
+            reviewsCount.style.display = 'none';
+        }
+    }
+
+    async function toggleReviewPublish(orderId, show) {
+        const { error } = await _supabase.from('orders').update({ show_on_homepage: show }).eq('order_id', orderId);
+        if (error) {
+            alert('حدث خطأ أثناء تعديل حالة النشر: ' + error.message);
+        } else {
+            await loadReviews();
+        }
+    }
+
+    // --- Settings Functions ---
+    async function loadAdminProfile() {
+        const { data: { session } } = await _supabase.auth.getSession();
+        if (!session) return;
+
+        const { data: member } = await _supabase.from('member')
+            .select('*')
+            .ilike('email', session.user.email)
+            .single();
+
+        if (member) {
+            document.getElementById('admin-name').value = member.full_name || '';
+            document.getElementById('admin-phone').value = member.phone_number || '';
+            document.getElementById('admin-nid').value = member.national_id || '';
+            document.getElementById('admin-email-display').innerText = member.email || '-';
+            
+            const sidebarAdminName = document.getElementById('sidebar-admin-name');
+            if (sidebarAdminName) sidebarAdminName.innerText = member.full_name || 'المدير العام';
+        }
+    }
+
+    async function saveAdminProfile() {
+        const name = document.getElementById('admin-name').value.trim();
+        const phone = document.getElementById('admin-phone').value.trim();
+        const nid = document.getElementById('admin-nid').value.trim();
+        const msg = document.getElementById('admin-profile-msg');
+        const btn = document.getElementById('admin-profile-btn');
+
+        if (!name) {
+            msg.innerText = 'الاسم مطلوب.';
+            msg.className = 'order-msg error';
+            return;
+        }
+
+        btn.innerText = 'جاري الحفظ...'; btn.disabled = true; msg.innerText = '';
+
+        const { data: { session } } = await _supabase.auth.getSession();
+        const { error } = await _supabase.from('member')
+            .update({ full_name: name, phone_number: phone, national_id: nid })
+            .ilike('email', session.user.email);
+
+        btn.innerText = '💾 حفظ التعديلات'; btn.disabled = false;
+
+        if (error) {
+            msg.innerText = 'خطأ: ' + error.message;
+            msg.className = 'order-msg error';
+        } else {
+            msg.innerText = '✅ تم تحديث البيانات بنجاح!';
+            msg.className = 'order-msg success';
+            // Refresh the users table
+            const { data: members } = await _supabase.from('member').select('*').order('member_id', { ascending: false });
+            displayMembers(members);
+        }
+    }
+
+    async function loadAboutUs() {
+        // Load about_us
+        const { data: aboutData } = await _supabase.from('site_settings')
+            .select('setting_value')
+            .eq('setting_key', 'about_us')
+            .single();
+
+        if (aboutData && aboutData.setting_value) {
+            document.getElementById('about-us-text').value = aboutData.setting_value;
+            updateCharCount();
+        }
+
+        // Load whatsapp
+        const { data: whatsappData } = await _supabase.from('site_settings')
+            .select('setting_value')
+            .eq('setting_key', 'whatsapp_number')
+            .single();
+
+        if (whatsappData && whatsappData.setting_value) {
+            document.getElementById('whatsapp-number-input').value = whatsappData.setting_value;
+        }
+
+        // Load inspection fee
+        const { data: feeData } = await _supabase.from('site_settings')
+            .select('setting_value')
+            .eq('setting_key', 'inspection_fee')
+            .single();
+
+        if (feeData && feeData.setting_value) {
+            document.getElementById('setting-inspection-fee').value = feeData.setting_value;
+        }
+    }
+
+    async function saveAboutUs() {
+        const text = document.getElementById('about-us-text').value.trim();
+        const whatsapp = document.getElementById('whatsapp-number-input').value.trim();
+        const msg = document.getElementById('about-us-msg');
+        const btn = document.getElementById('about-us-btn');
+
+        if (!text) {
+            msg.innerText = 'يرجى كتابة وصف عن الشركة.';
+            msg.className = 'order-msg error';
+            return;
+        }
+
+        btn.innerText = 'جاري الحفظ...'; btn.disabled = true; msg.innerText = '';
+
+        // Save about_us
+        const { error: errorAbout } = await _supabase.from('site_settings')
+            .upsert({ setting_key: 'about_us', setting_value: text, updated_at: new Date().toISOString() }, { onConflict: 'setting_key' });
+
+        let errorWhatsapp = null;
+        if (whatsapp) {
+            const { error } = await _supabase.from('site_settings')
+                .upsert({ setting_key: 'whatsapp_number', setting_value: whatsapp, updated_at: new Date().toISOString() }, { onConflict: 'setting_key' });
+            errorWhatsapp = error;
+        }
+
+        btn.innerText = '💾 حفظ وتحديث'; btn.disabled = false;
+
+        if (errorAbout || errorWhatsapp) {
+            msg.innerText = 'خطأ: ' + (errorAbout?.message || errorWhatsapp?.message);
+            msg.className = 'order-msg error';
+        } else {
+            msg.innerText = '✅ تم تحديث وصف "من نحن" ورقم الواتساب بنجاح! التغييرات ستظهر فوراً في الصفحة الرئيسية.';
+            msg.className = 'order-msg success';
+        }
+    }
+
+    async function saveInspectionFee() {
+        const fee = document.getElementById('setting-inspection-fee').value.trim();
+        const msg = document.getElementById('inspection-fee-msg');
+        const btn = document.getElementById('inspection-fee-btn');
+
+        btn.innerText = 'جاري الحفظ...'; btn.disabled = true; msg.innerText = '';
+
+        const { error } = await _supabase.from('site_settings')
+            .upsert({ setting_key: 'inspection_fee', setting_value: fee, updated_at: new Date().toISOString() }, { onConflict: 'setting_key' });
+
+        btn.innerText = '💾 حفظ التعديلات'; btn.disabled = false;
+
+        if (error) {
+            msg.innerText = 'خطأ: ' + error.message;
+            msg.className = 'order-msg error';
+        } else {
+            msg.innerText = '✅ تم تحديث تكلفة المعاينة بنجاح!';
+            msg.className = 'order-msg success';
+        }
+    }
+
+    function updateCharCount() {
+        const text = document.getElementById('about-us-text').value;
+        document.getElementById('about-char-count').innerText = text.length + ' حرف';
+    }
+
+    async function loadAboutFeatures() {
+        const { data } = await _supabase.from('site_settings')
+            .select('setting_value')
+            .eq('setting_key', 'about_features')
+            .single();
+
+        let features = [];
+        if (data && data.setting_value) {
+            try {
+                features = JSON.parse(data.setting_value);
+            } catch (e) {
+                console.error('Error parsing features JSON:', e);
+            }
+        }
+
+        const defaults = [
+            { icon: '🏠', title: 'تشطيبات متكاملة', desc: 'من التصميم إلى التسليم على المفتاح' },
+            { icon: '🛠️', title: 'فريق متخصص', desc: 'مهندسون وحرفيون ذوي خبرة عالية' },
+            { icon: '⭐', title: 'جودة عالية', desc: 'أفضل الخامات والمعايير العالمية' },
+            { icon: '📞', title: 'دعم مستمر', desc: 'متابعة يومية وتواصل دائم مع العميل' }
+        ];
+
+        for (let i = 1; i <= 4; i++) {
+            const f = (features && features[i - 1]) ? features[i - 1] : defaults[i - 1];
+            document.getElementById(`feature-${i}-icon`).value = f.icon;
+            document.getElementById(`feature-${i}-title`).value = f.title;
+            document.getElementById(`feature-${i}-desc`).value = f.desc;
+        }
+    }
+
+    async function saveAboutFeatures() {
+        const msg = document.getElementById('about-features-msg');
+        const btn = document.getElementById('save-features-btn');
+
+        btn.innerText = 'جاري الحفظ...'; btn.disabled = true; msg.innerText = '';
+
+        const features = [];
+        for (let i = 1; i <= 4; i++) {
+            const icon = document.getElementById(`feature-${i}-icon`).value.trim();
+            const title = document.getElementById(`feature-${i}-title`).value.trim();
+            const desc = document.getElementById(`feature-${i}-desc`).value.trim();
+
+            if (!icon || !title || !desc) {
+                msg.innerText = 'يرجى ملء جميع حقول المميزات (الأيقونة والعنوان والوصف لكل ميزة).';
+                msg.className = 'order-msg error';
+                btn.innerText = '💾 حفظ وتحديث المميزات'; btn.disabled = false;
+                return;
+            }
+
+            features.push({ icon, title, desc });
+        }
+
+        const { error } = await _supabase.from('site_settings')
+            .upsert({ 
+                setting_key: 'about_features', 
+                setting_value: JSON.stringify(features), 
+                updated_at: new Date().toISOString() 
+            }, { onConflict: 'setting_key' });
+
+        btn.innerText = '💾 حفظ وتحديث المميزات'; btn.disabled = false;
+
+        if (error) {
+            msg.innerText = 'خطأ: ' + error.message;
+            msg.className = 'order-msg error';
+        } else {
+            msg.innerText = '✅ تم تحديث مميزات الشركة بنجاح! التغييرات ستظهر فوراً في الصفحة الرئيسية.';
+            msg.className = 'order-msg success';
+        }
+    }
+
+    const defaultServiceDetails = {
+      "التصميم التجاري": {
+        titleAr: "التصميم التجاري",
+        titleEn: "Commercial Design",
+        descAr: "نصمم مساحات تجارية ذكية ومبتكرة تهدف إلى تعزيز تجربة عملائك وهوية علامتك التجارية، مع تحقيق الاستغلال الأمثل لكل متر مربع لضمان نجاح نشاطك الاستثماري.",
+        descEn: "We design smart and innovative commercial spaces that enhance customer experience and brand identity, while optimizing every square meter to ensure your investment success.",
+        items: [
+          { icon: "☕", titleAr: "تصميم المقاهي والمطاعم", titleEn: "Cafes & Restaurants", descAr: "خلق بيئات فريدة ومريحة تجذب الزوار وتلائم طبيعة التشغيل والنشاط التجاري.", descEn: "Creating unique and comfortable environments that attract visitors and fit the business workflow." },
+          { icon: "💼", titleAr: "تصميم المكاتب والشركات", titleEn: "Offices & Corporate Design", descAr: "استغلال مثالي للمساحات لزيادة الإنتاجية وتوفير بيئة عمل محفزة ومريحة للموظفين.", descEn: "Optimizing spaces to boost productivity and provide a stimulating and comfortable work environment." },
+          { icon: "🛍️", titleAr: "تصميم المحلات التجارية والمعارض", titleEn: "Retail Spaces & Showrooms", descAr: "تصاميم ذكية لواجهات العرض والمساحات الداخلية تبرز المنتجات وتسهل حركة العملاء لزيادة المبيعات.", descEn: "Smart exterior and interior designs that highlight products and ease customer movement to increase sales." }
+        ]
+      },
+      "التصميم الداخلي": {
+        titleAr: "التصميم الداخلي",
+        titleEn: "Interior Design",
+        descAr: "نحول المساحات الفارغة إلى لوحات فنية تنبض بالحياة، ندمج فيها بين الجمال والعملية لنقدم لك بيئة سكنية مريحة تعبر عن شخصيتك وتلبي احتياجات عائلتك اليومية.",
+        descEn: "We transform empty spaces into lively masterpieces, blending aesthetics and functionality to deliver a comfortable residential environment reflecting your personality.",
+        items: [
+          { icon: "🎨", titleAr: "تصاميم ثلاثية الأبعاد (3D)", titleEn: "3D Design Drawings", descAr: "تقديم لقطات واقعية للفراغات تتيح لك رؤية الألوان والإضاءة وتوزيع الأثاث بدقة قبل البدء في التنفيذ.", descEn: "Providing realistic renders that let you preview colors, lighting, and furniture layout before starting execution." },
+          { icon: "📏", titleAr: "المخططات التنفيذية والرسومات الهندسية", titleEn: "Shop Drawings & Layouts", descAr: "إعداد الرسومات التفصيلية لتوزيع الكهرباء، السباكة، الأرضيات، والأسقف المعلقة بدقة متناهية.", descEn: "Preparing detailed drawings for electrical, plumbing, flooring, and ceiling layouts with extreme accuracy." },
+          { icon: "🛋️", titleAr: "تنسيق الأثاث واختيار الخامات", titleEn: "Furniture & Material Selection", descAr: "مساعدتك في اختيار وتنسيق الأقمشة، الدهانات، الإضاءة، والإكسسوارات التي تتناسق مع التصميم العام.", descEn: "Helping you select and coordinate fabrics, paints, lighting, and accessories that match the overall design." }
+        ]
+      },
+      "التصميم السكني": {
+        titleAr: "التصميم السكني",
+        titleEn: "Residential Design",
+        descAr: "تصميم المنازل السكنية بأعلى مستويات الخصوصية والراحة. نركز على أدق التفاصيل المعمارية التي تجعل من منزلك مكاناً مثالياً للاسترخاء والعيش الراقي.",
+        descEn: "Designing residential houses with high levels of privacy and comfort. We focus on details that make your home a perfect place for relaxation and elegant living.",
+        items: [
+          { icon: "🏢", titleAr: "تصميم الشقق والتوين هاوس", titleEn: "Apartments & Twin Houses", descAr: "استغلال ذكي للمساحات وتوزيع مثالي للغرف والممرات لتحقيق أقصى درجات العملية والفخامة.", descEn: "Smart space optimization and perfect room layouts to achieve maximum functionality and luxury." },
+          { icon: "🏡", titleAr: "تصميم الفيلات الفاخرة", titleEn: "Luxury Villa Layouts", descAr: "مخططات معمارية خارجية وداخلية متكاملة تبرز فخامة الفيلا وتلبي كافة متطلبات الرفاهية والخصوصية.", descEn: "Integrated architectural layouts that highlight villa luxury and meet all needs of comfort and privacy." },
+          { icon: "🚪", titleAr: "تقسيم وإعادة توزيع الفراغات", titleEn: "Space Partitioning & Re-layout", descAr: "تعديل المخططات القائمة لزيادة كفاءة الغرف وحل المشاكل المعمارية وتوفير مساحات إضافية.", descEn: "Modifying existing layouts to increase room efficiency, solve architectural issues, and create extra space." }
+        ]
+      },
+      "تشطيبات الفيلات": {
+        titleAr: "تشطيبات الفيلات",
+        titleEn: "Villa Finishing",
+        descAr: "نقدم خدمة تشطيب متكاملة للفيلات من الطوب الأحمر وحتى التسليم على المفتاح، نلتزم فيها بأعلى معايير الجودة واستخدام أفضل المواد لضمان متانة وفخامة البناء.",
+        descEn: "We provide comprehensive villa finishing services from red bricks to turnkey delivery, committing to the highest quality standards and using top materials.",
+        items: [
+          { icon: "🧱", titleAr: "أعمال العظم والمباني والتعديلات", titleEn: "Structural & Masonry Works", descAr: "تنفيذ التعديلات المعمارية المطلوبة وبناء الجدران والهدم الآمن بأعلى درجات الدقة الهندسية.", descEn: "Executing required architectural adjustments, masonry, and safe demolitions with precision." },
+          { icon: "✨", titleAr: "التشطيبات الداخلية والجبس بورد", titleEn: "Interior Finishes & Gypsum Board", descAr: "تركيب الأرضيات الفاخرة (رخام، بورسلين، باركيه)، وأعمال الأسقف المعلقة والإضاءة الخفية والدهانات.", descEn: "Installing luxury flooring (marble, porcelain, parquet), gypsum ceilings, hidden lighting, and paints." },
+          { icon: "❄️", titleAr: "تجهيز التكييف والأنظمة الذكية", titleEn: "HVAC & Smart Home Systems", descAr: "تأسيس التكييف المركزي والكونسيلد، وتركيب شبكات التحكم الذكي بالمنزل للأمان والإضاءة والصوت.", descEn: "Installing central & concealed HVAC systems, and wiring smart control networks for security, lighting, and audio." }
+        ]
+      },
+      "تشطيبات المكاتب": {
+        titleAr: "تشطيبات المكاتب",
+        titleEn: "Office Finishing",
+        descAr: "نخلق بيئات عمل احترافية تساعد على زيادة الإنتاجية وتحمل الطابع العملي والأنيق، مع مراعاة كافة المعايير الهندسية الخاصة بالإضاءة والصوت ومسارات الحركة.",
+        descEn: "We create professional workspaces that boost productivity and feature a practical yet elegant character, respecting all engineering standards for lighting, acoustics, and movement.",
+        items: [
+          { icon: "🪟", titleAr: "قواطع زجاجية وألواح الجبس", titleEn: "Glass & Gypsum Partitions", descAr: "تقسيم مساحات العمل بقواطع زجاجية عازلة للصوت ومبتكرة لضمان خصوصية المكاتب وهدوء العمل.", descEn: "Dividing workspaces with soundproof glass and gypsum partitions to ensure office privacy and quietness." },
+          { icon: "🔌", titleAr: "تأسيس شبكات الكهرباء والـ IT", titleEn: "Electrical & IT Infrastructure", descAr: "توزيع كابلات الطاقة والإنترنت وربط المكاتب بغرفة السيرفر المركزية بشكل آمن ومنظم.", descEn: "Installing power and internet cables, linking work desks to the central server room safely and neatly." },
+          { icon: "🚨", titleAr: "أنظمة الأمن والإنذار ومكافحة الحريق", titleEn: "Safety & Fire Fighting Systems", descAr: "تركيب شبكات الإطفاء المائي والإنذار المبكر وحساسات الدخان طبقاً للكود المصري لضمان سلامة المنشأة.", descEn: "Installing sprinkler networks, early warning alarms, and smoke sensors to guarantee workspace safety." }
+        ]
+      },
+      "تصميم المناظر الطبيعية": {
+        titleAr: "تصميم المناظر الطبيعية",
+        titleEn: "Landscape Design",
+        descAr: "نحول حدائقك ومساحاتك الخارجية إلى واحة من الجمال والراحة، نجمع فيها بين المسطحات الخضراء، المسطحات المائية، والجلسات العائلية المريحة بأفكار إبداعية.",
+        descEn: "We transform your gardens and outdoor areas into a beautiful oasis, blending green lawns, water features, and family seating spaces with creative ideas.",
+        items: [
+          { icon: "🌳", titleAr: "تنسيق الحدائق وزراعة النباتات", titleEn: "Garden Layout & Plantations", descAr: "زراعة الأشجار، الزهور المتناسقة، والنجيل الطبيعي أو الصناعي، وتصميم نظام الري الأوتوماتيكي.", descEn: "Planting trees, flowers, and natural/artificial turf, and designing automatic irrigation systems." },
+          { icon: "🛖", titleAr: "جلسات خارجية وبرجولات وشوايات", titleEn: "Pergolas & Outdoor Seating", descAr: "تصميم وتنفيذ برجولات خشبية أو معدنية وتجهيز مساحات للشواء وجلسات خارجية مقاومة لعوامل الجو.", descEn: "Designing wood or metal pergolas, BBQ spaces, and weather-resistant outdoor seating layouts." },
+          { icon: "⛲", titleAr: "حمامات السباحة والنوافير المائية", titleEn: "Swimming Pools & Water Fountains", descAr: "تصميم وتنفيذ شلالات مائية، نوافير راقصة، وحمامات سباحة بأحدث أنظمة الفلترة والتعقيم.", descEn: "Designing and building waterfalls, decorative fountains, and swimming pools with modern filtration." }
+        ]
+      }
+    };
+
+    let allServiceDetails = {};
+
+    async function loadServiceDetailsAdmin() {
+        const { data, error } = await _supabase.from('site_settings')
+            .select('setting_value')
+            .eq('setting_key', 'service_details')
+            .single();
+
+        if (data && data.setting_value) {
+            try {
+                allServiceDetails = JSON.parse(data.setting_value);
+            } catch (e) {
+                console.error('Error parsing service_details:', e);
+                allServiceDetails = {};
+            }
+        } else {
+            allServiceDetails = JSON.parse(JSON.stringify(defaultServiceDetails));
+        }
+        
+        // Populate category dropdown from database services
+        const { data: dbServices } = await _supabase.from('services').select('name').order('created_at', { ascending: true });
+        
+        const select = document.getElementById('details-category-select');
+        select.innerHTML = '';
+        
+        const serviceNames = (dbServices && dbServices.length > 0)
+            ? dbServices.map(s => s.name)
+            : Object.keys(allServiceDetails);
+            
+        serviceNames.forEach(cat => {
+            select.innerHTML += `<option value="${cat}">${cat}</option>`;
+            if (!allServiceDetails[cat]) {
+                allServiceDetails[cat] = {
+                    titleAr: cat,
+                    titleEn: cat,
+                    descAr: "",
+                    descEn: "",
+                    items: []
+                };
+            }
+        });
+        
+        renderCategoryDetailsEditor();
+    }
+
+    function renderCategoryDetailsEditor() {
+        const cat = document.getElementById('details-category-select').value;
+        if (!cat || !allServiceDetails[cat]) return;
+        
+        const data = allServiceDetails[cat];
+        document.getElementById('details-desc-ar').value = data.descAr || "";
+        document.getElementById('details-desc-en').value = data.descEn || "";
+        
+        const listContainer = document.getElementById('subservices-editor-list');
+        listContainer.innerHTML = '';
+        
+        if (data.items && data.items.length > 0) {
+            data.items.forEach((item, idx) => {
+                listContainer.innerHTML += `
+                    <div class="subservice-edit-box" style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 15px; margin-bottom: 15px; position: relative;">
+                        <span onclick="deleteSubService(${idx})" style="position: absolute; top: 10px; left: 10px; color: #ef4444; font-weight: bold; cursor: pointer; font-size: 13px;" title="حذف">🗑️ حذف</span>
+                        <strong style="color: var(--accent); display: block; margin-bottom: 10px;">الخدمة الفرعية #${idx + 1}</strong>
+                        
+                        <div style="display: grid; grid-template-columns: 80px 1fr 1fr; gap: 10px; margin-bottom: 10px;">
+                            <div class="form-group-admin">
+                                <label style="font-size:12px; margin-bottom:4px;">أيقونة (Emoji)</label>
+                                <input type="text" value="${item.icon || ''}" oninput="updateSubServiceField(${idx}, 'icon', this.value)" style="text-align: center;" maxlength="4">
+                            </div>
+                            <div class="form-group-admin">
+                                <label style="font-size:12px; margin-bottom:4px;">العنوان (عربي)</label>
+                                <input type="text" value="${item.titleAr || ''}" oninput="updateSubServiceField(${idx}, 'titleAr', this.value)">
+                            </div>
+                            <div class="form-group-admin">
+                                <label style="font-size:12px; margin-bottom:4px;">العنوان (إنجليزي)</label>
+                                <input type="text" value="${item.titleEn || ''}" oninput="updateSubServiceField(${idx}, 'titleEn', this.value)">
+                            </div>
+                        </div>
+                        
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                            <div class="form-group-admin">
+                                <label style="font-size:12px; margin-bottom:4px;">الوصف (عربي)</label>
+                                <textarea style="font-size:12px; min-height: 50px; padding: 8px;" oninput="updateSubServiceField(${idx}, 'descAr', this.value)">${item.descAr || ''}</textarea>
+                            </div>
+                            <div class="form-group-admin">
+                                <label style="font-size:12px; margin-bottom:4px;">الوصف (إنجليزي)</label>
+                                <textarea style="font-size:12px; min-height: 50px; padding: 8px;" oninput="updateSubServiceField(${idx}, 'descEn', this.value)">${item.descEn || ''}</textarea>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+        } else {
+            listContainer.innerHTML = '<div style="text-align:center; color:#888; padding: 10px;">لا يوجد خدمات فرعية مضافة بعد. اضغط على الزر بالأسفل للإضافة.</div>';
+        }
+    }
+
+    function updateSubServiceField(idx, field, value) {
+        const cat = document.getElementById('details-category-select').value;
+        if (allServiceDetails[cat] && allServiceDetails[cat].items[idx]) {
+            allServiceDetails[cat].items[idx][field] = value;
+        }
+    }
+
+    function addSubService() {
+        const cat = document.getElementById('details-category-select').value;
+        if (!allServiceDetails[cat]) return;
+        if (!allServiceDetails[cat].items) allServiceDetails[cat].items = [];
+        
+        allServiceDetails[cat].items.push({
+            icon: "⭐",
+            titleAr: "خدمة فرعية جديدة",
+            titleEn: "New Sub-Service",
+            descAr: "شرح الخدمة الفرعية هنا...",
+            descEn: "Sub-service description here..."
+        });
+        
+        renderCategoryDetailsEditor();
+    }
+
+    function deleteSubService(idx) {
+        const cat = document.getElementById('details-category-select').value;
+        if (allServiceDetails[cat] && allServiceDetails[cat].items) {
+            if (confirm('هل أنت متأكد من حذف هذه الخدمة الفرعية؟')) {
+                allServiceDetails[cat].items.splice(idx, 1);
+                renderCategoryDetailsEditor();
+            }
+        }
+    }
+
+    function updateCategoryDescription(lang, value) {
+        const cat = document.getElementById('details-category-select').value;
+        if (allServiceDetails[cat]) {
+            if (lang === 'ar') allServiceDetails[cat].descAr = value;
+            if (lang === 'en') allServiceDetails[cat].descEn = value;
+        }
+    }
+
+    async function saveServiceDetailsAdmin() {
+        const msg = document.getElementById('service-details-msg');
+        const btn = document.getElementById('save-details-btn');
+        
+        btn.innerText = 'جاري الحفظ...'; btn.disabled = true; msg.innerText = '';
+        
+        const { error } = await _supabase.from('site_settings')
+            .upsert({
+                setting_key: 'service_details',
+                setting_value: JSON.stringify(allServiceDetails),
+                updated_at: new Date().toISOString()
+            }, { onConflict: 'setting_key' });
+            
+        btn.innerText = '💾 حفظ وتحديث تفاصيل الخدمات'; btn.disabled = false;
+        
+        if (error) {
+            msg.innerText = 'خطأ أثناء الحفظ: ' + error.message;
+            msg.className = 'order-msg error';
+        } else {
+            msg.innerText = '✅ تم حفظ وتحديث تفاصيل "اعرف المزيد" بنجاح! ستظهر التغييرات للعملاء فوراً.';
+            msg.className = 'order-msg success';
+        }
+    }
+
+    // --- Init ---
+    async function initAdmin() {
+        const loader = document.getElementById('loader');
+        const content = document.getElementById('main-content');
+        const errorMsg = document.getElementById('error-msg');
+
+        const { data: { session } } = await _supabase.auth.getSession();
+
+        if (!session) {
+            loader.style.display = 'none'; errorMsg.style.display = 'block';
+            errorMsg.innerHTML = 'يجب <a href="index.html">تسجيل الدخول</a> أولاً.';
+            return;
+        }
+        const { data: memberData } = await _supabase.from('member').select('user_role').ilike('email', session.user.email).single();
+        const isAdmin = (memberData?.user_role === 'admin') || (session.user.email.toLowerCase() === ADMIN_EMAIL.toLowerCase());
+        if (!isAdmin) {
+            loader.style.display = 'none'; errorMsg.style.display = 'block';
+            errorMsg.innerText = 'عذراً، هذا الحساب ليس لديه صلاحيات الإدارة.';
+            return;
+        }
+
+        try {
+            // Users
+            const { data: members, error: membersError } = await _supabase.from('member').select('*').order('member_id', { ascending: false });
+            if (membersError) throw membersError;
+            
+            // Update total users stat
+            const statUsers = document.getElementById('stat-total-users');
+            if (statUsers) statUsers.innerText = members ? members.length : 0;
+            
+            displayMembers(members);
+
+            // Inspections
+            const { data: inspections, error: inspError } = await _supabase.from('inspection_requests').select('*').order('created_at', { ascending: false });
+            const inspTable = document.getElementById('inspections-table');
+            const inspCount = document.getElementById('insp-count');
+            
+            // Update pending inspections stat
+            const pendingInspCount = inspections ? inspections.filter(i => i.status === 'pending').length : 0;
+            const statInsps = document.getElementById('stat-pending-inspections');
+            if (statInsps) statInsps.innerText = pendingInspCount;
+            
+            // Build a map of member_id -> phone_number
+            const memberPhoneMap = {};
+            if (members) {
+                members.forEach(m => {
+                    memberPhoneMap[m.member_id] = m.phone_number;
+                });
+            }
+
+            if (!inspError && inspections && inspections.length > 0) {
+                const pc = inspections.filter(i => i.status === 'pending').length;
+                if (pc > 0) { inspCount.innerText = pc; inspCount.style.display = 'inline'; }
+                inspections.forEach(insp => {
+                    const cd = new Date(insp.created_at).toLocaleDateString('ar-EG-u-nu-latn');
+                    const clientPhone = memberPhoneMap[insp.member_id] || '-';
+                    inspTable.innerHTML += `<tr>
+                        <td><span class="badge">#${insp.member_id || '-'}</span></td>
+                        <td><strong>${insp.member_name || '-'}</strong></td>
+                        <td>${clientPhone}</td>
+                        <td>${insp.property_address || '-'}</td>
+                        <td>${insp.property_area ? insp.property_area + ' م²' : '-'}</td>
+                        <td>${insp.property_type || '-'}</td>
+                        <td>${insp.preferred_date || '-'}</td>
+                        <td>${insp.notes || '-'}</td>
+                        <td>${cd}</td>
+                        <td>${getStatusSelect(insp.id, insp.status)}</td>
+                    </tr>`;
+                });
+            } else { inspTable.innerHTML = '<tr><td colspan="10" style="text-align:center">لا يوجد طلبات معاينة</td></tr>'; }
+
+            // Orders
+            await loadOrders();
+            await loadReviews();
+            await loadReviewsScrollSetting();
+            await loadAdminProfile();
+            await loadAboutUs();
+            await loadAboutFeatures();
+            await loadServiceDetailsAdmin();
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('order-delivery-date').setAttribute('min', today);
+
+            loader.style.display = 'none';
+            content.style.display = 'block';
+        } catch (err) {
+            console.error(err);
+            loader.style.display = 'none'; errorMsg.style.display = 'block';
+            errorMsg.innerText = 'خطأ: ' + err.message;
+        }
+    }
+
+    // ========== PORTFOLIO ADMIN ==========
+    async function loadPortfolioAdmin() {
+        const tbody = document.getElementById('portfolio-table');
+        tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;padding:1rem;">جاري التحميل...</td></tr>';
+        const { data, error } = await _supabase.from('portfolio_projects').select('*').order('created_at', { ascending: false });
+        if (error) { tbody.innerHTML = `<tr><td colspan="5" style="text-align:center;color:red;">${error.message}</td></tr>`; return; }
+        if (!data || data.length === 0) { tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;">لا توجد مشاريع حالياً.</td></tr>'; return; }
+        tbody.innerHTML = '';
+        data.forEach(p => {
+            const tr = document.createElement('tr');
+            tr.innerHTML = `
+                <td><img src="${p.main_image}" style="width:70px;height:50px;object-fit:cover;border-radius:8px;" onerror="this.style.display='none'"></td>
+                <td>${p.title_ar || '-'}</td>
+                <td>${p.title_en || '-'}</td>
+                <td style="max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${p.description_ar || '-'}</td>
+                <td style="white-space:nowrap;">
+                    <button onclick="openEditPortfolioModal(${JSON.stringify(p).replace(/"/g,'&quot;')})" style="padding:5px 12px;border-radius:6px;border:1px solid var(--accent);background:transparent;color:var(--accent);cursor:pointer;margin-left:6px;">✏️ تعديل</button>
+                    <button onclick="deletePortfolioProject('${p.id}')" style="padding:5px 12px;border-radius:6px;border:1px solid #ef4444;background:transparent;color:#ef4444;cursor:pointer;">🗑️ حذف</button>
+                </td>`;
+            tbody.appendChild(tr);
+        });
+    }
+
+    async function uploadPortfolioImage(file, folder) {
+        const ext = file.name.split('.').pop();
+        const path = `${folder}/${Date.now()}_${Math.random().toString(36).slice(2)}.${ext}`;
+        const { error } = await _supabase.storage.from('portfolio_images').upload(path, file, { upsert: false });
+        if (error) throw new Error('فشل رفع الصورة: ' + error.message);
+        const { data: urlData } = _supabase.storage.from('portfolio_images').getPublicUrl(path);
+        return urlData.publicUrl;
+    }
+
+    async function addPortfolioProject() {
+        const msg = document.getElementById('pf-add-msg');
+        const titleAr = document.getElementById('pf-title-ar').value.trim();
+        const titleEn = document.getElementById('pf-title-en').value.trim();
+        const descAr = document.getElementById('pf-desc-ar').value.trim();
+        const descEn = document.getElementById('pf-desc-en').value.trim();
+        const mainImgFile = document.getElementById('pf-main-img').files[0];
+        const galleryFiles = document.getElementById('pf-gallery-imgs').files;
+
+        if (!titleAr) { msg.innerText = '⚠️ الاسم بالعربي مطلوب.'; msg.style.color = '#ef4444'; return; }
+        if (!mainImgFile) { msg.innerText = '⚠️ الصورة الرئيسية مطلوبة.'; msg.style.color = '#ef4444'; return; }
+
+        msg.innerText = '⏳ جاري رفع الصور...'; msg.style.color = 'var(--text-secondary)';
+        try {
+            const mainUrl = await uploadPortfolioImage(mainImgFile, 'main');
+            const galleryUrls = [];
+            for (const f of galleryFiles) { galleryUrls.push(await uploadPortfolioImage(f, 'gallery')); }
+
+            const { error } = await _supabase.from('portfolio_projects').insert([{
+                title_ar: titleAr, title_en: titleEn || null,
+                description_ar: descAr || null, description_en: descEn || null,
+                main_image: mainUrl, gallery_images: galleryUrls.length ? galleryUrls : null
+            }]);
+            if (error) throw new Error(error.message);
+
+            msg.innerText = '✅ تم حفظ المشروع بنجاح!'; msg.style.color = '#059669';
+            // Reset form
+            ['pf-title-ar','pf-title-en','pf-desc-ar','pf-desc-en'].forEach(id => document.getElementById(id).value = '');
+            document.getElementById('pf-main-img').value = '';
+            document.getElementById('pf-gallery-imgs').value = '';
+            document.getElementById('pf-main-preview').innerHTML = '';
+            document.getElementById('pf-gallery-preview').innerHTML = '';
+            await loadPortfolioAdmin();
+        } catch(e) { msg.innerText = '❌ ' + e.message; msg.style.color = '#ef4444'; }
+    }
+
+    function openEditPortfolioModal(project) {
+        document.getElementById('edit-pf-id').value = project.id;
+        document.getElementById('edit-pf-title-ar').value = project.title_ar || '';
+        document.getElementById('edit-pf-title-en').value = project.title_en || '';
+        document.getElementById('edit-pf-desc-ar').value = project.description_ar || '';
+        document.getElementById('edit-pf-desc-en').value = project.description_en || '';
+        document.getElementById('edit-pf-main-img').value = '';
+        document.getElementById('pf-edit-msg').innerText = '';
+
+        const preview = document.getElementById('edit-pf-main-preview');
+        preview.src = project.main_image || '';
+        preview.style.display = project.main_image ? 'block' : 'none';
+
+        // Show current gallery images with delete option
+        const galleryDiv = document.getElementById('edit-gallery-current');
+        galleryDiv.innerHTML = '';
+        (project.gallery_images || []).forEach((url, i) => {
+            const wrapper = document.createElement('div');
+            wrapper.style = 'position:relative;width:70px;height:50px;';
+            wrapper.innerHTML = `<img src="${url}" style="width:70px;height:50px;object-fit:cover;border-radius:6px;">
+                <button onclick="removeGalleryImg(this,'${url}')" title="حذف" style="position:absolute;top:-6px;right:-6px;width:18px;height:18px;border-radius:50%;background:#ef4444;border:none;color:#fff;font-size:10px;cursor:pointer;line-height:18px;text-align:center;">✕</button>`;
+            galleryDiv.appendChild(wrapper);
+        });
+        // Store original gallery for reference
+        galleryDiv.dataset.images = JSON.stringify(project.gallery_images || []);
+
+        const modal = document.getElementById('edit-portfolio-modal');
+        modal.style.display = 'flex';
+        document.body.style.overflow = 'hidden';
+    }
+
+    function removeGalleryImg(btn, url) {
+        const galleryDiv = document.getElementById('edit-gallery-current');
+        let imgs = JSON.parse(galleryDiv.dataset.images || '[]');
+        imgs = imgs.filter(u => u !== url);
+        galleryDiv.dataset.images = JSON.stringify(imgs);
+        btn.parentElement.remove();
+    }
+
+    function closeEditPortfolioModal() {
+        document.getElementById('edit-portfolio-modal').style.display = 'none';
+        document.body.style.overflow = '';
+    }
+
+    async function saveEditPortfolioProject() {
+        const msg = document.getElementById('pf-edit-msg');
+        const id = document.getElementById('edit-pf-id').value;
+        const titleAr = document.getElementById('edit-pf-title-ar').value.trim();
+        const titleEn = document.getElementById('edit-pf-title-en').value.trim();
+        const descAr = document.getElementById('edit-pf-desc-ar').value.trim();
+        const descEn = document.getElementById('edit-pf-desc-en').value.trim();
+        const mainImgFile = document.getElementById('edit-pf-main-img').files[0];
+        const galleryFiles = document.getElementById('edit-pf-gallery-imgs').files;
+
+        if (!titleAr) { msg.innerText = '⚠️ الاسم بالعربي مطلوب.'; msg.style.color = '#ef4444'; return; }
+
+        msg.innerText = '⏳ جاري الحفظ...'; msg.style.color = 'var(--text-secondary)';
+        try {
+            const updates = { title_ar: titleAr, title_en: titleEn || null, description_ar: descAr || null, description_en: descEn || null };
+            if (mainImgFile) { updates.main_image = await uploadPortfolioImage(mainImgFile, 'main'); }
+
+            // Merge existing gallery (after removals) with new uploads
+            const galleryDiv = document.getElementById('edit-gallery-current');
+            let existingGallery = JSON.parse(galleryDiv.dataset.images || '[]');
+            for (const f of galleryFiles) { existingGallery.push(await uploadPortfolioImage(f, 'gallery')); }
+            updates.gallery_images = existingGallery.length ? existingGallery : null;
+
+            const { error } = await _supabase.from('portfolio_projects').update(updates).eq('id', id);
+            if (error) throw new Error(error.message);
+
+            msg.innerText = '✅ تم التعديل بنجاح!'; msg.style.color = '#059669';
+            await loadPortfolioAdmin();
+            setTimeout(closeEditPortfolioModal, 1200);
+        } catch(e) { msg.innerText = '❌ ' + e.message; msg.style.color = '#ef4444'; }
+    }
+
+    async function deletePortfolioProject(id) {
+        if (!confirm('هل أنت متأكد من حذف هذا المشروع؟')) return;
+        const { error } = await _supabase.from('portfolio_projects').delete().eq('id', id);
+        if (error) { alert('فشل الحذف: ' + error.message); return; }
+        await loadPortfolioAdmin();
+    }
+
+    // --- Users Promotion / Demotion Logic ---
+    function displayMembers(members) {
+        const usersTable = document.getElementById('users-table');
+        if (!usersTable) return;
+        usersTable.innerHTML = '';
+        
+        if (members && members.length > 0) {
+            members.forEach(m => {
+                const role = m.user_role || 'user';
+                const isSuperAdmin = m.email.toLowerCase() === ADMIN_EMAIL.toLowerCase();
+                
+                let roleBadge = '';
+                let actionBtn = '';
+                
+                if (isSuperAdmin) {
+                    roleBadge = `<span class="badge" style="background: #1e1b4b; color: #e0e7ff; border: 1px solid #4338ca;">مدير رئيسي</span>`;
+                    actionBtn = `<span style="color: #64748b; font-size: 0.85rem; font-style: italic;">غير قابل للتعديل</span>`;
+                } else if (role === 'admin') {
+                    roleBadge = `<span class="badge" style="background: #ecfdf5; color: #047857; border: 1px solid #a7f3d0;">مدير</span>`;
+                    actionBtn = `<button class="btn-details" style="background: #fee2e2; color: #dc2626; border: 1px solid #fca5a5; padding: 5px 10px; font-size: 0.75rem;" onclick="toggleUserRole(${m.member_id}, '${role}', '${(m.email || '').replace(/'/g, "\\'")}')">إلغاء صلاحية مدير</button>`;
+                } else {
+                    roleBadge = `<span class="badge" style="background: #f1f5f9; color: #475569; border: 1px solid #cbd5e1;">عميل</span>`;
+                    actionBtn = `<button class="btn-details" style="background: #d1fae5; color: #065f46; border: 1px solid #a7f3d0; padding: 5px 10px; font-size: 0.75rem;" onclick="toggleUserRole(${m.member_id}, '${role}', '${(m.email || '').replace(/'/g, "\\'")}')">ترقية لمدير</button>`;
+                }
+                
+                usersTable.innerHTML += `<tr>
+                    <td><span class="badge">#${m.member_id}</span></td>
+                    <td><strong>${m.full_name || '-'}</strong></td>
+                    <td><span class="badge">${m.national_id || '-'}</span></td>
+                    <td>${m.phone_number || '-'}</td>
+                    <td>${m.email || '-'}</td>
+                    <td>${roleBadge}</td>
+                    <td>${actionBtn}</td>
+                </tr>`;
+            });
+        } else {
+            usersTable.innerHTML = '<tr><td colspan="7" style="text-align:center">لا يوجد حسابات</td></tr>';
+        }
+    }
+
+    async function toggleUserRole(memberId, currentRole, memberEmail) {
+        const { data: { session } } = await _supabase.auth.getSession();
+        if (session && session.user.email.toLowerCase() === memberEmail.toLowerCase()) {
+            alert('لا يمكنك تعديل صلاحيات حسابك الحالي بنفسك لمنع فقدان الوصول للوحة التحكم.');
+            return;
+        }
+        
+        const newRole = currentRole === 'admin' ? 'user' : 'admin';
+        const confirmMsg = newRole === 'admin' 
+            ? `هل أنت متأكد من ترقية هذا العميل (${memberEmail}) إلى مدير؟ سيكون لديه كامل صلاحيات التحكم.` 
+            : `هل أنت متأكد من إلغاء صلاحيات المدير للبريد (${memberEmail})؟`;
+            
+        if (!confirm(confirmMsg)) return;
+
+        try {
+            const { error } = await _supabase
+                .from('member')
+                .update({ user_role: newRole })
+                .eq('member_id', memberId);
+
+            if (error) throw error;
+            
+            alert('تم تحديث رتبة العميل بنجاح!');
+            const { data: members, error: membersError } = await _supabase.from('member').select('*').order('member_id', { ascending: false });
+            if (!membersError && members) {
+                displayMembers(members);
+            }
+        } catch (err) {
+            alert('حدث خطأ أثناء تحديث الرتبة: ' + err.message);
+        }
+    }
+
+    // --- Testimonials Scrolling Settings Logic ---
+    async function loadReviewsScrollSetting() {
+        const badge = document.getElementById('reviews-scroll-status-badge');
+        const btn = document.getElementById('btn-toggle-reviews-scroll');
+        if (!badge || !btn) return;
+
+        try {
+            const { data } = await _supabase.from('site_settings')
+                .select('setting_value')
+                .eq('setting_key', 'testimonials_scroll_enabled')
+                .single();
+
+            let isScrollEnabled = true;
+            if (data && data.setting_value === 'false') {
+                isScrollEnabled = false;
+            }
+
+            if (isScrollEnabled) {
+                badge.innerText = 'متحركة (تلقائي)';
+                badge.style.background = '#ecfdf5';
+                badge.style.color = '#047857';
+                badge.style.borderColor = '#a7f3d0';
+                btn.innerText = 'تعطيل الحركة (جعلها ثابتة)';
+                btn.style.background = '#fee2e2';
+                btn.style.color = '#dc2626';
+                btn.style.borderColor = '#fca5a5';
+            } else {
+                badge.innerText = 'ثابتة (شبكة)';
+                badge.style.background = '#f1f5f9';
+                badge.style.color = '#475569';
+                badge.style.borderColor = '#cbd5e1';
+                btn.innerText = 'تفعيل الحركة التلقائية';
+                btn.style.background = '#d1fae5';
+                btn.style.color = '#065f46';
+                btn.style.borderColor = '#a7f3d0';
+            }
+        } catch (e) {
+            console.error('Error loading reviews scroll setting:', e);
+        }
+    }
+
+    async function toggleReviewsScrollSetting() {
+        const btn = document.getElementById('btn-toggle-reviews-scroll');
+        if (!btn) return;
+        btn.disabled = true;
+
+        try {
+            const { data } = await _supabase.from('site_settings')
+                .select('setting_value')
+                .eq('setting_key', 'testimonials_scroll_enabled')
+                .single();
+
+            const currentValue = data?.setting_value || 'true';
+            const newValue = currentValue === 'true' ? 'false' : 'true';
+
+            const { error } = await _supabase.from('site_settings')
+                .upsert({ setting_key: 'testimonials_scroll_enabled', setting_value: newValue }, { onConflict: 'setting_key' });
+
+            if (error) throw error;
+            await loadReviewsScrollSetting();
+        } catch (err) {
+            alert('حدث خطأ أثناء حفظ الإعداد: ' + err.message);
+        } finally {
+            btn.disabled = false;
+        }
+    }
+
+    // ========== INIT ==========
+    initAdmin();
+</script>
+</body>
+</html>

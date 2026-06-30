@@ -1,0 +1,3106 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HOUSE KEY</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --background: #FAFAFA;
+  --foreground: #0F172A;
+  --muted: #F1F5F9;
+  --muted-foreground: #64748B;
+  --accent: #0052FF;
+  --accent-secondary: #4D7CFF;
+  --card: #FFFFFF;
+  --border: #E2E8F0;
+  
+  --font-display: 'Amiri', Georgia, serif;
+  --font-body: 'Cairo', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.06);
+  --shadow-md: 0 4px 6px rgba(0,0,0,0.07);
+  --shadow-lg: 0 10px 15px rgba(0,0,0,0.08);
+  --shadow-xl: 0 20px 25px rgba(0,0,0,0.1);
+  --shadow-accent: 0 4px 14px rgba(0,82,255,0.25);
+  --shadow-accent-lg: 0 8px 24px rgba(0,82,255,0.35);
+}
+
+html { scroll-behavior: smooth; }
+* { margin:0; padding:0; box-sizing:border-box; }
+body { background:var(--background); color:var(--foreground); font-family:var(--font-body); line-height:1.625; }
+h1, h2, h3, h4, h5, h6 { font-family:var(--font-display); font-weight:700; color:var(--foreground); }
+p { color:var(--muted-foreground); }
+
+/* Global Utilities */
+.gradient-text {
+  background: linear-gradient(to right, var(--accent), var(--accent-secondary));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.section-badge {
+  display: inline-flex; align-items: center; gap: 12px;
+  border-radius: 9999px; border: 1px solid rgba(0,82,255,0.3);
+  background: rgba(0,82,255,0.05); padding: 8px 20px; margin: 0 auto 24px auto;
+}
+.section-badge .dot {
+  width: 8px; height: 8px; border-radius: 50%; background: var(--accent);
+  animation: pulse-dot 2s infinite;
+}
+.section-badge span.text {
+  font-family: var(--font-mono); font-size: 12px; text-transform: uppercase;
+  letter-spacing: 0.15em; color: var(--accent); font-weight: 500;
+}
+@keyframes pulse-dot {
+  0% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.3); opacity: 0.7; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+/* ===== NAVBAR REDESIGN ===== */
+header {
+  position: fixed; top: 16px; left: 50%; transform: translateX(-50%);
+  width: calc(100% - 48px); max-width: 1200px;
+  background: rgba(255,255,255,0.88);
+  backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+  padding: 10px 20px;
+  display: flex; justify-content: space-between; align-items: center;
+  z-index: 1000;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.1), 0 1px 0 rgba(255,255,255,0.6) inset;
+  border: 1px solid rgba(255,255,255,0.6);
+  border-radius: 20px;
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+header.scrolled {
+  top: 10px;
+  background: rgba(255,255,255,0.95);
+  box-shadow: 0 12px 40px rgba(0,0,0,0.15);
+}
+header a { text-decoration: none; color: var(--foreground); font-weight: 600; transition: color 0.2s; }
+header a:hover { color: var(--accent); }
+
+/* Logo area */
+.nav-logo-wrap {
+  display: flex; align-items: center; gap: 10px; flex-shrink: 0;
+}
+.nav-logo-wrap img { height: 46px; width: auto; object-fit: contain; }
+
+/* Center nav links pill container */
+.nav-links-pill {
+  display: flex; align-items: center; gap: 2px;
+  background: rgba(241,245,249,0.8);
+  border-radius: 14px; padding: 4px;
+  border: 1px solid rgba(226,232,240,0.7);
+}
+.nav-links-pill a, .nav-links-pill .dropdown > a {
+  display: flex; align-items: center; gap: 5px;
+  padding: 7px 14px; border-radius: 10px;
+  font-size: 0.88rem; font-weight: 600;
+  color: #475569; text-decoration: none;
+  transition: all 0.22s ease; white-space: nowrap; margin: 0;
+  position: relative;
+}
+.nav-links-pill a:hover, .nav-links-pill .dropdown > a:hover {
+  background: #fff;
+  color: var(--accent);
+  box-shadow: 0 2px 8px rgba(0,82,255,0.1);
+}
+.nav-links-pill a.active-nav {
+  background: #fff;
+  color: var(--accent);
+  box-shadow: 0 2px 8px rgba(0,82,255,0.12);
+}
+
+/* Dropdown inside pill */
+.dropdown { position: relative; }
+.dropdown-content {
+  display: none; position: absolute;
+  top: calc(100% + 10px);
+  right: 0; min-width: 220px;
+  background: #fff;
+  border-radius: 14px;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.15);
+  border: 1px solid rgba(226,232,240,0.8);
+  overflow: hidden; z-index: 200;
+  animation: dropIn 0.2s cubic-bezier(0.16,1,0.3,1);
+}
+@keyframes dropIn { from { opacity:0; transform:translateY(-8px); } to { opacity:1; transform:translateY(0); } }
+.dropdown:hover .dropdown-content { display: block; }
+.dropdown-content a {
+  display: block; padding: 10px 18px;
+  font-size: 0.875rem; color: #475569;
+  border-bottom: 1px solid #f1f5f9;
+  transition: all 0.18s; margin: 0;
+  border-radius: 0;
+}
+.dropdown-content a:last-child { border-bottom: none; }
+.dropdown-content a:hover { background: #f8faff; color: var(--accent); padding-right: 24px; }
+
+/* Right side actions */
+.nav-actions {
+  display: flex; align-items: center; gap: 8px; flex-shrink: 0;
+}
+#admin-link {
+  display: none;
+  padding: 7px 14px; border-radius: 10px;
+  font-size: 0.82rem; font-weight: 700;
+  background: linear-gradient(135deg, #1e293b, #334155);
+  color: #fff !important;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+  transition: all 0.22s ease;
+}
+#admin-link:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(0,0,0,0.3); }
+#my-orders-link {
+  display: none;
+  padding: 7px 14px; border-radius: 10px;
+  font-size: 0.85rem; font-weight: 700;
+  background: #fff;
+  color: var(--accent) !important;
+  border: 1.5px solid rgba(0,82,255,0.2);
+  transition: all 0.22s ease;
+  box-shadow: 0 2px 6px rgba(0,82,255,0.08);
+}
+#my-orders-link:hover { background: #f0f5ff; border-color: var(--accent); transform: translateY(-2px); }
+#auth-link {
+  padding: 8px 20px; border-radius: 12px;
+  font-size: 0.88rem; font-weight: 700;
+  background: linear-gradient(135deg, var(--accent), var(--accent-secondary));
+  color: #fff !important;
+  box-shadow: 0 4px 14px rgba(0,82,255,0.35);
+  transition: all 0.22s ease; border: none;
+}
+#auth-link:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(0,82,255,0.45); filter: brightness(1.08); }
+#lang-switch-btn {
+  padding: 7px 14px !important; border-radius: 10px !important;
+  font-size: 0.82rem; font-weight: 700;
+  border: 1px solid rgba(226,232,240,0.9) !important;
+  color: #475569 !important; background: transparent !important;
+  transition: all 0.2s ease;
+}
+#lang-switch-btn:hover { background: #f8faff !important; border-color: var(--accent) !important; color: var(--accent) !important; box-shadow: none; filter: none; transform: none; }
+
+/* Mobile hamburger */
+.menu-toggle {
+  display: none; font-size: 1.3rem; cursor: pointer;
+  width: 38px; height: 38px; border-radius: 10px;
+  background: #f1f5f9; border: 1px solid rgba(226,232,240,0.8);
+  align-items: center; justify-content: center;
+  color: #475569; transition: all 0.2s;
+}
+.menu-toggle:hover { background: #e2e8f0; }
+
+/* Mobile overlay drawer */
+#mobile-drawer {
+  display: none; position: fixed; inset: 0; z-index: 9998;
+}
+#mobile-drawer.open { display: block; }
+.drawer-backdrop {
+  position: absolute; inset: 0;
+  background: rgba(0,0,0,0.4); backdrop-filter: blur(4px);
+}
+.drawer-panel {
+  position: absolute; top: 0; right: 0;
+  width: 280px; height: 100%;
+  background: #fff;
+  box-shadow: -10px 0 50px rgba(0,0,0,0.15);
+  padding: 24px 20px;
+  display: flex; flex-direction: column; gap: 6px;
+  animation: slideInDrawer 0.3s cubic-bezier(0.16,1,0.3,1);
+  overflow-y: auto;
+}
+[dir="rtl"] .drawer-panel { right: auto; left: 0; box-shadow: 10px 0 50px rgba(0,0,0,0.15); animation: slideInDrawerRTL 0.3s cubic-bezier(0.16,1,0.3,1); }
+@keyframes slideInDrawer { from { transform: translateX(100%); } to { transform: translateX(0); } }
+@keyframes slideInDrawerRTL { from { transform: translateX(-100%); } to { transform: translateX(0); } }
+.drawer-header {
+  display: flex; justify-content: space-between; align-items: center;
+  margin-bottom: 16px; padding-bottom: 16px;
+  border-bottom: 1px solid #f1f5f9;
+}
+.drawer-close {
+  width: 32px; height: 32px; border-radius: 8px;
+  background: #f1f5f9; border: none; cursor: pointer;
+  font-size: 1rem; color: #475569; display: flex; align-items: center; justify-content: center;
+}
+.drawer-link {
+  display: flex; align-items: center; gap: 10px;
+  padding: 12px 14px; border-radius: 12px;
+  font-weight: 600; font-size: 0.95rem;
+  color: #334155; text-decoration: none;
+  transition: all 0.18s ease;
+  border: 1px solid transparent;
+}
+.drawer-link:hover { background: #f8faff; color: var(--accent); border-color: rgba(0,82,255,0.1); }
+.drawer-link .link-icon { font-size: 1.1rem; width: 28px; text-align: center; }
+.drawer-section-title {
+  font-size: 0.7rem; font-weight: 700; letter-spacing: 0.1em;
+  text-transform: uppercase; color: #94a3b8;
+  padding: 8px 14px 4px; margin-top: 6px;
+}
+.drawer-divider { height: 1px; background: #f1f5f9; margin: 8px 0; }
+.drawer-bottom { margin-top: auto; padding-top: 16px; border-top: 1px solid #f1f5f9; display: flex; flex-direction: column; gap: 8px; }
+
+@media (max-width: 900px) {
+  header { top: 10px; width: calc(100% - 24px); padding: 8px 14px; }
+  .nav-links-pill { display: none; }
+  .menu-toggle { display: flex; }
+  .nav-actions > *:not(.menu-toggle) { display: none !important; }
+  .nav-actions .menu-toggle { display: flex !important; }
+}
+.hero{height:100vh;background:linear-gradient(to bottom, rgba(0,0,0,0.2), rgba(0,0,0,0.5)),url('https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=2400&q=95');background-size:cover;background-position:center;display:flex;align-items:center;justify-content:center;text-align:center;color:#fff;position:relative;overflow:hidden;}
+.hero-content { z-index: 2; max-width: 800px; padding: 0 20px; position:relative; }
+.hero-bg-glow { position: absolute; width: 800px; height: 800px; background: radial-gradient(circle, var(--accent) 0%, transparent 60%); opacity: 0.05; top: 50%; left: 50%; transform: translate(-50%, -50%); border-radius: 50%; pointer-events: none; z-index:1; animation: pulse-glow 8s infinite alternate ease-in-out; }
+.hero h1{font-size:5.25rem;line-height:1.05;letter-spacing:-0.02em;margin-bottom:1rem;color:#fff; opacity:0; animation: fadeInUp 0.8s ease-out 0.2s forwards;}
+.hero p{font-size:1.25rem;margin-bottom:2rem;color:rgba(255,255,255,0.8);line-height:1.75; opacity:0; animation: fadeInUp 0.8s ease-out 0.4s forwards;}
+.hero .btn{ opacity:0; animation: fadeInUp 0.8s ease-out 0.6s forwards; }
+@keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes pulse-glow { 0% { transform: translate(-50%, -50%) scale(1); opacity: 0.15; } 100% { transform: translate(-50%, -50%) scale(1.1); opacity: 0.25; } }
+.reveal { opacity: 0; transform: translateY(40px); transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1); }
+.reveal.active { opacity: 1; transform: translateY(0); }
+
+/* Stagger children within revealed sections */
+.stagger-children > * {
+  opacity: 0; transform: translateY(28px);
+  transition: opacity 0.55s cubic-bezier(0.16, 1, 0.3, 1), transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.reveal.active .stagger-children > * { opacity: 1; transform: translateY(0); }
+.reveal.active .stagger-children > *:nth-child(1) { transition-delay: 0.06s; }
+.reveal.active .stagger-children > *:nth-child(2) { transition-delay: 0.12s; }
+.reveal.active .stagger-children > *:nth-child(3) { transition-delay: 0.18s; }
+.reveal.active .stagger-children > *:nth-child(4) { transition-delay: 0.24s; }
+.reveal.active .stagger-children > *:nth-child(5) { transition-delay: 0.30s; }
+.reveal.active .stagger-children > *:nth-child(6) { transition-delay: 0.36s; }
+
+/* Counter animation for stats */
+@keyframes countPulse { 0% { transform: scale(1); } 50% { transform: scale(1.05); } 100% { transform: scale(1); } }
+
+.btn{background:linear-gradient(to right, var(--accent), var(--accent-secondary));color:#fff!important;padding:14px 28px;border-radius:12px;text-decoration:none;font-weight:600;box-shadow:var(--shadow-sm);transition:all 0.2s ease-out;display:inline-flex;align-items:center;justify-content:center;gap:8px;border:none;cursor:pointer;}
+.btn:hover{transform:translateY(-2px);box-shadow:var(--shadow-accent-lg);filter:brightness(1.1);color:#fff!important;}
+.btn:active{transform:scale(0.98);}
+.btn-outline { background: transparent; border: 1px solid var(--border); color: var(--foreground)!important; box-shadow: none; }
+.btn-outline:hover { background: var(--muted); border-color: rgba(0,82,255,0.3); transform: translateY(-2px); box-shadow: none; filter: none; color: var(--foreground)!important; }
+section{padding:7rem 8%;display:flex;flex-direction:column;align-items:center;width:100%;}
+h2{text-align:center;color:var(--foreground);margin-bottom:3rem;font-size:3.25rem;line-height:1.15;letter-spacing:-0.01em;}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:2rem;width:100%;max-width:1200px;}
+.stat,.card,.package{background:var(--card);padding:2rem;border-radius:16px;box-shadow:var(--shadow-md);border:1px solid var(--border);transition:all 0.3s ease;}
+.stat:hover,.card:hover,.package:hover{box-shadow:var(--shadow-xl);transform:translateY(-5px);}
+.stat h1 { font-size: 3.5rem; margin-bottom: 0.5rem; color:var(--foreground); }
+.stat p { font-size: 1.1rem; color:var(--muted-foreground); font-weight:500; }
+.inverted-section { background: var(--foreground); color: var(--background); position: relative; overflow: hidden; }
+.inverted-section::before { content: ''; position: absolute; inset: 0; background: radial-gradient(circle, #ffffff 1px, transparent 1px); background-size: 32px 32px; opacity: 0.05; pointer-events: none; }
+.inverted-section h2 { color: var(--background); }
+.inverted-section .stat { background: rgba(255,255,255,0.03); border-color: rgba(255,255,255,0.1); }
+.inverted-section .stat h1 { color: #fff; }
+.inverted-section .stat p { color: rgba(255,255,255,0.7); }
+.testimonial {
+    background: var(--card);
+    padding: 2rem;
+    border-radius: 16px;
+    box-shadow: var(--shadow-md);
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    border: 1px solid var(--border);
+    border-right: 4px solid var(--accent);
+    position: relative;
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    min-height: 180px;
+    overflow: hidden;
+}
+.testimonial:hover {
+    box-shadow: var(--shadow-xl);
+    transform: translateY(-5px);
+}
+.testimonial::before {
+    content: '\201C';
+    position: absolute;
+    top: -8px;
+    right: 12px;
+    font-size: 100px;
+    font-family: var(--font-display);
+    color: var(--accent);
+    opacity: 0.06;
+    line-height: 1;
+    pointer-events: none;
+}
+.testimonial::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(to bottom right, rgba(0,82,255,0.03), transparent);
+    opacity: 0; transition: opacity 0.4s ease; pointer-events: none;
+}
+.testimonial:hover::after { opacity: 1; }
+.testimonial .stars {
+    color: #f59e0b;
+    font-size: 1.15rem;
+    margin-bottom: 0.75rem;
+    letter-spacing: 3px;
+}
+.testimonial p {
+    font-size: 0.95rem;
+    color: var(--muted-foreground);
+    line-height: 1.8;
+    flex-grow: 1;
+}
+.testimonial .author {
+    margin-top: 1rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--border);
+    font-weight: 600;
+    font-size: 0.875rem;
+    color: var(--foreground);
+}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:25px}
+.card img{width:100%;height:220px;object-fit:cover;border-radius:12px}
+
+/* Gallery with hover effects */
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem;max-width:1200px;width:100%;}
+.gallery-item{border-radius:16px;overflow:hidden;position:relative;cursor:pointer;border:1px solid rgba(255,255,255,0.08);transition:all 0.5s cubic-bezier(0.16, 1, 0.3, 1);}
+.gallery-item img{width:100%;height:280px;object-fit:cover;display:block;transition:transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);}
+.gallery-item:hover{transform:translateY(-8px);box-shadow:0 25px 50px rgba(0,0,0,0.35);}
+.gallery-item:hover img{transform:scale(1.08);}
+.gallery-item-overlay{position:absolute;bottom:0;left:0;right:0;padding:1.5rem 1rem 1rem;background:linear-gradient(to top,rgba(0,0,0,0.85) 0%,transparent 100%);z-index:2;transition:opacity 0.4s ease;}
+.gallery-item-overlay h4{color:#fff;font-size:1.05rem;font-weight:700;margin:0 0 0.25rem;text-shadow:0 1px 4px rgba(0,0,0,0.5);}
+.gallery-item-overlay span{color:rgba(255,255,255,0.75);font-size:0.8rem;display:flex;align-items:center;gap:4px;}
+.gallery-item::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(0,82,255,0.2) 0%,transparent 50%);opacity:0;transition:opacity 0.5s ease;pointer-events:none;z-index:1;}
+.gallery-item:hover::after{opacity:1;}
+/* Portfolio Project Modal */
+#portfolio-modal{display:none;position:fixed;inset:0;z-index:10000;align-items:center;justify-content:center;background:rgba(0,0,0,0.85);backdrop-filter:blur(8px);padding:20px;}
+#portfolio-modal.active{display:flex;}
+.portfolio-modal-box{background:var(--card);border-radius:24px;max-width:900px;width:100%;max-height:90vh;overflow-y:auto;box-shadow:0 40px 80px rgba(0,0,0,0.5);border:1px solid var(--border);position:relative;animation:slideUpModal 0.35s cubic-bezier(0.16,1,0.3,1);}
+@keyframes slideUpModal{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:translateY(0)}}
+.portfolio-modal-close{position:absolute;top:16px;right:16px;width:36px;height:36px;background:rgba(255,255,255,0.1);border:none;border-radius:50%;color:#fff;font-size:1.2rem;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background 0.2s;z-index:10;}
+.portfolio-modal-close:hover{background:rgba(255,255,255,0.25);}
+.portfolio-slider{position:relative;width:100%;height:380px;overflow:hidden;border-radius:24px 24px 0 0;}
+.portfolio-slider img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 0.5s ease;}
+.portfolio-slider img.active{opacity:1;}
+.slider-btn{position:absolute;top:50%;transform:translateY(-50%);background:rgba(0,0,0,0.5);border:none;color:#fff;width:40px;height:40px;border-radius:50%;font-size:1.2rem;cursor:pointer;z-index:5;transition:background 0.2s;}
+.slider-btn:hover{background:rgba(0,82,255,0.7);}
+.slider-btn.prev{left:12px;}
+.slider-btn.next{right:12px;}
+.slider-dots{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);display:flex;gap:6px;}
+.slider-dot{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,0.5);border:none;cursor:pointer;transition:background 0.2s;}
+.slider-dot.active{background:#fff;}
+.portfolio-modal-info{padding:2rem;}
+.portfolio-modal-info h3{font-size:1.6rem;font-weight:700;color:var(--foreground);margin-bottom:1rem;}
+.portfolio-modal-info p{color:var(--text-secondary);line-height:1.8;font-size:1rem;}
+
+.packages{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:25px}
+.package ul{padding-right:20px}
+
+/* Process Timeline Steps */
+.process-timeline{display:flex;align-items:flex-start;justify-content:center;gap:0;max-width:1000px;width:100%;position:relative;}
+.process-step{display:flex;flex-direction:column;align-items:center;text-align:center;flex:1;min-width:120px;position:relative;padding:0 8px;}
+.process-step .step-icon{width:72px;height:72px;border-radius:50%;background:linear-gradient(135deg, var(--accent), var(--accent-secondary));color:#fff;display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-size:1.75rem;font-weight:700;box-shadow:var(--shadow-accent);margin-bottom:1.25rem;position:relative;z-index:2;transition:all 0.4s cubic-bezier(0.16, 1, 0.3, 1);}
+.process-step:hover .step-icon{transform:scale(1.12) translateY(-4px);box-shadow:var(--shadow-accent-lg);}
+.process-step .step-label{font-weight:700;font-size:1.05rem;color:var(--foreground);}
+.process-connector{display:flex;align-items:center;justify-content:center;width:40px;flex-shrink:0;margin-top:36px;position:relative;}
+.process-connector::before{content:'';width:100%;height:2px;background:linear-gradient(to left, var(--accent), var(--accent-secondary));border-radius:1px;}
+.process-connector::after{content:'\2190';position:absolute;color:var(--accent);font-size:14px;background:var(--background);padding:0 3px;font-weight:700;}
+
+.testimonials-marquee-wrapper { overflow: hidden; width: 100%; max-width: 100vw; position: relative; margin: 0 auto; padding: 2rem 0; -webkit-mask-image: linear-gradient(to right, transparent, black 5%, black 95%, transparent); mask-image: linear-gradient(to right, transparent, black 5%, black 95%, transparent); }
+.testimonials-track { display: flex; gap: 2rem; width: max-content; padding: 0 5vw; }
+html[dir="rtl"] .testimonials-track { animation: ticker-rtl 40s linear infinite; }
+html[dir="ltr"] .testimonials-track { animation: ticker-ltr 40s linear infinite; }
+.testimonials-marquee-wrapper:hover .testimonials-track { animation-play-state: paused; }
+@keyframes ticker-rtl { 0% { transform: translateX(-100vw); } 100% { transform: translateX(100%); } }
+@keyframes ticker-ltr { 0% { transform: translateX(100vw); } 100% { transform: translateX(-100%); } }
+.marquee-content { display: flex; gap: 2rem; }
+.marquee-content .testimonial { width: 350px; flex-shrink: 0; }
+.testimonials-track.static-track { animation: none !important; flex-wrap: wrap; justify-content: center; width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 1rem; }
+.testimonials-track.static-track .marquee-content { flex-wrap: wrap; justify-content: center; }
+.testimonials-marquee-wrapper.static-wrapper { -webkit-mask-image: none !important; mask-image: none !important; overflow: visible; }
+.calc{max-width:600px;margin:auto;background:#fff;padding:25px;border-radius:15px;box-shadow:0 5px 15px rgba(0,0,0,.08)}
+.calc input,.calc select{width:100%;padding:12px;margin:10px 0}
+
+/* WhatsApp Floating Button */
+.whatsapp{position:fixed;bottom:20px;left:20px;background:#25D366;color:white;padding:14px 22px;border-radius:16px;text-decoration:none;font-weight:bold;display:flex;align-items:center;gap:8px;box-shadow:0 4px 18px rgba(37,211,102,0.35);z-index:9999;transition:all 0.3s cubic-bezier(0.16, 1, 0.3, 1);animation:float-bob 3s ease-in-out infinite;}
+.whatsapp:hover{transform:translateY(-4px) scale(1.03);background:#20ba5a;box-shadow:0 8px 28px rgba(37,211,102,0.5);animation-play-state:paused;}
+@keyframes float-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+
+/* Footer */
+footer{background:var(--foreground);color:rgba(255,255,255,0.7);text-align:center;padding:3.5rem 6%;position:relative;overflow:hidden;}
+footer::before{content:'';position:absolute;inset:0;background:radial-gradient(circle, #ffffff 1px, transparent 1px);background-size:32px 32px;opacity:0.03;pointer-events:none;}
+footer::after{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(to right, var(--accent), var(--accent-secondary));}
+footer .footer-brand{font-family:var(--font-display);font-size:1.5rem;font-weight:700;color:#fff;margin-bottom:0.5rem;position:relative;z-index:1;}
+footer .footer-copy{font-size:0.875rem;color:rgba(255,255,255,0.4);position:relative;z-index:1;}
+footer .footer-glow{position:absolute;width:400px;height:400px;background:radial-gradient(circle,var(--accent) 0%,transparent 70%);opacity:0.04;bottom:-200px;left:50%;transform:translateX(-50%);border-radius:50%;pointer-events:none;}
+/* Services Section Light Theme */
+.light-section {
+    background-color: var(--muted);
+    padding: 7rem 5%;
+    position: relative;
+    overflow: hidden;
+    width: 100%;
+}
+.light-section::before {
+    content: ''; position: absolute; top: -150px; right: -150px; width: 500px; height: 500px;
+    background: var(--accent); filter: blur(150px); opacity: 0.04; border-radius: 50%; z-index: 0; pointer-events:none;
+}
+.light-section h2 {
+    color: var(--foreground);
+    text-align: center;
+    margin-bottom: 4rem;
+    position: relative; z-index: 1;
+}
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+    position: relative; z-index: 1;
+    width: 100%;
+}
+.service-card {
+    background-color: var(--card);
+    border-radius: 16px;
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    transition: all 0.3s ease-out;
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-md);
+    position: relative;
+    overflow: hidden;
+}
+.service-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-xl);
+}
+.service-card::after {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(to bottom right, rgba(0,82,255,0.03), transparent);
+    opacity: 0; transition: opacity 0.3s ease; pointer-events: none;
+}
+.service-card:hover::after { opacity: 1; }
+.service-card h3 {
+    color: var(--foreground);
+    text-align: center;
+    font-size: 1.25rem;
+    margin-bottom: 1.5rem;
+    transition: color 0.3s ease;
+}
+.service-card:hover h3 { color: var(--accent); }
+.service-card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 10px;
+    margin-bottom: 20px;
+}
+.service-card p {
+    color: var(--muted-foreground);
+    text-align: center;
+    font-size: 0.875rem;
+    line-height: 1.75;
+    margin-bottom: 1.5rem;
+    flex-grow: 1;
+}
+.service-card .card-footer {
+    border-top: 1px solid var(--border);
+    padding-top: 1.25rem;
+    text-align: center;
+}
+.service-card .card-footer a {
+    color: var(--accent);
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 0.9375rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.service-card .card-footer a:hover {
+    color: var(--accent-secondary);
+    gap: 10px;
+}
+/* Dropdown Menu Styles */
+.dropdown {
+    position: relative;
+    display: inline-block;
+}
+.dropdown-content {
+    display: none;
+    position: absolute;
+    background-color: #fff;
+    min-width: 240px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+    z-index: 1001;
+    border-radius: 12px;
+    top: 100%;
+    right: 0;
+    padding: 10px 0;
+    border: 1px solid #f1f5f9;
+}
+.dropdown-content a {
+    color: #222 !important;
+    padding: 12px 25px !important;
+    text-decoration: none;
+    display: block !important;
+    text-align: right;
+    font-weight: 700 !important;
+    border-bottom: 1px solid #f1f5f9;
+    margin: 0 !important;
+    transition: 0.3s;
+    font-size: 16px;
+}
+.dropdown-content a:last-child {
+    border-bottom: none;
+}
+.dropdown-content a:hover {
+    background-color: rgba(0,82,255,0.04);
+    color: var(--accent) !important;
+    padding-right: 30px !important;
+}
+.dropdown:hover .dropdown-content {
+    display: block;
+}
+@media (max-width: 768px) {
+    .dropdown {
+        width: 100%;
+        display: block;
+    }
+    .dropdown-content {
+        position: static;
+        box-shadow: none;
+        border: none;
+        background: #f8fafc;
+        border-radius: 0;
+        padding-right: 15px;
+    }
+}
+/* admin link styles are already in #admin-link above */
+.modal-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(15,23,42,0.5); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); z-index: 2000; align-items: center; justify-content: center; }
+.modal-overlay.active { display: flex; }
+.auth-container { background: var(--card); padding: 40px; border-radius: 16px; box-shadow: var(--shadow-xl); width: 90%; max-width: 500px; position: relative; border-top: 3px solid var(--accent); animation: modalSlideUp 0.4s cubic-bezier(0.16, 1, 0.3, 1); }
+@keyframes modalSlideUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+.close-btn { position: absolute; top: 15px; left: 20px; font-size: 24px; cursor: pointer; color: var(--muted-foreground); transition: all 0.2s; }
+.close-btn:hover { color: var(--foreground); transform: scale(1.1); }
+.tabs { display: flex; margin-bottom: 25px; border-bottom: 2px solid var(--border); }
+.tab { flex: 1; text-align: center; padding: 10px; cursor: pointer; font-weight: 700; color: var(--muted-foreground); transition: all 0.3s; }
+.tab.active { color: var(--accent); border-bottom: 2px solid var(--accent); }
+.form-group { margin-bottom: 15px; }
+.form-group input { width: 100%; padding: 12px; border: 1px solid var(--border); border-radius: 10px; outline: none; transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1); font-family: var(--font-body); }
+.form-group input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(0,82,255,0.1); }
+.form-section { display: none; }
+.form-section.active { display: block; }
+.message { text-align: center; margin-top: 15px; font-size: 14px; color: #ef4444; }
+.message.success { color: #059669; }
+/* Inspection Modal Styles */
+.inspection-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(15,23,42,0.5); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); z-index: 2000; align-items: center; justify-content: center; }
+.inspection-overlay.active { display: flex; }
+.inspection-container { background: var(--card); padding: 40px; border-radius: 16px; box-shadow: var(--shadow-xl); width: 90%; max-width: 550px; position: relative; max-height: 90vh; overflow-y: auto; border-top: 3px solid var(--accent); animation: modalSlideUp 0.4s cubic-bezier(0.16, 1, 0.3, 1); }
+.inspection-container h3 { color: var(--foreground); text-align: center; margin-bottom: 20px; font-size: 1.375rem; }
+.inspection-container .form-group { margin-bottom: 15px; }
+.inspection-container .form-group label { display: block; margin-bottom: 5px; font-weight: 600; color: var(--foreground); font-size: 14px; }
+.inspection-container .form-group input,
+.inspection-container .form-group select,
+.inspection-container .form-group textarea { width: 100%; padding: 12px; border: 1px solid var(--border); border-radius: 10px; outline: none; transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1); font-family: var(--font-body); font-size: 14px; }
+.inspection-container .form-group input:focus,
+.inspection-container .form-group select:focus,
+.inspection-container .form-group textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(0,82,255,0.1); }
+.inspection-container textarea { resize: vertical; min-height: 80px; }
+.inspection-container .btn { width: 100%; margin-top: 10px; border: none; cursor: pointer; font-size: 16px; font-family: var(--font-body); transition: all 0.3s; }
+.inspection-container .btn:disabled { background: var(--muted-foreground); cursor: not-allowed; }
+.user-info-bar { background: linear-gradient(135deg, var(--accent), var(--accent-secondary)); color: #fff; padding: 12px 15px; border-radius: 10px; margin-bottom: 20px; display: flex; align-items: center; gap: 10px; font-size: 14px; }
+.user-info-bar svg { width: 20px; height: 20px; fill: #fff; flex-shrink: 0; }
+
+/* My Orders Modal Styles */
+.orders-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); backdrop-filter: blur(5px); z-index: 2000; align-items: flex-start; justify-content: center; padding: 30px; overflow-y: auto; }
+.orders-overlay.active { display: flex; }
+.orders-container { background: #fff; padding: 30px; border-radius: 16px; box-shadow: 0 10px 40px rgba(0,0,0,.15); width: 95%; max-width: 900px; position: relative; margin: auto; }
+.orders-container h3 { color: var(--foreground); text-align: center; margin-bottom: 25px; font-size: 1.375rem; display: flex; align-items: center; justify-content: center; gap: 8px; }
+.orders-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+.order-card { background: var(--muted); border: 1px solid var(--border); border-radius: 16px; padding: 20px; display: flex; flex-direction: column; justify-content: space-between; transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1); }
+.order-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); }
+.order-card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; border-bottom: 1px solid var(--border); padding-bottom: 10px; }
+.order-card-title { font-weight: 700; color: var(--accent); font-size: 16px; }
+.order-card-body { font-size: 14px; color: #444; margin-bottom: 15px; line-height: 1.6; }
+.order-card-row { display: flex; justify-content: space-between; margin-bottom: 8px; }
+.order-card-row .label { color: #666; font-weight: 600; }
+.order-card-row .value { color: #222; font-weight: 700; }
+.btn-timeline { background: linear-gradient(135deg, var(--accent), var(--accent-secondary)); color: #fff; border: none; padding: 10px 20px; border-radius: 10px; cursor: pointer; font-family: var(--font-body); font-size: 14px; font-weight: 700; width: 100%; transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1); text-align: center; margin-top: auto; }
+.btn-timeline:hover { box-shadow: var(--shadow-accent); transform: translateY(-2px); }
+
+/* Progress Bar */
+.client-progress-container { width: 100%; background: #e5e7eb; border-radius: 10px; height: 20px; overflow: hidden; position: relative; margin: 10px 0; }
+.client-progress-bar { height: 100%; border-radius: 10px; transition: width 0.5s ease; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; color: #fff; min-width: 30px; }
+.client-progress-bar.low { background: linear-gradient(90deg, #ef4444, #f97316); }
+.client-progress-bar.mid { background: linear-gradient(90deg, #f59e0b, #eab308); }
+.client-progress-bar.high { background: linear-gradient(90deg, #22c55e, #16a34a); }
+.client-progress-bar.full { background: linear-gradient(90deg, var(--accent), var(--accent-secondary)); }
+
+/* Client Timeline Modal */
+.timeline-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); backdrop-filter: blur(5px); z-index: 2100; align-items: flex-start; justify-content: center; padding: 30px; overflow-y: auto; }
+.timeline-overlay.active { display: flex; }
+.timeline-container { background: #fff; padding: 30px; border-radius: 16px; box-shadow: 0 10px 40px rgba(0,0,0,.15); width: 90%; max-width: 650px; position: relative; margin: auto; }
+.timeline-container h3 { color: var(--foreground); text-align: center; margin-bottom: 20px; font-size: 1.25rem; }
+
+/* Timeline UI styling */
+.client-timeline { position: relative; padding-right: 25px; margin-top: 20px; }
+.client-timeline::before { content: ''; position: absolute; right: 8px; top: 0; bottom: 0; width: 3px; background: linear-gradient(to bottom, var(--accent), var(--accent-secondary)); border-radius: 2px; }
+.client-timeline-item { position: relative; margin-bottom: 20px; padding-right: 30px; }
+.client-timeline-item::before { content: ''; position: absolute; right: -1px; top: 8px; width: 16px; height: 16px; border-radius: 50%; background: var(--accent); border: 3px solid #fff; box-shadow: 0 0 0 2px var(--accent); z-index: 1; }
+.client-timeline-card { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 15px; transition: 0.3s; }
+.client-timeline-card:hover { box-shadow: 0 3px 10px rgba(0,0,0,0.08); }
+.client-timeline-date { font-size: 12px; color: #888; margin-bottom: 6px; font-weight: 600; }
+.client-timeline-text { font-size: 14px; color: #333; line-height: 1.7; margin-bottom: 8px; }
+.client-timeline-images { display: flex; gap: 8px; flex-wrap: wrap; }
+.client-timeline-images img { width: 100px; height: 80px; object-fit: cover; border-radius: 8px; cursor: pointer; border: 2px solid var(--border); transition: all 0.3s ease; }
+.client-timeline-images img:hover { transform: scale(1.05); border-color: var(--accent); }
+
+/* Lightbox styles */
+.client-lightbox { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.9); z-index: 3000; align-items: center; justify-content: center; cursor: pointer; }
+.client-lightbox.active { display: flex; }
+.client-lightbox img { max-width: 90%; max-height: 90%; border-radius: 10px; box-shadow: 0 10px 40px rgba(0,0,0,0.5); }
+
+/* Badges and tags */
+.status-badge { padding: 4px 10px; border-radius: 20px; font-size: 11px; font-weight: bold; }
+.badge-pending { background: #fef3c7; color: #b45309; }
+.badge-in_progress { background: #dbeafe; color: #1d4ed8; }
+.badge-completed { background: #d1fae5; color: #047857; }
+.badge-cancelled { background: #fee2e2; color: #dc2626; }
+
+/* Star rating micro-interactions */
+.star-rating span { transition: transform 0.15s ease; display: inline-block; }
+.star-rating span:hover { transform: scale(1.2); }
+
+/* About Us Section */
+.about-section { background: var(--muted); }
+.about-container { max-width: 900px; margin: auto; text-align: center; }
+.about-container h2 { color: var(--foreground); margin-bottom: 2rem; font-size: 3.25rem; }
+.about-accent { width: 80px; height: 4px; background: linear-gradient(90deg, var(--accent), var(--accent-secondary)); border-radius: 2px; margin: 0 auto 25px; }
+.about-text { font-size: 1.0625rem; color: var(--muted-foreground); line-height: 2; text-align: center; background: var(--card); padding: 2.5rem; border-radius: 16px; box-shadow: var(--shadow-md); border: 1px solid var(--border); position: relative; transition: all 0.3s ease; }
+.about-text:hover { box-shadow: var(--shadow-lg); }
+.about-text::before { content: '\201C'; position: absolute; top: -10px; right: 20px; font-size: 80px; color: var(--accent); opacity: 0.08; font-family: var(--font-display); }
+.about-features { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.25rem; margin-top: 2.5rem; }
+.about-feature { background: var(--card); padding: 1.75rem 1.5rem; border-radius: 16px; box-shadow: var(--shadow-sm); border: 1px solid var(--border); transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1); }
+.about-feature:hover { transform: translateY(-5px); box-shadow: var(--shadow-xl); }
+.about-feature .icon { width: 48px; height: 48px; border-radius: 12px; background: linear-gradient(135deg, var(--accent), var(--accent-secondary)); display: flex; align-items: center; justify-content: center; font-size: 22px; margin: 0 auto 0.75rem; box-shadow: var(--shadow-accent); }
+.about-feature h4 { color: var(--foreground); font-size: 1rem; margin-bottom: 0.375rem; }
+.about-feature p { font-size: 0.8125rem; color: var(--muted-foreground); }
+
+/* Mobile Menu & Responsiveness */
+.menu-toggle {
+    display: none;
+    font-size: 28px;
+    cursor: pointer;
+    color: var(--accent);
+    user-select: none;
+    transition: all 0.3s;
+}
+.menu-toggle:hover {
+    color: var(--accent-secondary);
+    transform: scale(1.1);
+}
+
+/* Contact Section as Inverted CTA */
+.contact-inverted {
+    background: var(--foreground);
+    position: relative;
+    overflow: hidden;
+}
+.contact-inverted::before {
+    content: ''; position: absolute; inset: 0;
+    background: radial-gradient(circle, #ffffff 1px, transparent 1px);
+    background-size: 32px 32px; opacity: 0.03; pointer-events: none;
+}
+.contact-inverted .contact-glow {
+    position: absolute; width: 600px; height: 600px;
+    background: radial-gradient(circle, var(--accent) 0%, transparent 60%);
+    opacity: 0.06; top: 50%; left: 50%; transform: translate(-50%, -50%);
+    border-radius: 50%; pointer-events: none;
+}
+.contact-inverted h2 { color: #fff; }
+.contact-inverted p { color: rgba(255,255,255,0.7); }
+.contact-inverted .section-badge { border-color: rgba(255,255,255,0.15); background: rgba(255,255,255,0.05); }
+.contact-inverted .section-badge span.text { color: rgba(255,255,255,0.7); }
+
+/* Accessibility: Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+    .reveal { opacity: 1; transform: none; transition: none; }
+    .stagger-children > * { opacity: 1; transform: none; transition: none; }
+    .hero h1, .hero p, .hero .btn { opacity: 1; animation: none; }
+    .whatsapp { animation: none; }
+    html { scroll-behavior: auto; }
+}
+
+@media (max-width: 768px) {
+    .hero h1 {
+        font-size: clamp(2.25rem, 8vw, 5.25rem) !important;
+    }
+    .hero p {
+        font-size: clamp(1rem, 3vw, 1.25rem) !important;
+    }
+    section {
+        padding: 3.5rem 5% !important;
+    }
+    h2 {
+        font-size: clamp(1.75rem, 6vw, 3.25rem) !important;
+    }
+    .stats {
+        grid-template-columns: 1fr 1fr !important;
+    }
+    .stat h1 {
+        font-size: 2.25rem;
+    }
+    .grid, .gallery, .packages {
+        grid-template-columns: 1fr !important;
+    }
+    .marquee-content .testimonial { width: 280px; }
+    .gallery-item img {
+        height: 220px;
+    }
+    .calc {
+        padding: 15px;
+    }
+    /* Process timeline mobile */
+    .process-timeline {
+        flex-direction: column;
+        align-items: center;
+        gap: 0;
+    }
+    .process-connector {
+        width: 2px;
+        height: 30px;
+        margin-top: 0;
+        flex-direction: column;
+    }
+    .process-connector::before {
+        width: 2px;
+        height: 100%;
+    }
+    .process-connector::after {
+        content: '\2193';
+        padding: 2px 0;
+    }
+    .process-step {
+        min-width: auto;
+    }
+    
+    /* WhatsApp Mobile */
+    .whatsapp span {
+        display: none !important;
+    }
+    .whatsapp {
+        padding: 14px !important;
+        border-radius: 50% !important;
+        bottom: 15px !important;
+        left: 15px !important;
+    }
+    
+    /* Modals mobile */
+    .auth-container, .inspection-container, .orders-container, .timeline-container {
+        padding: 20px !important;
+        width: 95% !important;
+    }
+    .orders-grid {
+        grid-template-columns: 1fr !important;
+    }
+    .service-card img {
+        height: 160px;
+    }
+}
+
+/* LTR Layout Styles */
+[dir="ltr"] {
+  --font-display: 'Outfit', sans-serif;
+  --font-body: 'Outfit', sans-serif;
+}
+[dir="ltr"] body {
+  font-family: var(--font-body);
+}
+[dir="ltr"] h1, [dir="ltr"] h2, [dir="ltr"] h3, [dir="ltr"] h4, [dir="ltr"] h5, [dir="ltr"] h6 {
+  font-family: var(--font-display);
+}
+[dir="ltr"] .testimonial {
+  border-right: 1px solid var(--border);
+  border-left: 4px solid var(--accent);
+}
+[dir="ltr"] .testimonial::before {
+  left: 12px;
+  right: auto;
+}
+[dir="ltr"] .process-connector::after {
+  content: '\2192';
+}
+[dir="ltr"] .about-text::before {
+  left: 20px;
+  right: auto;
+}
+[dir="ltr"] .dropdown-content {
+  left: 0;
+  right: auto;
+}
+[dir="ltr"] .dropdown-content a {
+  text-align: left;
+}
+[dir="ltr"] .dropdown-content a:hover {
+  padding-left: 30px !important;
+  padding-right: 25px !important;
+}
+[dir="ltr"] .client-timeline {
+  padding-left: 25px;
+  padding-right: 0;
+}
+[dir="ltr"] .client-timeline::before {
+  left: 8px;
+  right: auto;
+}
+[dir="ltr"] .client-timeline-item {
+  padding-left: 30px;
+  padding-right: 0;
+}
+[dir="ltr"] .client-timeline-item::before {
+  left: -1px;
+  right: auto;
+}
+[dir="ltr"] .close-btn {
+  left: auto;
+  right: 20px;
+}
+</style>
+</head>
+<body>
+
+<header id="main-header">
+  <!-- Logo -->
+  <div class="nav-logo-wrap">
+    <a href="index.html" style="margin:0;padding:0;display:flex;align-items:center;">
+      <img src="Logo.png" alt="HOUSE KEY" onerror="this.style.display='none'">
+    </a>
+  </div>
+
+  <!-- Center pill links (desktop) -->
+  <div class="nav-links-pill" id="header-nav">
+    <a href="#about" data-i18n="nav_about">من نحن</a>
+    <div class="dropdown">
+      <a href="#services"><span data-i18n="nav_services">خدماتنا</span> <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M7 10l5 5 5-5z"/></svg></a>
+      <div class="dropdown-content" id="services-dropdown">
+        <a href="#services" data-i18n="option_commercial">التصميم التجاري</a>
+        <a href="#services" data-i18n="option_interior">التصميم الداخلي</a>
+        <a href="#services" data-i18n="option_residential">التصميم السكني</a>
+        <a href="#services" data-i18n="option_villa_finishing">تشطيبات الفيلات</a>
+        <a href="#services" data-i18n="option_office_finishing">تشطيبات المكاتب</a>
+        <a href="#services" data-i18n="option_landscape">تصميم المناظر الطبيعية</a>
+      </div>
+    </div>
+    <a href="#portfolio" data-i18n="nav_portfolio">مشاريعنا</a>
+    <a href="#testimonials" data-i18n="nav_testimonials">آراء العملاء</a>
+    <a href="#contact" data-i18n="nav_contact">تواصل</a>
+  </div>
+
+  <!-- Right actions -->
+  <div class="nav-actions">
+    <a href="admin.html" id="admin-link" data-i18n="nav_admin">🛡️ Admin</a>
+    <a href="#" onclick="openMyOrdersModal(); return false;" id="my-orders-link" data-i18n="nav_my_orders">📦 مشاريعي</a>
+    <a href="#" onclick="openAuthModal(); return false;" id="auth-link" data-i18n="nav_login">تسجيل الدخول</a>
+    <a href="#" onclick="toggleLanguage(); return false;" id="lang-switch-btn" class="btn-outline">EN</a>
+    <!-- Mobile hamburger -->
+    <div class="menu-toggle" id="menu-toggle-btn" onclick="openMobileDrawer()">☰</div>
+  </div>
+</header>
+
+<!-- Mobile Drawer -->
+<div id="mobile-drawer">
+  <div class="drawer-backdrop" onclick="closeMobileDrawer()"></div>
+  <div class="drawer-panel">
+    <div class="drawer-header">
+      <img src="Logo.png" alt="HOUSE KEY" style="height:36px;" onerror="this.style.display='none'">
+      <button class="drawer-close" onclick="closeMobileDrawer()">✕</button>
+    </div>
+    <span class="drawer-section-title" data-i18n="nav_about">التنقل</span>
+    <a href="#about" class="drawer-link" onclick="closeMobileDrawer()">
+      <span class="link-icon">🏢</span><span data-i18n="nav_about">من نحن</span>
+    </a>
+    <a href="#services" class="drawer-link" onclick="closeMobileDrawer()">
+      <span class="link-icon">🛠️</span><span data-i18n="nav_services">خدماتنا</span>
+    </a>
+    <a href="#portfolio" class="drawer-link" onclick="closeMobileDrawer()">
+      <span class="link-icon">🏗️</span><span data-i18n="nav_portfolio">مشاريعنا</span>
+    </a>
+    <a href="#testimonials" class="drawer-link" onclick="closeMobileDrawer()">
+      <span class="link-icon">⭐</span><span data-i18n="nav_testimonials">آراء العملاء</span>
+    </a>
+    <a href="#contact" class="drawer-link" onclick="closeMobileDrawer()">
+      <span class="link-icon">📞</span><span data-i18n="nav_contact">تواصل</span>
+    </a>
+    <div class="drawer-divider"></div>
+    <a href="admin.html" id="drawer-admin-link" class="drawer-link" style="display:none;">
+      <span class="link-icon">🛡️</span><span data-i18n="nav_admin">Admin</span>
+    </a>
+    <a href="#" onclick="openMyOrdersModal(); closeMobileDrawer(); return false;" id="drawer-orders-link" class="drawer-link" style="display:none;">
+      <span class="link-icon">📦</span><span data-i18n="nav_my_orders">مشاريعي</span>
+    </a>
+    <div class="drawer-bottom">
+      <a href="#" onclick="openAuthModal(); closeMobileDrawer(); return false;" id="drawer-auth-link" class="btn" style="justify-content:center;" data-i18n="nav_login">تسجيل الدخول</a>
+      <a href="#" onclick="toggleLanguage(); closeMobileDrawer(); return false;" id="drawer-lang-btn" class="btn-outline btn" style="justify-content:center;">English</a>
+    </div>
+  </div>
+</div>
+
+<div class="hero">
+<div class="hero-bg-glow"></div>
+<div class="hero-content">
+<h1>BUILD YOUR <span class="gradient-text">HOUSE</span></h1>
+<p data-i18n="hero_subtitle">من الطوب الأحمر إلى التسليم على المفتاح</p>
+<a href="#" class="btn" onclick="openInspectionModal(); return false;" data-i18n="hero_cta">احجز معاينتك الآن</a>
+</div>
+</div>
+
+<section id="about" class="about-section reveal">
+<div class="about-container">
+<div class="section-badge"><div class="dot"></div><span class="text" data-i18n="about_badge">من نحن</span></div>
+<h2 data-i18n="about_title">خبرتنا <span class="gradient-text">في البناء</span></h2>
+<div class="about-text" id="about-us-display" data-i18n="about_us_loading">
+جاري التحميل...
+</div>
+<div class="about-features stagger-children" id="about-features-display">
+<div class="about-feature">
+<div class="icon">🏠</div>
+<h4 data-i18n="feature_1_title">تشطيبات متكاملة</h4>
+<p data-i18n="feature_1_desc">من التصميم إلى التسليم على المفتاح</p>
+</div>
+<div class="about-feature">
+<div class="icon">🛠️</div>
+<h4 data-i18n="feature_2_title">فريق متخصص</h4>
+<p data-i18n="feature_2_desc">مهندسون وحرفيون ذوي خبرة عالية</p>
+</div>
+<div class="about-feature">
+<div class="icon">⭐</div>
+<h4 data-i18n="feature_3_title">جودة عالية</h4>
+<p data-i18n="feature_3_desc">أفضل الخامات والمعايير العالمية</p>
+</div>
+<div class="about-feature">
+<div class="icon">📞</div>
+<h4 data-i18n="feature_4_title">دعم مستمر</h4>
+<p data-i18n="feature_4_desc">متابعة يومية وتواصل دائم مع العميل</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="inverted-section reveal">
+<div class="section-badge"><div class="dot"></div><span class="text" data-i18n="stats_badge">أرقامنا</span></div>
+<h2 data-i18n="stats_title">إنجازاتنا</h2>
+<div class="stats stagger-children">
+<div class="stat"><h1><span class="gradient-text" data-count="150">0</span>+</h1><p data-i18n="stat_projects">مشروع</p></div>
+<div class="stat"><h1><span class="gradient-text" data-count="8">0</span>+</h1><p data-i18n="stat_years">سنوات خبرة</p></div>
+<div class="stat"><h1><span class="gradient-text" data-count="95">0</span>%</h1><p data-i18n="stat_satisfaction">رضا العملاء</p></div>
+<div class="stat"><h1><span class="gradient-text" data-count="5000">0</span>+</h1><p data-i18n="stat_meters">متر تم تشطيبه</p></div>
+</div>
+</section>
+
+<section id="services" class="light-section reveal">
+<div class="section-badge"><div class="dot"></div><span class="text" data-i18n="services_badge">ماذا نقدم</span></div>
+<h2 data-i18n="services_title">خدماتنا <span class="gradient-text">المتميزة</span></h2>
+<div class="services-grid stagger-children" id="services-grid-container">
+    <!-- Services will be loaded here dynamically -->
+    <div class="service-card">
+        <h3 data-i18n="option_commercial">التصميم التجاري</h3>
+        <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1200&q=95" alt="التصميم التجاري">
+        <p data-i18n="desc_commercial">تصاميم عصرية وعملية مصممة خصيصًا لتعزيز بيئة عملك.</p>
+        <div class="card-footer">
+            <a href="#" onclick="openInspectionModal(); return false;"><span data-i18n="cta_discover_more">اكتشف المزيد</span> ↗</a>
+        </div>
+    </div>
+    <div class="service-card">
+        <h3 data-i18n="option_residential">التصميم السكني</h3>
+        <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1200&q=95" alt="التصميم السكني">
+        <p data-i18n="desc_residential">مساحات معيشية أنيقة ومريحة مصممة لتعكس أسلوب حياتك.</p>
+        <div class="card-footer">
+            <a href="#" onclick="openInspectionModal(); return false;"><span data-i18n="cta_discover_more">اكتشف المزيد</span> ↗</a>
+        </div>
+    </div>
+    <div class="service-card">
+        <h3 data-i18n="option_landscape">تصميم المناظر الطبيعية</h3>
+        <img src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=1200&q=95" alt="تصميم المناظر الطبيعية">
+        <p data-i18n="desc_landscape">حلول خارجية مبتكرة تمزج بين الجمال والتناغم مع الطبيعة.</p>
+        <div class="card-footer">
+            <a href="#" onclick="openInspectionModal(); return false;"><span data-i18n="cta_discover_more">اكتشف المزيد</span> ↗</a>
+        </div>
+    </div>
+    <div class="service-card">
+        <h3 data-i18n="option_office_finishing">تشطيبات المكاتب</h3>
+        <img src="https://images.unsplash.com/photo-1497215728101-856f4ea42174?auto=format&fit=crop&w=1200&q=95" alt="تشطيبات المكاتب">
+        <p data-i18n="desc_office_finishing">تشطيبات مهنية للمكاتب باستخدام مواد عالية الجودة وتنفيذ دقيق.</p>
+        <div class="card-footer">
+            <a href="#" onclick="openInspectionModal(); return false;"><span data-i18n="cta_discover_more">اكتشف المزيد</span> ↗</a>
+        </div>
+    </div>
+    <div class="service-card">
+        <h3 data-i18n="option_villa_finishing">تشطيبات الفيلات</h3>
+        <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=95" alt="تشطيبات الفيلات">
+        <p data-i18n="desc_villa_finishing">تشطيبات فاخرة للفيلات تجمع بين الأناقة والراحة والاهتمام بأدق التفاصيل.</p>
+        <div class="card-footer">
+            <a href="#" onclick="openInspectionModal(); return false;"><span data-i18n="cta_discover_more">اكتشف المزيد</span> ↗</a>
+        </div>
+    </div>
+    <div class="service-card">
+        <h3 data-i18n="option_interior">التصميم الداخلي</h3>
+        <img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=1200&q=95" alt="التصميم الداخلي">
+        <p data-i18n="desc_interior">تصميم مساحات عصرية تجمع بين الجمال والوظيفة.</p>
+        <div class="card-footer">
+            <a href="#" onclick="openInspectionModal(); return false;"><span data-i18n="cta_discover_more">اكتشف المزيد</span> ↗</a>
+        </div>
+    </div>
+</div>
+</section>
+
+<section class="reveal">
+<div class="section-badge"><div class="dot"></div><span class="text" data-i18n="process_badge">كيف نعمل</span></div>
+<h2 data-i18n="process_title">مراحل <span class="gradient-text">العمل</span></h2>
+<div class="process-timeline stagger-children">
+    <div class="process-step">
+        <div class="step-icon">1</div>
+        <div class="step-label" data-i18n="process_step_1">معاينة</div>
+    </div>
+    <div class="process-connector"></div>
+    <div class="process-step">
+        <div class="step-icon">2</div>
+        <div class="step-label" data-i18n="process_step_2">تصميم</div>
+    </div>
+    <div class="process-connector"></div>
+    <div class="process-step">
+        <div class="step-icon">3</div>
+        <div class="step-label" data-i18n="process_step_3">تنفيذ</div>
+    </div>
+    <div class="process-connector"></div>
+    <div class="process-step">
+        <div class="step-icon">4</div>
+        <div class="step-label" data-i18n="process_step_4">متابعة</div>
+    </div>
+    <div class="process-connector"></div>
+    <div class="process-step">
+        <div class="step-icon">5</div>
+        <div class="step-label" data-i18n="process_step_5">تسليم</div>
+    </div>
+</div>
+</section>
+
+<section id="portfolio" class="inverted-section reveal">
+<div class="section-badge"><div class="dot"></div><span class="text" data-i18n="portfolio_badge">مشاريعنا</span></div>
+<h2 data-i18n="portfolio_title">معرض <span class="gradient-text">الأعمال</span></h2>
+<div class="gallery stagger-children" id="portfolio-gallery">
+  <div style="grid-column:1/-1;text-align:center;color:rgba(255,255,255,0.5);padding:3rem;">جاري تحميل المشاريع...</div>
+</div>
+</section>
+
+<!-- Portfolio Project Detail Modal -->
+<div id="portfolio-modal" onclick="if(event.target===this)closePortfolioModal()">
+  <div class="portfolio-modal-box">
+    <button class="portfolio-modal-close" onclick="closePortfolioModal()">✕</button>
+    <div class="portfolio-slider" id="portfolio-slider">
+      <button class="slider-btn prev" onclick="sliderNav(-1)">&#8249;</button>
+      <button class="slider-btn next" onclick="sliderNav(1)">&#8250;</button>
+      <div class="slider-dots" id="slider-dots"></div>
+    </div>
+    <div class="portfolio-modal-info">
+      <h3 id="pm-title"></h3>
+      <p id="pm-desc"></p>
+    </div>
+  </div>
+</div>
+
+<section id="testimonials" class="light-section reveal">
+<div class="section-badge"><div class="dot"></div><span class="text" data-i18n="testimonials_badge">ماذا يقولون عنا</span></div>
+<h2 data-i18n="testimonials_title">آراء <span class="gradient-text">العملاء</span></h2>
+<div class="testimonials-marquee-wrapper stagger-children">
+    <div class="testimonials-track">
+        <div class="marquee-content" id="testimonials-container">
+            <div class="testimonial"><div class="stars">★★★★★</div><p data-i18n="testi_static_1">جودة ممتازة والتزام بالمواعيد.</p></div>
+            <div class="testimonial"><div class="stars">★★★★★</div><p data-i18n="testi_static_2">تشطيب احترافي جدًا.</p></div>
+            <div class="testimonial"><div class="stars">★★★★★</div><p data-i18n="testi_static_3">تجربة رائعة من البداية للنهاية.</p></div>
+        </div>
+    </div>
+</div>
+</section>
+
+<section id="contact" class="contact-inverted reveal">
+    <div class="contact-glow"></div>
+    <div style="max-width: 600px; margin: auto; text-align: center; position: relative; z-index: 1;">
+        <div class="section-badge"><div class="dot"></div><span class="text" data-i18n="contact_badge">ابدأ الآن</span></div>
+        <h2 data-i18n="contact_title">تواصل <span class="gradient-text">معنا</span></h2>
+        <p style="margin-bottom: 2rem; font-size: 1.125rem;" data-i18n="contact_desc">يسعدنا تواصلكم معنا مباشرة للاستفسار أو حجز معاينة لعقاركم.</p>
+        <div style="display: flex; gap: 15px; justify-content: center; flex-wrap: wrap;">
+            <a id="contact-whatsapp-btn" href="https://wa.me/201000000000" target="_blank" class="btn" style="background: #25D366; display: flex; align-items: center; gap: 8px; padding: 14px 32px; font-weight: bold; text-decoration: none;">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M12.031 2c-5.514 0-9.989 4.493-9.989 10.013 0 1.908.537 3.69 1.466 5.216L2 22l5.002-1.285a9.907 9.907 0 0 0 5.029 1.34c5.513 0 9.99-4.492 9.99-10.012C22.022 6.493 17.545 2 12.031 2zm0 18.026a7.98 7.98 0 0 1-4.095-1.127l-.294-.173-3.048.784.8-2.937-.191-.302A7.954 7.954 0 0 1 4.02 12.01c0-4.417 3.593-8.012 8.011-8.012 4.419 0 8.013 3.595 8.013 8.012 0 4.418-3.594 8.016-8.013 8.016zm3.669-5.49c-.2-.1-1.189-.588-1.373-.654-.184-.066-.317-.1-.45.1-.133.2-.516.653-.633.786-.117.133-.233.15-.433.05-.2-.1-.843-.312-1.606-.992-.594-.53-1.002-1.185-1.119-1.385-.117-.2-.012-.307.087-.406.09-.09.2-.233.3-.35.1-.117.133-.2.2-.333.067-.133.034-.25-.017-.35-.05-.1-.45-1.085-.617-1.485-.162-.388-.325-.335-.45-.335h-.383c-.133 0-.35.05-.533.25-.183.2-.7 0-.7 1.7 0 1.713 1.248 3.37 1.417 3.6.166.23 2.457 3.749 5.952 5.26.83.36 1.48.574 1.984.734.83.264 1.59.227 2.19.138.667-.1 1.373-.56 1.567-1.07.193-.51.193-.95.136-1.04-.057-.1-.213-.15-.413-.25z"/></svg>
+                <span data-i18n="contact_whatsapp">واتساب</span>
+            </a>
+            <a id="contact-phone-btn" href="tel:+201000000000" class="btn-outline" style="display: flex; align-items: center; gap: 8px; padding: 14px 32px; font-weight: bold; text-decoration: none; color: #fff !important; border-color: rgba(255,255,255,0.25);">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M6.62 10.79a15.15 15.15 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.11-.27 11.48 11.48 0 0 0 3.58.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1 11.48 11.48 0 0 0 .57 3.58 1 1 0 0 1-.27 1.11l-2.2 2.2z"/></svg>
+                <span data-i18n="contact_phone">اتصال هاتفي</span>
+            </a>
+        </div>
+    </div>
+</section>
+
+<a class="whatsapp" id="whatsapp-link" href="https://wa.me/201000000000" target="_blank">
+    <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" style="flex-shrink:0;"><path d="M12.031 2c-5.514 0-9.989 4.493-9.989 10.013 0 1.908.537 3.69 1.466 5.216L2 22l5.002-1.285a9.907 9.907 0 0 0 5.029 1.34c5.513 0 9.99-4.492 9.99-10.012C22.022 6.493 17.545 2 12.031 2zm0 18.026a7.98 7.98 0 0 1-4.095-1.127l-.294-.173-3.048.784.8-2.937-.191-.302A7.954 7.954 0 0 1 4.02 12.01c0-4.417 3.593-8.012 8.011-8.012 4.419 0 8.013 3.595 8.013 8.012 0 4.418-3.594 8.016-8.013 8.016zm3.669-5.49c-.2-.1-1.189-.588-1.373-.654-.184-.066-.317-.1-.45.1-.133.2-.516.653-.633.786-.117.133-.233.15-.433.05-.2-.1-.843-.312-1.606-.992-.594-.53-1.002-1.185-1.119-1.385-.117-.2-.012-.307.087-.406.09-.09.2-.233.3-.35.1-.117.133-.2.2-.333.067-.133.034-.25-.017-.35-.05-.1-.45-1.085-.617-1.485-.162-.388-.325-.335-.45-.335h-.383c-.133 0-.35.05-.533.25-.183.2-.7 0-.7 1.7 0 1.713 1.248 3.37 1.417 3.6.166.23 2.457 3.749 5.952 5.26.83.36 1.48.574 1.984.734.83.264 1.59.227 2.19.138.667-.1 1.373-.56 1.567-1.07.193-.51.193-.95.136-1.04-.057-.1-.213-.15-.413-.25z"/></svg>
+    <span data-i18n="floating_whatsapp">تواصل معنا</span>
+</a>
+
+<footer>
+    <div class="footer-glow"></div>
+    <div class="footer-brand">HOUSE KEY</div>
+    <div class="footer-copy" data-i18n="footer_copy">© 2026 HOUSE KEY — جميع الحقوق محفوظة</div>
+</footer>
+
+<!-- Inspection Request Modal -->
+<div id="inspection-modal" class="inspection-overlay">
+    <div class="inspection-container">
+        <span class="close-btn" onclick="closeInspectionModal()">&times;</span>
+        <h3 data-i18n="modal_inspection_title">📋 طلب معاينة</h3>
+        <div id="inspection-user-info" class="user-info-bar" style="display:none;">
+            <svg viewBox="0 0 24 24"><path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/></svg>
+            <span id="inspection-user-name"></span>
+        </div>
+        <div id="inspection-login-msg" style="display:none; text-align:center; padding:30px;">
+            <p style="font-size:16px; color:#555; margin-bottom:15px;" data-i18n="modal_inspection_login_required">يجب تسجيل الدخول أولاً لطلب المعاينة</p>
+            <button class="btn" onclick="closeInspectionModal(); openAuthModal();" data-i18n="nav_login">تسجيل الدخول</button>
+        </div>
+        <form id="inspection-form" style="display:none;" onsubmit="return false;">
+            <div class="form-group">
+                <label data-i18n="modal_inspection_address">عنوان العقار</label>
+                <input type="text" id="insp-address" placeholder="مثال: شارع النيل، المعادي، القاهرة" data-i18n="placeholder_address" required>
+            </div>
+            <div class="form-group">
+                <label data-i18n="modal_inspection_area">المساحة التقريبية (م²)</label>
+                <input type="number" id="insp-area" placeholder="مثال: 150" data-i18n="placeholder_area" required>
+            </div>
+            <div class="form-group">
+                <label data-i18n="modal_inspection_type">نوع العقار</label>
+                <select id="insp-type">
+                    <option value="شقة" data-i18n="option_apartment">شقة</option>
+                    <option value="فيلا" data-i18n="option_villa">فيلا</option>
+                    <option value="دوبلكس" data-i18n="option_duplex">دوبلكس</option>
+                    <option value="مكتب" data-i18n="option_office">مكتب</option>
+                    <option value="محل تجاري" data-i18n="option_commercial">محل تجاري</option>
+                    <option value="أخرى" data-i18n="option_other">أخرى</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label data-i18n="modal_inspection_date">التاريخ المفضل للمعاينة</label>
+                <input type="date" id="insp-date" required>
+            </div>
+            <div class="form-group">
+                <label data-i18n="modal_inspection_notes">ملاحظات إضافية (اختياري)</label>
+                <textarea id="insp-notes" placeholder="أي تفاصيل إضافية تريد إخبارنا بها..." data-i18n="placeholder_notes"></textarea>
+            </div>
+            <!-- Inspection Fee Display -->
+            <div id="inspection-fee-box" style="background: rgba(11, 79, 138, 0.08); border: 1px dashed var(--accent); padding: 12px; border-radius: 8px; margin-bottom: 15px; text-align: center; font-size: 13px; font-weight: bold; color: var(--accent);">
+                <span id="inspection-fee-text">تكلفة المعاينة: جاري التحميل...</span>
+            </div>
+            <button class="btn" id="insp-submit-btn" onclick="submitInspection()" data-i18n="modal_inspection_submit">إرسال طلب المعاينة</button>
+            <div id="insp-msg" class="message" style="margin-top:10px;"></div>
+        </form>
+    </div>
+</div>
+
+<!-- Auth Modal -->
+<div id="auth-modal" class="modal-overlay">
+    <div class="auth-container">
+        <span class="close-btn" onclick="closeAuthModal()">&times;</span>
+        <div class="tabs">
+            <div class="tab active" onclick="switchTab('login')" data-i18n="modal_auth_login_tab">تسجيل الدخول</div>
+            <div class="tab" onclick="switchTab('signup')" data-i18n="modal_auth_signup_tab">إنشاء حساب</div>
+        </div>
+
+        <!-- Login Form -->
+        <div id="login-form" class="form-section active">
+            <div class="form-group">
+                <input type="email" id="login-email" placeholder="البريد الإلكتروني" data-i18n="placeholder_email">
+            </div>
+            <div class="form-group">
+                <input type="password" id="login-password" placeholder="كلمة المرور" data-i18n="placeholder_password">
+            </div>
+            <button class="btn" onclick="handleLogin()" id="login-btn" style="width:100%;" data-i18n="btn_login">دخول</button>
+            <a href="#" onclick="switchTab('forgot'); return false;" style="display: block; text-align: left; font-size: 13px; color: #0B4F8A; margin-top: 10px; font-weight: bold; text-decoration: none;" data-i18n="btn_forgot_password">نسيت كلمة المرور؟</a>
+            <div id="login-msg" class="message"></div>
+        </div>
+
+        <!-- Signup Form -->
+        <div id="signup-form" class="form-section">
+            <div id="signup-fields">
+                <div class="form-group">
+                    <input type="text" id="signup-name" placeholder="الاسم الرباعي" data-i18n="placeholder_fullname">
+                </div>
+                <div class="form-group">
+                    <input type="text" id="signup-nid" placeholder="الرقم القومي (14 رقم)" data-i18n="placeholder_nid">
+                </div>
+                <div class="form-group">
+                    <input type="text" id="signup-phone" placeholder="رقم الهاتف" data-i18n="placeholder_phone">
+                </div>
+                <div class="form-group">
+                    <input type="email" id="signup-email" placeholder="البريد الإلكتروني" data-i18n="placeholder_email">
+                </div>
+                <div class="form-group">
+                    <input type="password" id="signup-password" placeholder="كلمة المرور" data-i18n="placeholder_password">
+                </div>
+                <button class="btn" onclick="handleSignup()" id="signup-btn" style="width:100%;" data-i18n="btn_signup">إنشاء الحساب</button>
+            </div>
+            <div id="signup-verification-view" style="display: none; text-align: center; padding: 10px 0;">
+                <div style="font-size: 50px; margin-bottom: 15px;">✉️</div>
+                <h3 style="color: #0B4F8A; margin-bottom: 10px;" data-i18n="verification_title">تأكيد الحساب مطلوب</h3>
+                <p style="font-size: 14px; color: #555; line-height: 1.6; margin-bottom: 20px;" id="verification-text">
+                    تم إرسال رسالة تفعيل الحساب على البريد الإلكتروني الخاص بك.<br>
+                    يرجى التحقق من بريدك الإلكتروني والضغط على رابط التفعيل لتتمكن من إكمال عملية التسجيل والدخول.
+                </p>
+                <div style="display: flex; flex-direction: column; gap: 10px;">
+                    <button class="btn" id="verify-check-btn" onclick="checkActivationStatus()" style="width: 100%;">لقد قمت بالتفعيل، تسجيل الدخول الآن</button>
+                    <button class="btn" id="verify-resend-btn" onclick="resendVerificationEmail()" style="width: 100%; background: #64748b;">إعادة إرسال البريد الإلكتروني</button>
+                </div>
+            </div>
+            <div id="signup-msg" class="message"></div>
+        </div>
+
+        <!-- Forgot Password Form -->
+        <div id="forgot-form" class="form-section">
+            <h4 style="color:#0B4F8A; text-align:center; margin-bottom:15px; font-weight:bold;" data-i18n="modal_auth_forgot_title">استعادة كلمة المرور</h4>
+            <p style="font-size:12px; color:#666; text-align:center; margin-bottom:15px;" data-i18n="modal_auth_forgot_desc">أدخل بريدك الإلكتروني لإرسال رابط تعيين كلمة مرور جديدة.</p>
+            <div class="form-group">
+                <input type="email" id="forgot-email" placeholder="البريد الإلكتروني" data-i18n="placeholder_email">
+            </div>
+            <button class="btn" onclick="handleForgotPassword()" id="forgot-btn" style="width:100%;" data-i18n="btn_send_forgot">إرسال رابط الاستعادة</button>
+            <a href="#" onclick="switchTab('login'); return false;" style="display:block; text-align:center; font-size:13px; color:#0B4F8A; margin-top:15px; font-weight:bold; text-decoration:none;" data-i18n="btn_back_to_login">العودة لتسجيل الدخول</a>
+            <div id="forgot-msg" class="message"></div>
+        </div>
+    </div>
+</div>
+
+<!-- Update Password Modal -->
+<div id="update-password-modal" class="modal-overlay">
+    <div class="auth-container">
+        <h3 data-i18n="modal_update_password_title">🔒 تعيين كلمة مرور جديدة</h3>
+        <p style="font-size: 13px; color: #666; margin-bottom: 15px; text-align: center;" data-i18n="modal_update_password_desc">الرجاء إدخال كلمة المرور الجديدة لحسابك.</p>
+        <div class="form-group">
+            <input type="password" id="new-password" placeholder="كلمة المرور الجديدة" data-i18n="placeholder_new_password">
+        </div>
+        <div class="form-group">
+            <input type="password" id="confirm-new-password" placeholder="تأكيد كلمة المرور الجديدة" data-i18n="placeholder_confirm_password">
+        </div>
+        <button class="btn" onclick="handleUpdatePassword()" id="update-pass-btn" style="width:100%;" data-i18n="btn_update_password">تحديث كلمة المرور</button>
+        <div id="update-pass-msg" class="message"></div>
+    </div>
+</div>
+
+<!-- My Orders Modal -->
+<div id="my-orders-modal" class="orders-overlay">
+    <div class="orders-container">
+        <span class="close-btn" onclick="closeMyOrdersModal()">&times;</span>
+        <h3 data-i18n="modal_orders_title">📦 مشاريعي وأوردراتي</h3>
+        <div id="client-orders-msg" style="text-align:center; padding: 20px; display: none;">
+            <p style="font-size:16px; color:#555;"></p>
+        </div>
+        <div id="my-orders-grid" class="orders-grid">
+            <!-- Dynamic order cards inserted here -->
+        </div>
+    </div>
+</div>
+
+<!-- Client Timeline Modal -->
+<div id="client-timeline-modal" class="timeline-overlay">
+    <div class="timeline-container">
+        <span class="close-btn" onclick="closeClientTimelineModal()">&times;</span>
+        <h3 id="client-timeline-title" data-i18n="modal_timeline_title">📅 يوميات التنفيذ</h3>
+        <div id="client-timeline-content" class="client-timeline">
+            <!-- Dynamic timeline events inserted here -->
+        </div>
+    </div>
+</div>
+
+<!-- Service Detail Modal -->
+<div id="service-detail-modal" class="modal-overlay">
+    <div class="inspection-container" style="max-width: 650px;">
+        <span class="close-btn" onclick="closeServiceDetailModal()">&times;</span>
+        <h3 id="service-detail-modal-title" style="margin-bottom:15px; color:var(--accent); text-align: center;"></h3>
+        
+        <div style="margin-bottom: 20px; border-radius: 12px; overflow: hidden; max-height: 250px;">
+            <img id="service-detail-modal-image" src="" alt="" style="width: 100%; height: 200px; object-fit: cover;">
+        </div>
+        
+        <p id="service-detail-modal-desc" style="font-size: 15px; line-height: 1.8; color: var(--foreground); margin-bottom: 25px; text-align: justify;"></p>
+        
+        <h4 style="font-weight: 700; color: var(--foreground); margin-bottom: 15px; border-bottom: 1px solid var(--border); padding-bottom: 8px;" id="service-detail-items-heading">الخدمات التي نقدمها في هذا القسم:</h4>
+        
+        <div id="service-detail-items-list" style="display: flex; flex-direction: column; gap: 15px; margin-bottom: 25px; text-align: right;">
+            <!-- Sub-services will be inserted here dynamically -->
+        </div>
+        
+        <div style="display: flex; gap: 12px; justify-content: center;">
+            <button class="btn" onclick="bookFromServiceModal()" style="width: 100%; padding: 12px;" id="service-detail-cta">احجز معاينة لهذا القسم الآن</button>
+        </div>
+    </div>
+</div>
+
+<!-- Client Image Lightbox -->
+<div id="client-lightbox" class="client-lightbox" onclick="closeClientLightbox()">
+    <img id="client-lightbox-img" src="" alt="صورة مكبرة">
+</div>
+
+<!-- Supabase SDK -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+  const _supabase = supabase.createClient(
+    'https://lizftsdfrhetkisaoate.supabase.co',
+    'sb_publishable_lZDD3vzFjahf7elFsMsA9g_BtkQ1VFc'
+  );
+
+  // i18n Resources
+  const resources = {
+    ar: {
+      nav_about: "من نحن",
+      nav_services: "خدماتنا",
+      nav_portfolio: "مشاريعنا",
+      nav_testimonials: "آراء العملاء",
+      nav_contact: "تواصل",
+      nav_admin: "Admin 🛡️",
+      nav_my_orders: "📦 مشاريعي",
+      nav_login: "تسجيل الدخول",
+      hero_subtitle: "من الطوب الأحمر إلى التسليم على المفتاح",
+      hero_cta: "احجز معاينتك الآن",
+      about_badge: "من نحن",
+      about_title: "خبرتنا <span class=\"gradient-text\">في البناء</span>",
+      about_us_loading: "جاري التحميل...",
+      feature_1_title: "تشطيبات متكاملة",
+      feature_1_desc: "من التصميم إلى التسليم على المفتاح",
+      feature_2_title: "فريق متخصص",
+      feature_2_desc: "مهندسون وحرفيون ذوي خبرة عالية",
+      feature_3_title: "جودة عالية",
+      feature_3_desc: "أفضل الخامات والمعايير العالمية",
+      feature_4_title: "دعم مستمر",
+      feature_4_desc: "متابعة يومية وتواصل دائم مع العميل",
+      stats_badge: "أرقامنا",
+      stats_title: "إنجازاتنا",
+      stat_projects: "مشروع",
+      stat_years: "سنوات خبرة",
+      stat_satisfaction: "رضا العملاء",
+      stat_meters: "متر تم تشطيبه",
+      services_badge: "ماذا نقدم",
+      services_title: "خدماتنا <span class=\"gradient-text\">المتميزة</span>",
+      process_badge: "كيف نعمل",
+      process_title: "مراحل <span class=\"gradient-text\">العمل</span>",
+      process_step_1: "معاينة",
+      process_step_2: "تصميم",
+      process_step_3: "تنفيذ",
+      process_step_4: "متابعة",
+      process_step_5: "تسليم",
+      portfolio_badge: "مشاريعنا",
+      portfolio_title: "معرض <span class=\"gradient-text\">الأعمال</span>",
+      testimonials_badge: "ماذا يقولون عنا",
+      testimonials_title: "آراء <span class=\"gradient-text\">العملاء</span>",
+      contact_badge: "ابدأ الآن",
+      contact_title: "تواصل <span class=\"gradient-text\">معنا</span>",
+      contact_desc: "يسعدنا تواصلكم معنا مباشرة للاستفسار أو حجز معاينة لعقاركم.",
+      contact_whatsapp: "واتساب",
+      contact_phone: "اتصال هاتفي",
+      floating_whatsapp: "تواصل معنا",
+      footer_copy: "© 2026 HOUSE KEY — جميع الحقوق محفوظة",
+      modal_inspection_title: "📋 طلب معاينة",
+      modal_inspection_login_required: "يجب تسجيل الدخول أولاً لطلب المعاينة",
+      modal_inspection_address: "عنوان العقار",
+      modal_inspection_area: "المساحة التقريبية (م²)",
+      modal_inspection_type: "نوع العقار",
+      modal_inspection_date: "التاريخ المفضل للمعاينة",
+      modal_inspection_notes: "ملاحظات إضافية (اختياري)",
+      modal_inspection_submit: "إرسال طلب المعاينة",
+      option_apartment: "شقة",
+      option_villa: "فيلا",
+      option_duplex: "دوبلكس",
+      option_office: "مكتب",
+      option_commercial: "محل تجاري",
+      option_other: "أخرى",
+      placeholder_address: "مثال: شارع النيل، المعادي، القاهرة",
+      placeholder_area: "مثال: 150",
+      placeholder_notes: "أي تفاصيل إضافية تريد إخبارنا بها...",
+      modal_auth_login_tab: "تسجيل الدخول",
+      modal_auth_signup_tab: "إنشاء حساب",
+      placeholder_email: "البريد الإلكتروني",
+      placeholder_password: "كلمة المرور",
+      placeholder_fullname: "الاسم الرباعي",
+      placeholder_nid: "الرقم القومي (14 رقم)",
+      placeholder_phone: "رقم الهاتف",
+      placeholder_new_password: "كلمة المرور الجديدة",
+      placeholder_confirm_password: "تأكيد كلمة المرور الجديدة",
+      btn_login: "دخول",
+      btn_forgot_password: "نسيت كلمة المرور؟",
+      btn_signup: "إنشاء الحساب",
+      modal_auth_forgot_title: "استعادة كلمة المرور",
+      modal_auth_forgot_desc: "أدخل بريدك الإلكتروني لإرسال رابط تعيين كلمة مرور جديدة.",
+      btn_send_forgot: "إرسال رابط الاستعادة",
+      btn_back_to_login: "العودة لتسجيل الدخول",
+      modal_update_password_title: "🔒 تعيين كلمة مرور جديدة",
+      modal_update_password_desc: "الرجاء إدخال كلمة المرور الجديدة لحسابك.",
+      btn_update_password: "تحديث كلمة المرور",
+      modal_orders_title: "📦 مشاريعي وأوردراتي",
+      order_label_budget: "الميزانية:",
+      order_label_deposit: "العربون المدفوع:",
+      order_label_remaining: "المبلغ المتبقي:",
+      order_label_payment: "طريقة الدفع:",
+      order_label_delivery: "تاريخ التسليم:",
+      order_label_details: "تفاصيل العمل:",
+      order_label_progress: "نسبة الإنجاز:",
+      btn_view_timeline: "📅 عرض يوميات التنفيذ",
+      review_label_your_rating: "⭐ تقييمك للمشروع:",
+      review_label_write_review: "✍️ تقييمك ورأيك في الخدمة:",
+      placeholder_review: "اكتب رأيك بالتفصيل هنا... (مثال: جودة العمل ممتازة وتم التسليم في الموعد المحدد)",
+      btn_submit_review: "حفظ وإرسال التقييم",
+      review_label_waiting: "⏳ بانتظار تقييم العميل للمشروع.",
+      modal_timeline_title: "📅 يوميات التنفيذ"
+    },
+    en: {
+      nav_about: "About Us",
+      nav_services: "Services",
+      nav_portfolio: "Portfolio",
+      nav_testimonials: "Testimonials",
+      nav_contact: "Contact",
+      nav_admin: "Admin 🛡️",
+      nav_my_orders: "📦 My Projects",
+      nav_login: "Login",
+      hero_subtitle: "From red bricks to turnkey delivery",
+      hero_cta: "Book Your Inspection Now",
+      about_badge: "About Us",
+      about_title: "Our Experience <span class=\"gradient-text\">in Construction</span>",
+      about_us_loading: "Loading...",
+      feature_1_title: "Integrated Finishes",
+      feature_1_desc: "From design to turnkey delivery",
+      feature_2_title: "High-skilled Team",
+      feature_2_desc: "Highly experienced engineers and craftsmen",
+      feature_3_title: "High Quality",
+      feature_3_desc: "The best materials and international standards",
+      feature_4_title: "Continuous Support",
+      feature_4_desc: "Daily follow-ups and constant contact",
+      stats_badge: "Our Numbers",
+      stats_title: "Our Achievements",
+      stat_projects: "Projects",
+      stat_years: "Years of Experience",
+      stat_satisfaction: "Client Satisfaction",
+      stat_meters: "Finished Square Meters",
+      services_badge: "What We Offer",
+      services_title: "Our Premium <span class=\"gradient-text\">Services</span>",
+      process_badge: "How We Work",
+      process_title: "Our Work <span class=\"gradient-text\">Process</span>",
+      process_step_1: "Inspection",
+      process_step_2: "Design",
+      process_step_3: "Execution",
+      process_step_4: "Follow-up",
+      process_step_5: "Turnkey",
+      portfolio_badge: "Our Portfolio",
+      portfolio_title: "Our <span class=\"gradient-text\">Portfolio</span>",
+      testimonials_badge: "What They Say",
+      testimonials_title: "Client <span class=\"gradient-text\">Reviews</span>",
+      contact_badge: "Start Now",
+      contact_title: "Contact <span class=\"gradient-text\">Us</span>",
+      contact_desc: "We are pleased to connect with you directly for inquiries or booking an inspection.",
+      contact_whatsapp: "WhatsApp",
+      contact_phone: "Phone Call",
+      floating_whatsapp: "Contact Us",
+      footer_copy: "© 2026 HOUSE KEY — All rights reserved",
+      modal_inspection_title: "📋 Book Inspection",
+      modal_inspection_login_required: "You must login first to request an inspection.",
+      modal_inspection_address: "Property Address",
+      modal_inspection_area: "Approximate Area (m²)",
+      modal_inspection_type: "Property Type",
+      modal_inspection_date: "Preferred Date",
+      modal_inspection_notes: "Additional Notes (Optional)",
+      modal_inspection_submit: "Submit Inspection Request",
+      option_apartment: "Apartment",
+      option_villa: "Villa",
+      option_duplex: "Duplex",
+      option_office: "Office",
+      option_commercial: "Commercial Space",
+      option_other: "Other",
+      placeholder_address: "Example: Nile Street, Maadi, Cairo",
+      placeholder_area: "Example: 150",
+      placeholder_notes: "Any details you would like us to know...",
+      modal_auth_login_tab: "Login",
+      modal_auth_signup_tab: "Create Account",
+      placeholder_email: "Email Address",
+      placeholder_password: "Password",
+      placeholder_fullname: "Full Name",
+      placeholder_nid: "National ID (14 digits)",
+      placeholder_phone: "Phone Number",
+      placeholder_new_password: "New Password",
+      placeholder_confirm_password: "Confirm New Password",
+      btn_login: "Login",
+      btn_forgot_password: "Forgot Password?",
+      btn_signup: "Register",
+      modal_auth_forgot_title: "Restore Password",
+      modal_auth_forgot_desc: "Enter your email address to send a password reset link.",
+      btn_send_forgot: "Send Reset Link",
+      btn_back_to_login: "Back to Login",
+      modal_update_password_title: "🔒 Set New Password",
+      modal_update_password_desc: "Please enter your new account password.",
+      btn_update_password: "Update Password",
+      modal_orders_title: "📦 My Projects & Orders",
+      order_label_budget: "Budget:",
+      order_label_deposit: "Deposit Paid:",
+      order_label_remaining: "Remaining:",
+      order_label_payment: "Payment Method:",
+      order_label_delivery: "Delivery Date:",
+      order_label_details: "Work Details:",
+      order_label_progress: "Progress Rate:",
+      btn_view_timeline: "📅 View Execution Log",
+      review_label_your_rating: "⭐ Your Project Rating:",
+      review_label_write_review: "✍️ Your Rating & Review:",
+      placeholder_review: "Write your review in detail here... (e.g. Excellent work and delivered on time)",
+      btn_submit_review: "Save & Submit Review",
+      review_label_waiting: "⏳ Waiting for client review.",
+      modal_timeline_title: "📅 Execution Log"
+    }
+  };
+
+  const serviceTranslations = {
+    "التصميم التجاري": { name: "Commercial Design", desc: "Modern and functional designs customized to boost your business environment." },
+    "التصميم الداخلي": { name: "Interior Design", desc: "Modern spaces that blend beauty and functionality." },
+    "التصميم السكني": { name: "Residential Design", desc: "Elegant and comfortable living spaces customized to reflect your lifestyle." },
+    "تشطيبات الفيلات": { name: "Villa Finishing", desc: "Luxurious villa finishes combining elegance, comfort, and attention to detail." },
+    "تشطيبات المكاتب": { name: "Office Finishing", desc: "Professional office finishes with high-quality materials and precise execution." },
+    "تصميم المناظر الطبيعية": { name: "Landscape Design", desc: "Innovative outdoor solutions blending beauty and harmony with nature." }
+  };
+
+  const featureTranslations = {
+    "تشطيبات متكاملة": { title: "Integrated Finishes", desc: "From design to turnkey delivery" },
+    "فريق متخصص": { title: "High-skilled Team", desc: "Highly experienced engineers and craftsmen" },
+    "جودة عالية": { title: "High Quality", desc: "The best materials and international standards" },
+    "دعم مستمر": { title: "Continuous Support", desc: "Daily follow-ups and constant contact" }
+  };
+
+  const orderTypeTranslations = {
+    "تشطيب": "Finishing",
+    "صيانة": "Maintenance",
+    "تجديد": "Renovation",
+    "شقة": "Apartment",
+    "فيلا": "Villa",
+    "دوبلكس": "Duplex",
+    "مكتب": "Office",
+    "محل تجاري": "Commercial Space",
+    "أخرى": "Other"
+  };
+
+  const paymentMethodTranslations = {
+    "نقدي": "Cash",
+    "تقسيط": "Installments",
+    "تحويل بنكي": "Bank Transfer",
+    "فيزا": "Visa/Mastercard"
+  };
+
+  function updateUI() {
+    const lang = localStorage.getItem('lang') || 'ar';
+    document.documentElement.lang = lang;
+    document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+
+    const langBtn = document.getElementById('lang-switch-btn');
+    if (langBtn) langBtn.innerText = lang === 'ar' ? 'EN' : 'ع';
+    const drawerLangBtn = document.getElementById('drawer-lang-btn');
+    if (drawerLangBtn) drawerLangBtn.innerText = lang === 'ar' ? 'English' : 'العربية';
+
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        const translation = resources[lang][key];
+        if (translation) {
+            if (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') {
+                el.placeholder = translation;
+            } else {
+                el.innerHTML = translation;
+            }
+        }
+    });
+  }
+
+  function toggleLanguage() {
+    const currentLang = localStorage.getItem('lang') || 'ar';
+    const newLang = currentLang === 'ar' ? 'en' : 'ar';
+    localStorage.setItem('lang', newLang);
+    updateUI();
+    
+    loadServices();
+    loadAboutUsContent();
+    checkSession();
+    loadTestimonials();
+    loadPortfolio();
+  }
+
+  let serviceDetailsData = {
+    "التصميم التجاري": {
+      titleAr: "التصميم التجاري",
+      titleEn: "Commercial Design",
+      descAr: "نصمم مساحات تجارية ذكية ومبتكرة تهدف إلى تعزيز تجربة عملائك وهوية علامتك التجارية، مع تحقيق الاستغلال الأمثل لكل متر مربع لضمان نجاح نشاطك الاستثماري.",
+      descEn: "We design smart and innovative commercial spaces that enhance customer experience and brand identity, while optimizing every square meter to ensure your investment success.",
+      items: [
+        { icon: "☕", titleAr: "تصميم المقاهي والمطاعم", titleEn: "Cafes & Restaurants", descAr: "خلق بيئات فريدة ومريحة تجذب الزوار وتلائم طبيعة التشغيل والنشاط التجاري.", descEn: "Creating unique and comfortable environments that attract visitors and fit the business workflow." },
+        { icon: "💼", titleAr: "تصميم المكاتب والشركات", titleEn: "Offices & Corporate Design", descAr: "استغلال مثالي للمساحات لزيادة الإنتاجية وتوفير بيئة عمل محفزة ومريحة للموظفين.", descEn: "Optimizing spaces to boost productivity and provide a stimulating and comfortable work environment." },
+        { icon: "🛍️", titleAr: "تصميم المحلات التجارية والمعارض", titleEn: "Retail Spaces & Showrooms", descAr: "تصاميم ذكية لواجهات العرض والمساحات الداخلية تبرز المنتجات وتسهل حركة العملاء لزيادة المبيعات.", descEn: "Smart exterior and interior designs that highlight products and ease customer movement to increase sales." }
+      ]
+    },
+    "التصميم الداخلي": {
+      titleAr: "التصميم الداخلي",
+      titleEn: "Interior Design",
+      descAr: "نحول المساحات الفارغة إلى لوحات فنية تنبض بالحياة، ندمج فيها بين الجمال والعملية لنقدم لك بيئة سكنية مريحة تعبر عن شخصيتك وتلبي احتياجات عائلتك اليومية.",
+      descEn: "We transform empty spaces into lively masterpieces, blending aesthetics and functionality to deliver a comfortable residential environment reflecting your personality.",
+      items: [
+        { icon: "🎨", titleAr: "تصاميم ثلاثية الأبعاد (3D)", titleEn: "3D Design Drawings", descAr: "تقديم لقطات واقعية للفراغات تتيح لك رؤية الألوان والإضاءة وتوزيع الأثاث بدقة قبل البدء في التنفيذ.", descEn: "Providing realistic renders that let you preview colors, lighting, and furniture layout before starting execution." },
+        { icon: "📏", titleAr: "المخططات التنفيذية والرسومات الهندسية", titleEn: "Shop Drawings & Layouts", descAr: "إعداد الرسومات التفصيلية لتوزيع الكهرباء، السباكة، الأرضيات، والأسقف المعلقة بدقة متناهية.", descEn: "Preparing detailed drawings for electrical, plumbing, flooring, and ceiling layouts with extreme accuracy." },
+        { icon: "🛋️", titleAr: "تنسيق الأثاث واختيار الخامات", titleEn: "Furniture & Material Selection", descAr: "مساعدتك في اختيار وتنسيق الأقمشة، الدهانات، الإضاءة، والإكسسوارات التي تتناسق مع التصميم العام.", descEn: "Helping you select and coordinate fabrics, paints, lighting, and accessories that match the overall design." }
+      ]
+    },
+    "التصميم السكني": {
+      titleAr: "التصميم السكني",
+      titleEn: "Residential Design",
+      descAr: "تصميم المنازل السكنية بأعلى مستويات الخصوصية والراحة. نركز على أدق التفاصيل المعمارية التي تجعل من منزلك مكاناً مثالياً للاسترخاء والعيش الراقي.",
+      descEn: "Designing residential houses with high levels of privacy and comfort. We focus on details that make your home a perfect place for relaxation and elegant living.",
+      items: [
+        { icon: "🏢", titleAr: "تصميم الشقق والتوين هاوس", titleEn: "Apartments & Twin Houses", descAr: "استغلال ذكي للمساحات وتوزيع مثالي للغرف والممرات لتحقيق أقصى درجات العملية والفخامة.", descEn: "Smart space optimization and perfect room layouts to achieve maximum functionality and luxury." },
+        { icon: "🏡", titleAr: "تصميم الفيلات الفاخرة", titleEn: "Luxury Villa Layouts", descAr: "مخططات معمارية خارجية وداخلية متكاملة تبرز فخامة الفيلا وتلبي كافة متطلبات الرفاهية والخصوصية.", descEn: "Integrated architectural layouts that highlight villa luxury and meet all needs of comfort and privacy." },
+        { icon: "🚪", titleAr: "تقسيم وإعادة توزيع الفراغات", titleEn: "Space Partitioning & Re-layout", descAr: "تعديل المخططات القائمة لزيادة كفاءة الغرف وحل المشاكل المعمارية وتوفير مساحات إضافية.", descEn: "Modifying existing layouts to increase room efficiency, solve architectural issues, and create extra space." }
+      ]
+    },
+    "تشطيبات الفيلات": {
+      titleAr: "تشطيبات الفيلات",
+      titleEn: "Villa Finishing",
+      descAr: "نقدم خدمة تشطيب متكاملة للفيلات من الطوب الأحمر وحتى التسليم على المفتاح، نلتزم فيها بأعلى معايير الجودة واستخدام أفضل المواد لضمان متانة وفخامة البناء.",
+      descEn: "We provide comprehensive villa finishing services from red bricks to turnkey delivery, committing to the highest quality standards and using top materials.",
+      items: [
+        { icon: "🧱", titleAr: "أعمال العظم والمباني والتعديلات", titleEn: "Structural & Masonry Works", descAr: "تنفيذ التعديلات المعمارية المطلوبة وبناء الجدران والهدم الآمن بأعلى درجات الدقة الهندسية.", descEn: "Executing required architectural adjustments, masonry, and safe demolitions with precision." },
+        { icon: "✨", titleAr: "التشطيبات الداخلية والجبس بورد", titleEn: "Interior Finishes & Gypsum Board", descAr: "تركيب الأرضيات الفاخرة (رخام، بورسلين، باركيه)، وأعمال الأسقف المعلقة والإضاءة الخفية والدهانات.", descEn: "Installing luxury flooring (marble, porcelain, parquet), gypsum ceilings, hidden lighting, and paints." },
+        { icon: "❄️", titleAr: "تجهيز التكييف والأنظمة الذكية", titleEn: "HVAC & Smart Home Systems", descAr: "تأسيس التكييف المركزي والكونسيلد، وتركيب شبكات التحكم الذكي بالمنزل للأمان والإضاءة والصوت.", descEn: "Installing central & concealed HVAC systems, and wiring smart control networks for security, lighting, and audio." }
+      ]
+    },
+    "تشطيبات المكاتب": {
+      titleAr: "تشطيبات المكاتب",
+      titleEn: "Office Finishing",
+      descAr: "نخلق بيئات عمل احترافية تساعد على زيادة الإنتاجية وتحمل الطابع العملي والأنيق، مع مراعاة كافة المعايير الهندسية الخاصة بالإضاءة والصوت ومسارات الحركة.",
+      descEn: "We create professional workspaces that boost productivity and feature a practical yet elegant character, respecting all engineering standards for lighting, acoustics, and movement.",
+      items: [
+        { icon: "🪟", titleAr: "قواطع زجاجية وألواح الجبس", titleEn: "Glass & Gypsum Partitions", descAr: "تقسيم مساحات العمل بقواطع زجاجية عازلة للصوت ومبتكرة لضمان خصوصية المكاتب وهدوء العمل.", descEn: "Dividing workspaces with soundproof glass and gypsum partitions to ensure office privacy and quietness." },
+        { icon: "🔌", titleAr: "تأسيس شبكات الكهرباء والـ IT", titleEn: "Electrical & IT Infrastructure", descAr: "توزيع كابلات الطاقة والإنترنت وربط المكاتب بغرفة السيرفر المركزية بشكل آمن ومنظم.", descEn: "Installing power and internet cables, linking work desks to the central server room safely and neatly." },
+        { icon: "🚨", titleAr: "أنظمة الأمن والإنذار ومكافحة الحريق", titleEn: "Safety & Fire Fighting Systems", descAr: "تركيب شبكات الإطفاء المائي والإنذار المبكر وحساسات الدخان طبقاً للكود المصري لضمان سلامة المنشأة.", descEn: "Installing sprinkler networks, early warning alarms, and smoke sensors to guarantee workspace safety." }
+      ]
+    },
+    "تصميم المناظر الطبيعية": {
+      titleAr: "تصميم المناظر الطبيعية",
+      titleEn: "Landscape Design",
+      descAr: "نحول حدائقك ومساحاتك الخارجية إلى واحة من الجمال والراحة، نجمع فيها بين المسطحات الخضراء، المسطحات المائية، والجلسات العائلية المريحة بأفكار إبداعية.",
+      descEn: "We transform your gardens and outdoor areas into a beautiful oasis, blending green lawns, water features, and family seating spaces with creative ideas.",
+      items: [
+        { icon: "🌳", titleAr: "تنسيق الحدائق وزراعة النباتات", titleEn: "Garden Layout & Plantations", descAr: "زراعة الأشجار، الزهور المتناسقة، والنجيل الطبيعي أو الصناعي، وتصميم نظام الري الأوتوماتيكي.", descEn: "Planting trees, flowers, and natural/artificial turf, and designing automatic irrigation systems." },
+        { icon: "🛖", titleAr: "جلسات خارجية وبرجولات وشوايات", titleEn: "Pergolas & Outdoor Seating", descAr: "تصميم وتنفيذ برجولات خشبية أو معدنية وتجهيز مساحات للشواء وجلسات خارجية مقاومة لعوامل الجو.", descEn: "Designing wood or metal pergolas, BBQ spaces, and weather-resistant outdoor seating layouts." },
+        { icon: "⛲", titleAr: "حمامات السباحة والنوافير المائية", titleEn: "Swimming Pools & Water Fountains", descAr: "تصميم وتنفيذ شلالات مائية، نوافير راقصة، وحمامات سباحة بأحدث أنظمة الفلترة والتعقيم.", descEn: "Designing and building waterfalls, decorative fountains, and swimming pools with modern filtration." }
+      ]
+    }
+  };
+
+  let selectedServiceForBooking = "";
+
+  function openServiceDetailModal(serviceName) {
+      selectedServiceForBooking = serviceName;
+      const modal = document.getElementById('service-detail-modal');
+      const titleEl = document.getElementById('service-detail-modal-title');
+      const descEl = document.getElementById('service-detail-modal-desc');
+      const imgEl = document.getElementById('service-detail-modal-image');
+      const listEl = document.getElementById('service-detail-items-list');
+      const headingEl = document.getElementById('service-detail-items-heading');
+      const ctaEl = document.getElementById('service-detail-cta');
+      const lang = localStorage.getItem('lang') || 'ar';
+      
+      const details = serviceDetailsData[serviceName];
+      
+      if (modal) modal.classList.add('active');
+      
+      let imageUrl = "";
+      const cards = document.querySelectorAll('.service-card');
+      cards.forEach(card => {
+          if (card.querySelector('h3').innerText.trim() === serviceName || card.querySelector('h3').innerText.trim() === (details ? details.titleEn : "")) {
+              imageUrl = card.querySelector('img').src;
+          }
+      });
+      if (imgEl) {
+          imgEl.src = imageUrl || "https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=800&q=80";
+          imgEl.style.display = 'block';
+      }
+
+      if (details) {
+          titleEl.innerText = lang === 'ar' ? details.titleAr : details.titleEn;
+          descEl.innerText = lang === 'ar' ? details.descAr : details.descEn;
+          headingEl.innerText = lang === 'ar' ? 'الخدمات التي نقدمها في هذا القسم:' : 'Services we offer in this section:';
+          ctaEl.innerText = lang === 'ar' ? 'احجز معاينة لهذا القسم الآن ↗' : 'Book inspection for this section now ↗';
+          
+          listEl.innerHTML = '';
+          details.items.forEach(item => {
+              const itemTitle = lang === 'ar' ? item.titleAr : item.titleEn;
+              const itemDesc = lang === 'ar' ? item.descAr : item.descEn;
+              
+              listEl.innerHTML += `
+                  <div style="display: flex; gap: 12px; align-items: flex-start; padding: 12px; background: var(--muted); border-radius: 10px; border-right: 4px solid var(--accent); text-align: right;">
+                      <span style="font-size: 24px; line-height: 1; flex-shrink: 0;">${item.icon}</span>
+                      <div>
+                          <strong style="display: block; font-size: 15px; color: var(--foreground); margin-bottom: 4px;">${itemTitle}</strong>
+                          <p style="font-size: 13px; color: var(--muted-foreground); margin: 0; line-height: 1.6;">${itemDesc}</p>
+                      </div>
+                  </div>
+              `;
+          });
+          
+          if (lang === 'en') {
+              listEl.style.textAlign = 'left';
+              document.querySelectorAll('#service-detail-items-list > div').forEach(div => {
+                  div.style.textAlign = 'left';
+                  div.style.borderRight = 'none';
+                  div.style.borderLeft = '4px solid var(--accent)';
+              });
+          } else {
+              listEl.style.textAlign = 'right';
+          }
+      } else {
+          titleEl.innerText = serviceName;
+          descEl.innerText = lang === 'ar' ? 'جاري تحميل تفاصيل الخدمة...' : 'Loading service details...';
+          headingEl.innerText = '';
+          listEl.innerHTML = '';
+          ctaEl.innerText = lang === 'ar' ? 'احجز معاينتك الآن ↗' : 'Book Your Inspection Now ↗';
+      }
+  }
+
+  function closeServiceDetailModal() {
+      const modal = document.getElementById('service-detail-modal');
+      if (modal) modal.classList.remove('active');
+  }
+
+  function bookFromServiceModal() {
+      closeServiceDetailModal();
+      openInspectionModal();
+      
+      const selectEl = document.getElementById('insp-type');
+      if (selectEl) {
+          const mapping = {
+              "التصميم التجاري": "محل تجاري",
+              "التصميم الداخلي": "شقة",
+              "التصميم السكني": "شقة",
+              "تشطيبات الفيلات": "فيلا",
+              "تشطيبات المكاتب": "مكتب",
+              "تصميم المناظر الطبيعية": "أخرى",
+              "Commercial Design": "محل تجاري",
+              "Interior Design": "شقة",
+              "Residential Design": "شقة",
+              "Villa Finishing": "فيلا",
+              "Office Finishing": "مكتب",
+              "Landscape Design": "أخرى"
+          };
+          const dbValue = mapping[selectedServiceForBooking] || "أخرى";
+          for (let i = 0; i < selectEl.options.length; i++) {
+              if (selectEl.options[i].value === dbValue || selectEl.options[i].text === dbValue) {
+                  selectEl.selectedIndex = i;
+                  break;
+              }
+          }
+      }
+  }
+
+  async function fetchServiceDetails() {
+      const { data, error } = await _supabase.from('site_settings')
+          .select('setting_value')
+          .eq('setting_key', 'service_details')
+          .single();
+      if (data && data.setting_value) {
+          try {
+              serviceDetailsData = JSON.parse(data.setting_value);
+          } catch (e) {
+              console.error('Error parsing service_details:', e);
+          }
+      }
+  }
+
+  async function loadServices() {
+    const { data: services, error } = await _supabase.from('services').select('*').order('created_at', { ascending: true });
+    const lang = localStorage.getItem('lang') || 'ar';
+    
+    if (!error && services && services.length > 0) {
+      const dropdown = document.getElementById('services-dropdown');
+      const grid = document.getElementById('services-grid-container');
+      
+      if(dropdown) dropdown.innerHTML = '';
+      if(grid) grid.innerHTML = '';
+      
+      services.forEach(service => {
+        let name = service.name;
+        let desc = service.description;
+        
+        if (lang === 'en') {
+            name = serviceTranslations[service.name]?.name || service.name;
+            desc = serviceTranslations[service.name]?.desc || service.description;
+        }
+
+        if (dropdown) {
+            dropdown.innerHTML += `<a href="#services" onclick="toggleMobileMenu()">${name}</a>`;
+        }
+        
+        if (grid) {
+            const ctaText = lang === 'ar' ? 'اعرف المزيد ↗' : 'Learn More ↗';
+            grid.innerHTML += `
+            <div class="service-card">
+                <h3>${name}</h3>
+                <img src="${service.image_url}" alt="${name}">
+                <p>${desc}</p>
+                <div class="card-footer">
+                    <a href="#" onclick="openServiceDetailModal('${service.name.replace(/'/g, "\\'")}'); return false;">${ctaText}</a>
+                </div>
+            </div>`;
+        }
+      });
+    }
+  }
+
+  window.addEventListener('DOMContentLoaded', async () => {
+    updateUI();
+    checkSession();
+    loadAboutUsContent();
+    await fetchServiceDetails();
+    loadServices();
+  });
+
+  async function submitContact() {
+    const name = document.getElementById('contact-name').value;
+    const phone = document.getElementById('contact-phone').value;
+    const location = document.getElementById('contact-location').value;
+    const lang = localStorage.getItem('lang') || 'ar';
+
+    if (!name || !phone) {
+      alert(lang === 'ar' ? 'الرجاء إدخال الاسم ورقم الهاتف' : 'Please enter your name and phone number');
+      return;
+    }
+
+    const { data, error } = await _supabase
+      .from('contacts')
+      .insert([
+        { name: name, phone: phone, location: location }
+      ]);
+
+    if (error) {
+      console.error('Error inserting data:', error);
+      alert(lang === 'ar' ? 'حدث خطأ أثناء الإرسال. الرجاء المحاولة مرة أخرى.' : 'An error occurred during submission. Please try again.');
+    } else {
+      alert(lang === 'ar' ? 'تم إرسال بياناتك بنجاح! سنتواصل معك قريباً.' : 'Your information has been sent successfully! We will contact you soon.');
+      document.getElementById('contact-name').value = '';
+      document.getElementById('contact-phone').value = '';
+      document.getElementById('contact-location').value = '';
+    }
+  }
+
+  const ADMIN_EMAIL = 'mamounmohamed902@gmail.com';
+
+  async function checkSession() {
+    const { data: { session } } = await _supabase.auth.getSession();
+    const authLink = document.getElementById('auth-link');
+    const adminLink = document.getElementById('admin-link');
+    const myOrdersLink = document.getElementById('my-orders-link');
+    const drawerAdmin = document.getElementById('drawer-admin-link');
+    const drawerOrders = document.getElementById('drawer-orders-link');
+    const drawerAuth = document.getElementById('drawer-auth-link');
+    const lang = localStorage.getItem('lang') || 'ar';
+
+    if (session) {
+      const { data: memberData } = await _supabase.from('member').select('full_name, user_role').ilike('email', session.user.email).single();
+      const userName = memberData?.full_name || session.user.email.split('@')[0];
+      
+      authLink.innerText = lang === 'ar' ? `خروج (${userName})` : `Logout (${userName})`;
+      authLink.href = "#";
+      authLink.onclick = async (e) => {
+          e.preventDefault();
+          await _supabase.auth.signOut();
+          window.location.reload();
+      };
+      if (drawerAuth) {
+          drawerAuth.innerText = lang === 'ar' ? `خروج (${userName})` : `Logout (${userName})`;
+          drawerAuth.onclick = async (e) => { e.preventDefault(); await _supabase.auth.signOut(); window.location.reload(); };
+      }
+
+      const isAdmin = (memberData?.user_role === 'admin') || (session.user.email.toLowerCase() === ADMIN_EMAIL.toLowerCase());
+      adminLink.style.display = isAdmin ? 'inline-flex' : 'none';
+      if (drawerAdmin) drawerAdmin.style.display = isAdmin ? 'flex' : 'none';
+
+      if (myOrdersLink) myOrdersLink.style.display = 'inline-flex';
+      if (drawerOrders) drawerOrders.style.display = 'flex';
+    } else {
+      adminLink.style.display = 'none';
+      if (myOrdersLink) myOrdersLink.style.display = 'none';
+      if (drawerAdmin) drawerAdmin.style.display = 'none';
+      if (drawerOrders) drawerOrders.style.display = 'none';
+      authLink.innerText = lang === 'ar' ? 'تسجيل الدخول' : 'Login';
+      authLink.onclick = (e) => { e.preventDefault(); openAuthModal(); };
+      if (drawerAuth) { drawerAuth.innerText = lang === 'ar' ? 'تسجيل الدخول' : 'Login'; drawerAuth.onclick = (e) => { e.preventDefault(); openAuthModal(); closeMobileDrawer(); }; }
+    }
+  }
+
+  function openAuthModal() {
+      // Reset signup views and elements
+      const fields = document.getElementById('signup-fields');
+      const verView = document.getElementById('signup-verification-view');
+      const closeBtn = document.querySelector('.auth-container .close-btn');
+      const tabs = document.querySelector('.auth-container .tabs');
+      
+      if (fields) fields.style.display = 'block';
+      if (verView) verView.style.display = 'none';
+      if (closeBtn) closeBtn.style.display = 'block';
+      if (tabs) tabs.style.display = 'flex';
+      
+      const msg = document.getElementById('signup-msg');
+      if (msg) msg.innerText = '';
+      
+      document.getElementById('auth-modal').classList.add('active');
+  }
+
+  function closeAuthModal() {
+      document.getElementById('auth-modal').classList.remove('active');
+  }
+
+  function switchTab(tab) {
+      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+      document.querySelectorAll('.form-section').forEach(f => f.classList.remove('active'));
+      
+      if (tab === 'login') {
+          document.querySelectorAll('.tab')[0].classList.add('active');
+          document.getElementById('login-form').classList.add('active');
+      } else if (tab === 'signup') {
+          document.querySelectorAll('.tab')[1].classList.add('active');
+          document.getElementById('signup-form').classList.add('active');
+      } else if (tab === 'forgot') {
+          document.getElementById('forgot-form').classList.add('active');
+      }
+  }
+
+  async function handleLogin() {
+      const email = document.getElementById('login-email').value;
+      const password = document.getElementById('login-password').value;
+      const msg = document.getElementById('login-msg');
+      const btn = document.getElementById('login-btn');
+      const lang = localStorage.getItem('lang') || 'ar';
+
+      if (!email || !password) {
+          msg.innerText = lang === 'ar' ? "الرجاء إدخال البريد الإلكتروني وكلمة المرور." : "Please enter email and password.";
+          msg.className = "message";
+          return;
+      }
+
+      btn.innerText = lang === 'ar' ? "جاري تسجيل الدخول..." : "Logging in...";
+      btn.disabled = true;
+
+      const { data, error } = await _supabase.auth.signInWithPassword({
+          email: email,
+          password: password,
+      });
+
+      btn.innerText = lang === 'ar' ? "دخول" : "Login";
+      btn.disabled = false;
+
+      if (error) {
+          msg.innerText = lang === 'ar' ? "خطأ في تسجيل الدخول. تأكد من صحة البيانات." : "Login failed. Please verify your credentials.";
+          msg.className = "message";
+      } else {
+          msg.innerText = lang === 'ar' ? "تم تسجيل الدخول بنجاح!" : "Logged in successfully!";
+          msg.className = "message success";
+          setTimeout(() => {
+              closeAuthModal();
+              checkSession();
+          }, 1000);
+      }
+  }
+
+  let signupEmail = "";
+  let signupPassword = "";
+
+  async function handleSignup() {
+      const name = document.getElementById('signup-name').value;
+      const nid = document.getElementById('signup-nid').value;
+      const phone = document.getElementById('signup-phone').value;
+      const email = document.getElementById('signup-email').value;
+      const password = document.getElementById('signup-password').value;
+      const msg = document.getElementById('signup-msg');
+      const btn = document.getElementById('signup-btn');
+      const lang = localStorage.getItem('lang') || 'ar';
+
+      if (!name || !nid || !phone || !email || !password) {
+          msg.innerText = lang === 'ar' ? "الرجاء ملء جميع الحقول المطلوبة." : "Please fill in all required fields.";
+          msg.className = "message";
+          return;
+      }
+
+      btn.innerText = lang === 'ar' ? "جاري إنشاء الحساب..." : "Creating account...";
+      btn.disabled = true;
+
+      const { data, error } = await _supabase.auth.signUp({
+          email: email,
+          password: password,
+      });
+
+      btn.innerText = lang === 'ar' ? "إنشاء الحساب" : "Create Account";
+      btn.disabled = false;
+
+      if (error) {
+          if (error.message.includes('Error sending confirmation email')) {
+              msg.innerText = lang === 'ar' ? "لقد تجاوزت الحد المسموح به للبريد. يرجى إيقاف 'Confirm email' من لوحة تحكم Supabase Authentication أو المحاولة لاحقاً." : "Email rate limit exceeded. Please disable 'Confirm email' in your Supabase Auth dashboard.";
+          } else {
+              msg.innerText = error.message;
+          }
+          msg.className = "message";
+      } else {
+          const { error: insertError } = await _supabase.from('member').insert([
+              { full_name: name, national_id: nid, phone_number: phone, email: email.toLowerCase(), password_hash: password, user_role: 'user' }
+          ]);
+
+          if (insertError) {
+              msg.innerText = lang === 'ar' ? "تعذر الحفظ في جدول member: " + insertError.message : "Failed to save to member table: " + insertError.message;
+              msg.className = "message";
+              return;
+          }
+
+          if (data && data.session) {
+              msg.innerText = lang === 'ar' ? "تم إنشاء الحساب بنجاح!" : "Account created successfully!";
+              msg.className = "message success";
+              setTimeout(() => {
+                  closeAuthModal();
+                  checkSession();
+              }, 1500);
+              return;
+          }
+
+          signupEmail = email;
+          signupPassword = password;
+
+          msg.innerText = lang === 'ar' 
+              ? "تم ارسال رساله تفعيل الحساب علي البريد الاكتروني الخاص بك" 
+              : "A verification email has been sent to your email address.";
+          msg.className = "message success";
+
+          // Hide fields, close button, and tabs
+          document.getElementById('signup-fields').style.display = 'none';
+          document.getElementById('signup-verification-view').style.display = 'block';
+          
+          const closeBtn = document.querySelector('.auth-container .close-btn');
+          if (closeBtn) closeBtn.style.display = 'none';
+          
+          const tabs = document.querySelector('.auth-container .tabs');
+          if (tabs) tabs.style.display = 'none';
+      }
+  }
+
+  async function checkActivationStatus() {
+      const checkBtn = document.getElementById('verify-check-btn');
+      const msg = document.getElementById('signup-msg');
+      const lang = localStorage.getItem('lang') || 'ar';
+      
+      checkBtn.disabled = true;
+      checkBtn.innerText = lang === 'ar' ? "جاري التحقق من التفعيل..." : "Checking activation...";
+      msg.innerText = "";
+      
+      const { data, error } = await _supabase.auth.signInWithPassword({
+          email: signupEmail,
+          password: signupPassword
+      });
+      
+      if (error) {
+          checkBtn.disabled = false;
+          checkBtn.innerText = lang === 'ar' ? "لقد قمت بالتفعيل، تسجيل الدخول الآن" : "I have verified, log in now";
+          
+          if (error.message.toLowerCase().includes("confirm") || error.message.toLowerCase().includes("verify")) {
+              msg.innerText = lang === 'ar' 
+                  ? "الحساب لم يفعل بعد، يرجى التحقق من بريدك الإلكتروني والضغط على الرابط." 
+                  : "Account is not verified yet. Please check your email and click the link.";
+              msg.className = "message";
+          } else {
+              msg.innerText = error.message;
+              msg.className = "message";
+          }
+      } else {
+          msg.innerText = lang === 'ar' ? "تم تفعيل الحساب وتسجيل الدخول بنجاح! 🎉" : "Account verified and logged in successfully! 🎉";
+          msg.className = "message success";
+          
+          const closeBtn = document.querySelector('.auth-container .close-btn');
+          if (closeBtn) closeBtn.style.display = 'block';
+          
+          const tabs = document.querySelector('.auth-container .tabs');
+          if (tabs) tabs.style.display = 'flex';
+          
+          setTimeout(() => {
+              document.getElementById('signup-fields').style.display = 'block';
+              document.getElementById('signup-verification-view').style.display = 'none';
+              closeAuthModal();
+              checkSession();
+          }, 2000);
+      }
+  }
+
+  async function resendVerificationEmail() {
+      const resendBtn = document.getElementById('verify-resend-btn');
+      const msg = document.getElementById('signup-msg');
+      const lang = localStorage.getItem('lang') || 'ar';
+      
+      resendBtn.disabled = true;
+      resendBtn.innerText = lang === 'ar' ? "جاري الإرسال..." : "Sending...";
+      
+      const { error } = await _supabase.auth.resend({
+          type: 'signup',
+          email: signupEmail
+      });
+      
+      resendBtn.disabled = false;
+      resendBtn.innerText = lang === 'ar' ? "إعادة إرسال البريد الإلكتروني" : "Resend Email";
+      
+      if (error) {
+          if (error.message.includes('Error sending confirmation email')) {
+              msg.innerText = lang === 'ar' ? "تم تجاوز الحد. يرجى إيقاف (Confirm email) من إعدادات Supabase." : "Rate limit exceeded. Please disable 'Confirm email' in Supabase.";
+          } else {
+              msg.innerText = error.message;
+          }
+          msg.className = "message";
+      } else {
+          msg.innerText = lang === 'ar' ? "تم إعادة إرسال بريد التفعيل بنجاح! ✉️" : "Verification email resent successfully! ✉️";
+          msg.className = "message success";
+      }
+  }
+
+  let currentMemberId = null;
+  let currentMemberName = null;
+
+  async function openInspectionModal() {
+      const modal = document.getElementById('inspection-modal');
+      const loginMsg = document.getElementById('inspection-login-msg');
+      const form = document.getElementById('inspection-form');
+      const userInfo = document.getElementById('inspection-user-info');
+      const lang = localStorage.getItem('lang') || 'ar';
+      modal.classList.add('active');
+
+      const { data: { session } } = await _supabase.auth.getSession();
+      if (!session) {
+          loginMsg.style.display = 'block';
+          form.style.display = 'none';
+          userInfo.style.display = 'none';
+          return;
+      }
+
+      const { data: memberData, error: memberError } = await _supabase.from('member').select('member_id, full_name, phone_number').ilike('email', session.user.email).single();
+      
+      if (memberData && memberData.member_id) {
+          currentMemberId = memberData.member_id;
+          currentMemberName = memberData.full_name;
+          document.getElementById('inspection-user-name').innerText = lang === 'ar' 
+              ? 'مرحباً، ' + memberData.full_name + '  |  رقم العميل: #' + memberData.member_id 
+              : 'Welcome, ' + memberData.full_name + '  |  Client ID: #' + memberData.member_id;
+      } else {
+          console.warn('Member lookup failed:', memberError);
+          currentMemberId = 0;
+          currentMemberName = session.user.email.split('@')[0];
+          document.getElementById('inspection-user-name').innerText = lang === 'ar' 
+              ? 'مرحباً، ' + currentMemberName 
+              : 'Welcome, ' + currentMemberName;
+      }
+      
+      userInfo.style.display = 'flex';
+      loginMsg.style.display = 'none';
+      form.style.display = 'block';
+
+      const today = new Date().toISOString().split('T')[0];
+      document.getElementById('insp-date').setAttribute('min', today);
+
+      // Fetch inspection fee setting
+      try {
+          const { data: feeData } = await _supabase.from('site_settings')
+              .select('setting_value')
+              .eq('setting_key', 'inspection_fee')
+              .single();
+
+          const feeBox = document.getElementById('inspection-fee-box');
+          const feeText = document.getElementById('inspection-fee-text');
+          if (feeBox && feeText) {
+              const feeVal = feeData?.setting_value ? feeData.setting_value.trim() : '';
+              if (feeVal === '' || feeVal === '0') {
+                  feeText.innerText = lang === 'ar' ? 'تكلفة المعاينة: مجانية' : 'Inspection Fee: Free';
+                  feeBox.style.background = 'rgba(5, 150, 105, 0.08)';
+                  feeBox.style.borderColor = '#10b981';
+                  feeBox.style.color = '#059669';
+              } else {
+                  const formattedFee = isNaN(feeVal) ? feeVal : `${feeVal} جنيه`;
+                  const formattedFeeEn = isNaN(feeVal) ? feeVal : `${feeVal} EGP`;
+                  feeText.innerText = lang === 'ar' ? `تكلفة المعاينة: ${formattedFee}` : `Inspection Fee: ${formattedFeeEn}`;
+                  feeBox.style.background = 'rgba(11, 79, 138, 0.08)';
+                  feeBox.style.borderColor = 'var(--accent)';
+                  feeBox.style.color = 'var(--accent)';
+              }
+          }
+      } catch (e) {
+          console.error('Error fetching inspection fee:', e);
+      }
+  }
+
+  function closeInspectionModal() {
+      document.getElementById('inspection-modal').classList.remove('active');
+  }
+
+  async function submitInspection() {
+      const address = document.getElementById('insp-address').value.trim();
+      const area = document.getElementById('insp-area').value;
+      const propType = document.getElementById('insp-type').value;
+      const prefDate = document.getElementById('insp-date').value;
+      const notes = document.getElementById('insp-notes').value.trim();
+      const msg = document.getElementById('insp-msg');
+      const btn = document.getElementById('insp-submit-btn');
+      const lang = localStorage.getItem('lang') || 'ar';
+
+      if (!address || !area || !prefDate) {
+          msg.innerText = lang === 'ar' ? 'الرجاء ملء جميع الحقول المطلوبة.' : 'Please fill in all required fields.';
+          msg.className = 'message';
+          return;
+      }
+
+      if (currentMemberId === null || currentMemberId === undefined) {
+          msg.innerText = lang === 'ar' ? 'حدث خطأ. الرجاء تسجيل الدخول مرة أخرى.' : 'An error occurred. Please login again.';
+          msg.className = 'message';
+          return;
+      }
+
+      btn.innerText = lang === 'ar' ? 'جاري الإرسال...' : 'Submitting...';
+      btn.disabled = true;
+
+      const { error } = await _supabase.from('inspection_requests').insert([{
+          member_id: currentMemberId,
+          member_name: currentMemberName,
+          property_address: address,
+          property_area: parseInt(area),
+          property_type: propType,
+          preferred_date: prefDate,
+          notes: notes || null,
+          status: 'pending',
+          created_at: new Date().toISOString()
+      }]);
+
+      btn.innerText = lang === 'ar' ? 'إرسال طلب المعاينة' : 'Submit Inspection Request';
+      btn.disabled = false;
+
+      if (error) {
+          console.error('Inspection insert error:', error);
+          msg.innerText = lang === 'ar' ? 'حدث خطأ أثناء الإرسال: ' + error.message : 'Error submitting: ' + error.message;
+          msg.className = 'message';
+      } else {
+          msg.innerText = lang === 'ar' ? 'تم إرسال طلب المعاينة بنجاح! سنتواصل معك قريباً.' : 'Inspection request submitted successfully! We will contact you soon.';
+          msg.className = 'message success';
+          document.getElementById('insp-address').value = '';
+          document.getElementById('insp-area').value = '';
+          document.getElementById('insp-date').value = '';
+          document.getElementById('insp-notes').value = '';
+          setTimeout(() => closeInspectionModal(), 2500);
+      }
+  }
+
+  function getClientStatusBadge(status) {
+      const lang = localStorage.getItem('lang') || 'ar';
+      const statusLabels = {
+          pending: lang === 'ar' ? 'قيد الانتظار' : 'Pending',
+          in_progress: lang === 'ar' ? 'جاري التنفيذ' : 'In Progress',
+          completed: lang === 'ar' ? 'مكتمل' : 'Completed',
+          cancelled: lang === 'ar' ? 'ملغي' : 'Cancelled'
+      };
+      return `<span class="status-badge badge-${status}">${statusLabels[status] || status}</span>`;
+  }
+
+  function getClientProgressBar(progress) {
+      const p = progress || 0;
+      let cls = 'low';
+      if (p >= 75) cls = 'full';
+      else if (p >= 50) cls = 'high';
+      else if (p >= 25) cls = 'mid';
+      return `<div class="client-progress-container"><div class="client-progress-bar ${cls}" style="width:${p}%">${p}%</div></div>`;
+  }
+
+  function renderOrders(orders, isAdminPreview = false) {
+      const grid = document.getElementById('my-orders-grid');
+      const msgDiv = document.getElementById('client-orders-msg');
+      const lang = localStorage.getItem('lang') || 'ar';
+      grid.innerHTML = '';
+      msgDiv.style.display = 'none';
+
+      if (isAdminPreview) {
+          const previewMsg = lang === 'ar' 
+              ? '🛡️ وضع معاينة المدير: يتم عرض جميع أوردرات النظام للتجربة والمعاينة.'
+              : '🛡️ Admin Preview Mode: Showing all system orders for testing.';
+          grid.innerHTML += `
+              <div style="grid-column: 1 / -1; background: #fef3c7; color: #b45309; padding: 12px; border-radius: 8px; text-align: center; font-weight: bold; font-size: 14px; border: 1px solid #fde68a; margin-bottom: 15px;">
+                  ${previewMsg}
+              </div>
+          `;
+      }
+
+      orders.forEach(order => {
+          const budgetVal = order.budget ? parseFloat(order.budget) : 0;
+          const depositVal = order.deposit ? parseFloat(order.deposit) : 0;
+          const remainingVal = budgetVal - depositVal;
+          
+          const currency = lang === 'ar' ? ' جنيه' : ' EGP';
+          const budgetF = budgetVal ? budgetVal.toLocaleString('en-US') + currency : '-';
+          const depositF = depositVal ? depositVal.toLocaleString('en-US') + currency : '-';
+          const remaining = remainingVal >= 0 ? remainingVal.toLocaleString('en-US') + currency : '0' + currency;
+
+          let reviewHtml = '';
+          if (order.status === 'completed') {
+              if (order.rating) {
+                  const stars = '★'.repeat(order.rating) + '☆'.repeat(5 - order.rating);
+                  const ratingLabel = lang === 'ar' ? '⭐ تقييمك للمشروع:' : '⭐ Your Project Rating:';
+                  reviewHtml = `
+                      <div style="margin-top:15px; background:#f0fdf4; border:1px solid #bbf7d0; border-radius:8px; padding:12px;">
+                          <span style="font-weight:bold; color:#166534; font-size:13px; display:block; margin-bottom:4px;">${ratingLabel}</span>
+                          <div style="color:#f59e0b; font-size:15px; margin-bottom:4px;">${stars}</div>
+                          <p style="font-size:13px; color:#1e293b; margin:0; line-height:1.5;">${order.review_text || (lang === 'ar' ? 'بدون تعليق' : 'No comment')}</p>
+                      </div>
+                  `;
+              } else if (!isAdminPreview) {
+                  const ratingHeader = lang === 'ar' ? '✍️ تقييمك ورأيك في الخدمة:' : '✍️ Rate our service:';
+                  const ratingPlaceholder = lang === 'ar' ? 'اكتب رأيك بالتفصيل هنا... (مثال: جودة العمل ممتازة وتم التسليم في الموعد المحدد)' : 'Write your review here...';
+                  const ratingBtn = lang === 'ar' ? 'حفظ وإرسال التقييم' : 'Save & Submit Rating';
+                  reviewHtml = `
+                      <div id="review-form-${order.order_id}" style="margin-top:15px; background:#f8fafc; border:1px dashed #cbd5e1; border-radius:10px; padding:15px;">
+                          <span style="font-weight:bold; color:#0B4F8A; font-size:13px; display:block; margin-bottom:8px;">${ratingHeader}</span>
+                          <div class="star-rating" style="display:flex; gap:6px; font-size:24px; cursor:pointer; direction:ltr; justify-content:center; margin-bottom:10px;">
+                              <span onclick="setReviewStars(${order.order_id}, 1)" id="star-${order.order_id}-1" style="color:#cbd5e1;">★</span>
+                              <span onclick="setReviewStars(${order.order_id}, 2)" id="star-${order.order_id}-2" style="color:#cbd5e1;">★</span>
+                              <span onclick="setReviewStars(${order.order_id}, 3)" id="star-${order.order_id}-3" style="color:#cbd5e1;">★</span>
+                              <span onclick="setReviewStars(${order.order_id}, 4)" id="star-${order.order_id}-4" style="color:#cbd5e1;">★</span>
+                              <span onclick="setReviewStars(${order.order_id}, 5)" id="star-${order.order_id}-5" style="color:#cbd5e1;">★</span>
+                          </div>
+                          <textarea id="review-text-${order.order_id}" placeholder="${ratingPlaceholder}" style="width:100%; padding:10px; border:1px solid #ddd; border-radius:6px; font-family:'Cairo',sans-serif; font-size:12px; resize:vertical; min-height:50px; margin-bottom:10px; outline:none;"></textarea>
+                          <button class="btn" style="width:100%; padding:8px; font-size:13px; margin:0;" onclick="submitClientReview(${order.order_id})">${ratingBtn}</button>
+                          <div id="review-msg-${order.order_id}" style="font-size:11px; text-align:center; margin-top:6px; font-weight:bold;"></div>
+                      </div>
+                  `;
+              } else {
+                  reviewHtml = `
+                      <div style="margin-top:15px; background:#f8fafc; border:1px solid #cbd5e1; border-radius:8px; padding:12px; text-align:center; font-size:13px; color:#666;">
+                          ${lang === 'ar' ? '⏳ بانتظار تقييم العميل للمشروع.' : '⏳ Waiting for customer rating.'}
+                      </div>
+                  `;
+              }
+          }
+
+          const labelBudget = lang === 'ar' ? 'الميزانية:' : 'Budget:';
+          const labelDeposit = lang === 'ar' ? 'العربون المدفوع:' : 'Deposit Paid:';
+          const labelRemaining = lang === 'ar' ? 'المبلغ المتبقي:' : 'Remaining:';
+          const labelPayment = lang === 'ar' ? 'طريقة الدفع:' : 'Payment Method:';
+          const labelDelivery = lang === 'ar' ? 'تاريخ التسليم:' : 'Delivery Date:';
+          const labelDetails = lang === 'ar' ? 'تفاصيل العمل:' : 'Work Details:';
+          const labelProgress = lang === 'ar' ? 'نسبة الإنجاز:' : 'Progress Rate:';
+          const labelTimelineBtn = lang === 'ar' ? '📅 عرض يوميات التنفيذ' : '📅 View Execution Log';
+          const orderType = orderTypeTranslations[order.order_type] && lang === 'en' ? orderTypeTranslations[order.order_type] : order.order_type;
+          const paymentMethod = paymentMethodTranslations[order.payment_method] && lang === 'en' ? paymentMethodTranslations[order.payment_method] : order.payment_method;
+
+          grid.innerHTML += `
+              <div class="order-card">
+                  <div class="order-card-header">
+                      <span class="order-card-title">${lang === 'ar' ? '📦 أوردر' : '📦 Order'} #${order.order_id} - ${orderType}</span>
+                      ${getClientStatusBadge(order.status)}
+                  </div>
+                  <div class="order-card-body">
+                      ${isAdminPreview ? `<div class="order-card-row" style="background: #eef2f6; padding: 4px 8px; border-radius: 4px; margin-bottom: 12px;"><span class="label">${lang === 'ar' ? 'اسم العميل:' : 'Client Name:'}</span><span class="value" style="color: #0B4F8A;">${order.member_name} (#${order.member_id})</span></div>` : ''}
+                      <div class="order-card-row"><span class="label">${labelBudget}</span><span class="value">${budgetF}</span></div>
+                      <div class="order-card-row"><span class="label">${labelDeposit}</span><span class="value">${depositF}</span></div>
+                      <div class="order-card-row"><span class="label">${labelRemaining}</span><span class="value">${remaining}</span></div>
+                      <div class="order-card-row"><span class="label">${labelPayment}</span><span class="value">${paymentMethod || '-'}</span></div>
+                      <div class="order-card-row"><span class="label">${labelDelivery}</span><span class="value">${order.delivery_date || '-'}</span></div>
+                      ${order.details ? `<div style="margin-top:10px; border-top:1px solid #f1f5f9; padding-top:8px;"><strong>${labelDetails}</strong><p style="font-size:13px; color:#666;">${order.details}</p></div>` : ''}
+                      <div style="margin-top:15px; margin-bottom:15px;">
+                          <strong>${labelProgress}</strong>
+                          ${getClientProgressBar(order.progress)}
+                      </div>
+                      ${reviewHtml}
+                  </div>
+                  <button class="btn-timeline" onclick="openClientTimelineModal(${order.order_id})" style="margin-top: 10px;">${labelTimelineBtn}</button>
+              </div>
+          `;
+      });
+  }
+
+  async function openMyOrdersModal() {
+      const modal = document.getElementById('my-orders-modal');
+      const grid = document.getElementById('my-orders-grid');
+      const msgDiv = document.getElementById('client-orders-msg');
+      const lang = localStorage.getItem('lang') || 'ar';
+      
+      modal.classList.add('active');
+      grid.innerHTML = '';
+      msgDiv.style.display = 'block';
+      msgDiv.querySelector('p').innerText = lang === 'ar' ? 'جاري تحميل مشاريعك...' : 'Loading your projects...';
+
+      const { data: { session } } = await _supabase.auth.getSession();
+      if (!session) {
+          msgDiv.querySelector('p').innerText = lang === 'ar' ? 'الرجاء تسجيل الدخول أولاً.' : 'Please login first.';
+          return;
+      }
+
+      const isAdmin = session.user.email.toLowerCase() === ADMIN_EMAIL.toLowerCase();
+
+      if (isAdmin) {
+          const { data: orders, error } = await _supabase.from('orders').select('*').order('created_at', { ascending: false });
+          if (error) {
+              msgDiv.querySelector('p').innerText = (lang === 'ar' ? 'خطأ في تحميل البيانات: ' : 'Error loading data: ') + error.message;
+              return;
+          }
+          if (!orders || orders.length === 0) {
+              msgDiv.querySelector('p').innerText = lang === 'ar' ? 'لا يوجد أوردرات في النظام حالياً.' : 'No orders found in the system.';
+              return;
+          }
+          renderOrders(orders, true);
+          return;
+      }
+
+      const { data: memberData } = await _supabase.from('member').select('member_id').ilike('email', session.user.email).single();
+      if (!memberData) {
+          msgDiv.querySelector('p').innerText = lang === 'ar' 
+              ? `لم يتم العثور على حسابك المسجل (${session.user.email}) كعميل في جدول member. يرجى التأكد من التسجيل بنفس البريد الإلكتروني.` 
+              : `Your account (${session.user.email}) was not found in our member records. Please register with the same email.`;
+          return;
+      }
+
+      const { data: orders, error } = await _supabase.from('orders').select('*').eq('member_id', memberData.member_id).order('created_at', { ascending: false });
+      
+      if (error) {
+          msgDiv.querySelector('p').innerText = (lang === 'ar' ? 'خطأ في تحميل البيانات: ' : 'Error loading data: ') + error.message;
+          return;
+      }
+
+      if (!orders || orders.length === 0) {
+          msgDiv.querySelector('p').innerText = lang === 'ar' ? 'لا يوجد لديك مشاريع أو أوردرات مسجلة حالياً.' : 'You currently have no registered projects or orders.';
+          return;
+      }
+
+      renderOrders(orders, false);
+  }
+
+  function closeMyOrdersModal() {
+      document.getElementById('my-orders-modal').classList.remove('active');
+  }
+
+  async function openClientTimelineModal(orderId) {
+      const modal = document.getElementById('client-timeline-modal');
+      const timelineContent = document.getElementById('client-timeline-content');
+      const lang = localStorage.getItem('lang') || 'ar';
+      
+      document.getElementById('client-timeline-title').innerText = lang === 'ar' 
+          ? `📅 يوميات التنفيذ للأوردر #${orderId}` 
+          : `📅 Execution Log for Order #${orderId}`;
+      modal.classList.add('active');
+      timelineContent.innerHTML = `<div style="text-align:center; padding:20px;">${lang === 'ar' ? 'جاري تحميل التحديثات اليومية...' : 'Loading daily updates...'}</div>`;
+
+      const { data: updates, error } = await _supabase.from('order_updates').select('*').eq('order_id', orderId).order('created_at', { ascending: false });
+      
+      if (error) {
+          timelineContent.innerHTML = `<div style="text-align:center; color:red; padding:20px;">${lang === 'ar' ? 'خطأ أثناء التحميل: ' : 'Loading error: '}${error.message}</div>`;
+          return;
+      }
+
+      if (!updates || updates.length === 0) {
+          timelineContent.innerHTML = `<div style="text-align:center; color:#666; padding:20px;">${lang === 'ar' ? 'لا توجد يوميات أو تحديثات مسجلة لهذا المشروع بعد.' : 'No updates have been logged for this project yet.'}</div>`;
+          return;
+      }
+
+      timelineContent.innerHTML = '';
+      updates.forEach(u => {
+          const date = new Date(u.created_at);
+          let dateStr, timeStr;
+          if (lang === 'ar') {
+              dateStr = date.toLocaleDateString('ar-EG-u-nu-latn', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+              timeStr = date.toLocaleTimeString('ar-EG-u-nu-latn', { hour: '2-digit', minute: '2-digit' });
+          } else {
+              dateStr = date.toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+              timeStr = date.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
+          }
+
+          let imagesHtml = '';
+          if (u.image_urls && u.image_urls.length > 0) {
+              imagesHtml = '<div class="client-timeline-images">' +
+                  u.image_urls.map(url => `<img src="${url}" onclick="openClientLightbox('${url}')" alt="صورة المشروع">`).join('') +
+              '</div>';
+          }
+
+          timelineContent.innerHTML += `
+              <div class="client-timeline-item">
+                  <div class="client-timeline-card">
+                      <div class="client-timeline-date">📅 ${dateStr} - ${timeStr}</div>
+                      ${u.update_text ? `<div class="client-timeline-text">${u.update_text}</div>` : ''}
+                      ${imagesHtml}
+                  </div>
+              </div>
+          `;
+      });
+  }
+
+  function closeClientTimelineModal() {
+      document.getElementById('client-timeline-modal').classList.remove('active');
+  }
+
+  function openClientLightbox(url) {
+      document.getElementById('client-lightbox-img').src = url;
+      document.getElementById('client-lightbox').classList.add('active');
+  }
+
+  function closeClientLightbox() {
+      document.getElementById('client-lightbox').classList.remove('active');
+  }
+
+  let selectedRatings = {};
+
+  function setReviewStars(orderId, rating) {
+      selectedRatings[orderId] = rating;
+      for (let i = 1; i <= 5; i++) {
+          const star = document.getElementById(`star-${orderId}-${i}`);
+          if (star) {
+              star.style.color = (i <= rating) ? '#f59e0b' : '#cbd5e1';
+          }
+      }
+  }
+
+  async function submitClientReview(orderId) {
+      const rating = selectedRatings[orderId];
+      const reviewText = document.getElementById(`review-text-${orderId}`).value.trim();
+      const msgDiv = document.getElementById(`review-msg-${orderId}`);
+      const lang = localStorage.getItem('lang') || 'ar';
+
+      if (!rating) {
+          msgDiv.innerText = lang === 'ar' ? '⚠️ يرجى تحديد عدد النجوم للتقييم.' : '⚠️ Please select a rating.';
+          msgDiv.style.color = '#dc2626';
+          return;
+      }
+
+      msgDiv.innerText = lang === 'ar' ? 'جاري حفظ التقييم...' : 'Saving rating...';
+      msgDiv.style.color = '#555';
+
+      const { error } = await _supabase.from('orders').update({
+          rating: rating,
+          review_text: reviewText || null
+      }).eq('order_id', orderId);
+
+      if (error) {
+          msgDiv.innerText = (lang === 'ar' ? 'خطأ أثناء حفظ التقييم: ' : 'Error saving: ') + error.message;
+          msgDiv.style.color = '#dc2626';
+      } else {
+          msgDiv.innerText = lang === 'ar' ? '✅ تم إرسال التقييم بنجاح! شكراً لك.' : '✅ Rating submitted successfully! Thank you.';
+          msgDiv.style.color = '#047857';
+          setTimeout(async () => {
+              await openMyOrdersModal();
+              await loadTestimonials();
+          }, 1500);
+      }
+  }
+
+  // ========== PORTFOLIO ==========
+  let sliderImages = [];
+  let sliderIndex = 0;
+
+  async function loadPortfolio() {
+      const gallery = document.getElementById('portfolio-gallery');
+      const lang = localStorage.getItem('lang') || 'ar';
+      if (!gallery) return;
+
+      const { data: projects, error } = await _supabase
+          .from('portfolio_projects')
+          .select('*')
+          .order('created_at', { ascending: false });
+
+      if (error || !projects || projects.length === 0) {
+          gallery.innerHTML = `<div style="grid-column:1/-1;text-align:center;color:rgba(255,255,255,0.5);padding:3rem;">${lang === 'ar' ? 'لا توجد مشاريع حالياً.' : 'No projects yet.'}</div>`;
+          return;
+      }
+
+      gallery.innerHTML = '';
+      projects.forEach(p => {
+          const title = lang === 'ar' ? (p.title_ar || '') : (p.title_en || p.title_ar || '');
+          const desc = lang === 'ar' ? (p.description_ar || '') : (p.description_en || p.description_ar || '');
+          const item = document.createElement('div');
+          item.className = 'gallery-item';
+          item.onclick = () => openPortfolioModal(p, lang);
+          item.innerHTML = `
+              <img src="${p.main_image}" alt="${title}" loading="lazy" onerror="this.src='https://via.placeholder.com/600x400?text=No+Image'">
+              <div class="gallery-item-overlay">
+                  <h4>${title}</h4>
+                  <span>🔍 ${lang === 'ar' ? 'اضغط لعرض التفاصيل' : 'Click to view details'}</span>
+              </div>`;
+          gallery.appendChild(item);
+      });
+  }
+
+  function openPortfolioModal(project, lang) {
+      const modal = document.getElementById('portfolio-modal');
+      const slider = document.getElementById('portfolio-slider');
+      const dots = document.getElementById('slider-dots');
+      const titleEl = document.getElementById('pm-title');
+      const descEl = document.getElementById('pm-desc');
+
+      const title = lang === 'ar' ? (project.title_ar || '') : (project.title_en || project.title_ar || '');
+      const desc = lang === 'ar' ? (project.description_ar || '') : (project.description_en || project.description_ar || '');
+
+      titleEl.innerText = title;
+      descEl.innerText = desc || (lang === 'ar' ? 'لا يوجد وصف لهذا المشروع.' : 'No description available.');
+
+      // Build images array
+      sliderImages = [project.main_image, ...(project.gallery_images || [])].filter(Boolean);
+      sliderIndex = 0;
+
+      // Remove old images & dots
+      slider.querySelectorAll('img').forEach(el => el.remove());
+      dots.innerHTML = '';
+
+      sliderImages.forEach((src, i) => {
+          const img = document.createElement('img');
+          img.src = src;
+          img.alt = title;
+          img.onerror = function() { this.src = 'https://via.placeholder.com/900x400?text=No+Image'; };
+          if (i === 0) img.classList.add('active');
+          slider.insertBefore(img, slider.querySelector('.slider-btn.prev'));
+
+          const dot = document.createElement('button');
+          dot.className = 'slider-dot' + (i === 0 ? ' active' : '');
+          dot.onclick = () => goToSlide(i);
+          dots.appendChild(dot);
+      });
+
+      // Hide nav if only 1 image
+      slider.querySelectorAll('.slider-btn').forEach(b => b.style.display = sliderImages.length > 1 ? 'flex' : 'none');
+
+      modal.classList.add('active');
+      document.body.style.overflow = 'hidden';
+  }
+
+  function closePortfolioModal() {
+      document.getElementById('portfolio-modal').classList.remove('active');
+      document.body.style.overflow = '';
+  }
+
+  function goToSlide(idx) {
+      const slider = document.getElementById('portfolio-slider');
+      const imgs = slider.querySelectorAll('img');
+      const dotEls = document.getElementById('slider-dots').querySelectorAll('.slider-dot');
+      imgs.forEach(i => i.classList.remove('active'));
+      dotEls.forEach(d => d.classList.remove('active'));
+      sliderIndex = (idx + sliderImages.length) % sliderImages.length;
+      imgs[sliderIndex].classList.add('active');
+      dotEls[sliderIndex].classList.add('active');
+  }
+
+  function sliderNav(dir) { goToSlide(sliderIndex + dir); }
+
+  // ========== TESTIMONIALS ==========
+  async function loadTestimonials() {
+      const container = document.getElementById('testimonials-container');
+      const lang = localStorage.getItem('lang') || 'ar';
+      if (!container) return;
+
+      let scrollEnabled = true;
+      try {
+          const { data: settingData } = await _supabase.from('site_settings')
+              .select('setting_value')
+              .eq('setting_key', 'testimonials_scroll_enabled')
+              .single();
+          if (settingData && settingData.setting_value === 'false') {
+              scrollEnabled = false;
+          }
+      } catch (e) {
+          console.error('Error fetching scroll setting:', e);
+      }
+
+      const applyScrollClass = () => {
+          const track = container.parentElement;
+          const wrapper = track?.parentElement;
+          if (track && wrapper) {
+              if (scrollEnabled) {
+                  track.classList.remove('static-track');
+                  wrapper.classList.remove('static-wrapper');
+              } else {
+                  track.classList.add('static-track');
+                  wrapper.classList.add('static-wrapper');
+              }
+          }
+      };
+
+      const { data: approvedOrders, error } = await _supabase
+          .from('orders')
+          .select('*')
+          .eq('status', 'completed')
+          .eq('show_on_homepage', true)
+          .not('rating', 'is', null)
+          .order('created_at', { ascending: false });
+
+      const staticTestimonials = `
+          <div class="testimonial">
+              <div>
+                  <span style="color:#f59e0b; font-size:16px;">★★★★★</span><br>
+                  <p data-i18n="testi_static_1">جودة ممتازة والتزام بالمواعيد.</p>
+              </div>
+              <strong style="color:#0B4F8A; font-size:12px; display:block; text-align:left; margin-top:8px;">- ${lang === 'ar' ? 'عميل كريم' : 'Valued Client'}</strong>
+          </div>
+          <div class="testimonial">
+              <div>
+                  <span style="color:#f59e0b; font-size:16px;">★★★★★</span><br>
+                  <p data-i18n="testi_static_2">تشطيب احترافي جدًا.</p>
+              </div>
+              <strong style="color:#0B4F8A; font-size:12px; display:block; text-align:left; margin-top:8px;">- ${lang === 'ar' ? 'عميل كريم' : 'Valued Client'}</strong>
+          </div>
+          <div class="testimonial">
+              <div>
+                  <span style="color:#f59e0b; font-size:16px;">★★★★★</span><br>
+                  <p data-i18n="testi_static_3">تجربة رائعة من البداية للنهاية.</p>
+              </div>
+              <strong style="color:#0B4F8A; font-size:12px; display:block; text-align:left; margin-top:8px;">- ${lang === 'ar' ? 'عميل كريم' : 'Valued Client'}</strong>
+          </div>
+      `;
+
+      if (error || !approvedOrders || approvedOrders.length === 0) {
+          container.innerHTML = staticTestimonials;
+          applyScrollClass();
+          updateUI();
+          return;
+      }
+
+      let html = '';
+      approvedOrders.forEach(order => {
+          const stars = '★'.repeat(order.rating) + '☆'.repeat(5 - order.rating);
+          const clientName = order.member_name || (lang === 'ar' ? 'عميل كريم' : 'Valued Client');
+          const defaultComment = lang === 'ar' ? 'تعامل راقي وخدمة ممتازة' : 'Excellent service and great communication';
+          html += `
+              <div class="testimonial">
+                  <div>
+                       <span style="color:#f59e0b; font-size:16px;">${stars}</span><br>
+                       <p>"${order.review_text || defaultComment}"</p>
+                  </div>
+                  <strong style="color:#0B4F8A; font-size:12px; display:block; text-align:left; margin-top:8px;">- ${clientName}</strong>
+              </div>
+          `;
+      });
+
+      container.innerHTML = html;
+      applyScrollClass();
+  }
+
+  async function handleForgotPassword() {
+      const email = document.getElementById('forgot-email').value.trim();
+      const msg = document.getElementById('forgot-msg');
+      const btn = document.getElementById('forgot-btn');
+      const lang = localStorage.getItem('lang') || 'ar';
+
+      if (!email) {
+          msg.innerText = lang === 'ar' ? "الرجاء إدخال البريد الإلكتروني." : "Please enter email.";
+          msg.className = "message";
+          return;
+      }
+
+      btn.innerText = lang === 'ar' ? "جاري الإرسال..." : "Sending...";
+      btn.disabled = true;
+      msg.innerText = "";
+
+      const { error } = await _supabase.auth.resetPasswordForEmail(email, {
+          redirectTo: window.location.origin + window.location.pathname
+      });
+
+      btn.innerText = lang === 'ar' ? "إرسال رابط الاستعادة" : "Send Reset Link";
+      btn.disabled = false;
+
+      if (error) {
+          msg.innerText = (lang === 'ar' ? "حدث خطأ: " : "Error occurred: ") + error.message;
+          msg.className = "message";
+      } else {
+          msg.innerText = lang === 'ar' 
+              ? "تم إرسال رابط استعادة كلمة المرور إلى بريدك الإلكتروني! ✉" 
+              : "Password recovery link has been sent to your email! ✉";
+          msg.className = "message success";
+      }
+  }
+
+  function openUpdatePasswordModal() {
+      closeAuthModal();
+      document.getElementById('update-password-modal').classList.add('active');
+  }
+
+  function closeUpdatePasswordModal() {
+      document.getElementById('update-password-modal').classList.remove('active');
+  }
+
+  async function handleUpdatePassword() {
+      const newPassword = document.getElementById('new-password').value;
+      const confirmPassword = document.getElementById('confirm-new-password').value;
+      const msg = document.getElementById('update-pass-msg');
+      const btn = document.getElementById('update-pass-btn');
+      const lang = localStorage.getItem('lang') || 'ar';
+
+      if (!newPassword || !confirmPassword) {
+          msg.innerText = lang === 'ar' ? "الرجاء إدخال كلمة المرور وتأكيدها." : "Please enter new password and confirm it.";
+          msg.className = "message";
+          return;
+      }
+
+      if (newPassword !== confirmPassword) {
+          msg.innerText = lang === 'ar' ? "كلمتا المرور غير متطابقتين." : "Passwords do not match.";
+          msg.className = "message";
+          return;
+      }
+
+      btn.innerText = lang === 'ar' ? "جاري التحديث..." : "Updating...";
+      btn.disabled = true;
+      msg.innerText = "";
+
+      const { error } = await _supabase.auth.updateUser({ password: newPassword });
+
+      btn.innerText = lang === 'ar' ? "تحديث كلمة المرور" : "Update Password";
+      btn.disabled = false;
+
+      if (error) {
+          msg.innerText = (lang === 'ar' ? "حدث خطأ أثناء التحديث: " : "Error updating: ") + error.message;
+          msg.className = "message";
+      } else {
+          msg.innerText = lang === 'ar' ? "✅ تم تحديث كلمة المرور بنجاح!" : "✅ Password updated successfully!";
+          msg.className = "message success";
+          
+          const { data: { session } } = await _supabase.auth.getSession();
+          if (session && session.user) {
+              await _supabase.from('member').update({ password_hash: newPassword }).eq('email', session.user.email.toLowerCase());
+          }
+          
+          setTimeout(() => {
+              closeUpdatePasswordModal();
+              window.location.reload();
+          }, 2000);
+      }
+  }
+
+  _supabase.auth.onAuthStateChange(async (event, session) => {
+      if (event === "SIGNED_IN") {
+          // If signup verification view is visible, automatically log them in
+          const view = document.getElementById('signup-verification-view');
+          if (view && view.style.display === 'block') {
+              const msg = document.getElementById('signup-msg');
+              const lang = localStorage.getItem('lang') || 'ar';
+              
+              msg.innerText = lang === 'ar' ? "تم تفعيل الحساب وتسجيل الدخول بنجاح! 🎉" : "Account verified and logged in successfully! 🎉";
+              msg.className = "message success";
+              
+              const closeBtn = document.querySelector('.auth-container .close-btn');
+              if (closeBtn) closeBtn.style.display = 'block';
+              
+              const tabs = document.querySelector('.auth-container .tabs');
+              if (tabs) tabs.style.display = 'flex';
+              
+              setTimeout(() => {
+                  document.getElementById('signup-fields').style.display = 'block';
+                  document.getElementById('signup-verification-view').style.display = 'none';
+                  closeAuthModal();
+                  checkSession();
+              }, 2000);
+          }
+      }
+      if (event === "PASSWORD_RECOVERY") {
+          openUpdatePasswordModal();
+      }
+  });
+
+  async function loadAboutUsContent() {
+      const el = document.getElementById('about-us-display');
+      const lang = localStorage.getItem('lang') || 'ar';
+      
+      if (el) {
+          const { data } = await _supabase.from('site_settings')
+              .select('setting_value')
+              .eq('setting_key', 'about_us')
+              .single();
+
+          if (data && data.setting_value) {
+              let text = data.setting_value;
+              if (lang === 'en' && text.includes("نحن شركة HOUSE KEY")) {
+                  text = "We are HOUSE KEY, specializing in finishing, interior design, and engineering supervision. We provide our services with the highest quality and professionalism, from design to turnkey delivery.";
+              }
+              el.innerText = text;
+          } else {
+              el.innerText = lang === 'ar' 
+                  ? 'نحن شركة HOUSE KEY، متخصصون في أعمال التشطيبات والتصميم الداخلي والإشراف الهندسي. نقدم خدماتنا بأعلى معايير الجودة والاحترافية، من التصميم إلى التسليم على المفتاح.'
+                  : 'We are HOUSE KEY, specializing in finishing, interior design, and engineering supervision. We provide our services with the highest quality and professionalism, from design to turnkey delivery.';
+          }
+      }
+
+      const featuresEl = document.getElementById('about-features-display');
+      if (featuresEl) {
+          const { data } = await _supabase.from('site_settings')
+              .select('setting_value')
+              .eq('setting_key', 'about_features')
+              .single();
+
+          let features = null;
+          if (data && data.setting_value) {
+              try {
+                  features = JSON.parse(data.setting_value);
+              } catch (e) {
+                  console.error('Error parsing features JSON:', e);
+              }
+          }
+
+          if (features && features.length > 0) {
+              featuresEl.innerHTML = '';
+              features.forEach(f => {
+                  let title = f.title || '';
+                  let desc = f.desc || '';
+                  
+                  if (lang === 'en') {
+                      title = featureTranslations[f.title]?.title || title;
+                      desc = featureTranslations[f.title]?.desc || desc;
+                  }
+
+                  featuresEl.innerHTML += `
+                      <div class="about-feature">
+                          <div class="icon">${f.icon || '🏠'}</div>
+                          <h4>${title}</h4>
+                          <p>${desc}</p>
+                      </div>
+                  `;
+              });
+          }
+      }
+
+      const whatsappLink = document.getElementById('whatsapp-link');
+      const contactWhatsapp = document.getElementById('contact-whatsapp-btn');
+      const contactPhone = document.getElementById('contact-phone-btn');
+
+      if (whatsappLink || contactWhatsapp || contactPhone) {
+          const { data } = await _supabase.from('site_settings')
+              .select('setting_value')
+              .eq('setting_key', 'whatsapp_number')
+              .single();
+
+          if (data && data.setting_value) {
+              let num = data.setting_value.replace(/\D/g, '');
+              if (num.startsWith('0') && num.length === 11) {
+                  num = '2' + num;
+              }
+              if (whatsappLink) whatsappLink.href = `https://wa.me/${num}`;
+              if (contactWhatsapp) contactWhatsapp.href = `https://wa.me/${num}`;
+              if (contactPhone) contactPhone.href = `tel:+${num}`;
+          }
+      }
+  }
+
+  // Check auth session and load content on page load
+  checkSession();
+  loadTestimonials();
+  loadPortfolio();
+  loadAboutUsContent();
+
+  // ===== MOBILE DRAWER =====
+  function openMobileDrawer() {
+      document.getElementById('mobile-drawer').classList.add('open');
+      document.body.style.overflow = 'hidden';
+  }
+  function closeMobileDrawer() {
+      document.getElementById('mobile-drawer').classList.remove('open');
+      document.body.style.overflow = '';
+  }
+  // Keep old function name for any references
+  function toggleMobileMenu() { openMobileDrawer(); }
+
+  // ===== ACTIVE NAV HIGHLIGHT ON SCROLL =====
+  const navSections = ['about','services','portfolio','testimonials','contact'];
+  window.addEventListener('scroll', () => {
+      let current = '';
+      navSections.forEach(id => {
+          const el = document.getElementById(id);
+          if (el && window.scrollY >= el.offsetTop - 120) current = id;
+      });
+      document.querySelectorAll('.nav-links-pill a').forEach(a => {
+          a.classList.remove('active-nav');
+          const href = a.getAttribute('href');
+          if (href && href === '#' + current) a.classList.add('active-nav');
+      });
+  }, { passive: true });
+
+</script>
+
+<script>
+function calc(){
+  let area = document.getElementById('area').value;
+  let price = document.getElementById('pkg').value;
+  const lang = localStorage.getItem('lang') || 'ar';
+  const total = area * price;
+  const totalF = total ? total.toLocaleString('en-US') : '0';
+  if (lang === 'ar') {
+      document.getElementById('result').innerHTML = "التكلفة التقديرية: " + totalF + " جنيه";
+  } else {
+      document.getElementById('result').innerHTML = "Estimated Cost: " + totalF + " EGP";
+  }
+}
+</script>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    // --- Scroll Reveal with stagger support ---
+    const reveals = document.querySelectorAll('.reveal');
+    const revealObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('active');
+                observer.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.08, rootMargin: "0px 0px -60px 0px" });
+    reveals.forEach(reveal => revealObserver.observe(reveal));
+
+    // --- Header shrink on scroll ---
+    const header = document.querySelector('header');
+    let lastScroll = 0;
+    window.addEventListener('scroll', () => {
+        const scrollY = window.scrollY;
+        if (scrollY > 80) {
+            header.classList.add('scrolled');
+        } else {
+            header.classList.remove('scrolled');
+        }
+        lastScroll = scrollY;
+    }, { passive: true });
+
+    // --- Animated stat counters ---
+    const statElements = document.querySelectorAll('[data-count]');
+    if (statElements.length > 0) {
+        const counterObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const el = entry.target;
+                    const target = parseInt(el.getAttribute('data-count'));
+                    const duration = 2000;
+                    const startTime = performance.now();
+                    
+                    function easeOutExpo(t) {
+                        return t === 1 ? 1 : 1 - Math.pow(2, -10 * t);
+                    }
+                    
+                    function updateCounter(currentTime) {
+                        const elapsed = currentTime - startTime;
+                        const progress = Math.min(elapsed / duration, 1);
+                        const easedProgress = easeOutExpo(progress);
+                        const current = Math.floor(easedProgress * target);
+                        el.textContent = current.toLocaleString('en-US');
+                        
+                        if (progress < 1) {
+                            requestAnimationFrame(updateCounter);
+                        } else {
+                            el.textContent = target.toLocaleString('en-US');
+                        }
+                    }
+                    requestAnimationFrame(updateCounter);
+                    observer.unobserve(el);
+                }
+            });
+        }, { threshold: 0.5 });
+        statElements.forEach(el => counterObserver.observe(el));
+    }
+});
+</script>
+
+</body>
+</html>
